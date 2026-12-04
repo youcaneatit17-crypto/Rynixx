@@ -58,7 +58,7 @@ if cd_g.exists():
     c = cd_g.read_text()
     c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 15 * time.Millisecond", c, 1)
     c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 1 * time.Second", c, 1)
-    c = re.sub(r"pollLimit\s*=\s*\d+", "pollLimit = 128", c, 1)
+    c = re.sub(r"pollLimit\s*=\s*\d+", "", c, 1) + "\nvar pollLimit = 128\n"
     cd_g.write_text(c)
 
 
