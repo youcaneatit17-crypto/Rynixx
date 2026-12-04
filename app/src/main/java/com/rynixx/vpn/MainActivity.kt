@@ -350,7 +350,7 @@ class MainActivity : AppCompatActivity() {
     private fun applyGoogleSansToTree(view: View?) {
         view ?: return
         val gsFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans)
         } catch (_: Exception) { null } ?: return
         if (view is TextView) {
             val style = view.typeface?.style ?: Typeface.NORMAL
@@ -1557,7 +1557,7 @@ class MainActivity : AppCompatActivity() {
                 text = proto.take(1).uppercase()
                 setTextColor(if (isSelected) Color.parseColor("#38BDF8") else Color.parseColor("#E5E7EB"))
                 textSize = 13f
-                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
+                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
                 gravity = Gravity.CENTER
                 setBackgroundResource(R.drawable.bg_input)
                 layoutParams = LinearLayout.LayoutParams(78, 78).apply { rightMargin = 26 }
@@ -1571,7 +1571,7 @@ class MainActivity : AppCompatActivity() {
                 text = if (isSelected) "$name  ✓" else name
                 setTextColor(Color.WHITE)
                 textSize = 15f
-                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
+                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
             }
             val tvSub = TextView(this).apply {
                 text = "$proto • $method"
@@ -1793,13 +1793,13 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
+                    setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans)
                 }
                 textCol.addView(tvName)
                 textCol.addView(tvPkg)
