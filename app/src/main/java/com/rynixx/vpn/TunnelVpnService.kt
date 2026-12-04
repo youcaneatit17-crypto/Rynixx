@@ -472,55 +472,60 @@ class TunnelVpnService : VpnService() {
                 val socksProxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", localSocksPort))
                 var failCount = 0
                 var lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
+                var firstProbe = true
 
                 while (isActive && shouldKeepRunning) {
                     val prefs = getSharedPreferences("app_settings", MODE_PRIVATE)
                     val pingMode = prefs.getString("ping_mode", "off") ?: "off"
-                    val intervalSec = prefs.getInt("ping_interval", 5).coerceIn(1, 60)
-                    val timeoutSec = prefs.getInt("ping_timeout", 8).coerceIn(5, 30)
+                    val intervalSec = prefs.getInt("ping_interval", 4).coerceIn(1, 60)
+                    val timeoutSec = prefs.getInt("ping_timeout", 6).coerceIn(2, 30)
                     val failThreshold = prefs.getInt("ping_threshold", 4).coerceIn(3, 10)
-                    val rawTarget = prefs.getString("ping_target", "1.1.1.1:80") ?: "1.1.1.1:80"
+                    val rawTarget = prefs.getString("ping_target", "1.1.1.1:443") ?: "1.1.1.1:443"
 
-                    delay(intervalSec * 1000L)
-                    if (pingMode == "off") {
-                        failCount = 0
-                        lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
-                        continue
+                    if (firstProbe) {
+                        delay(1200L)
+                        firstProbe = false
+                    } else {
+                        delay(if (pingMode == "off") 8000L else intervalSec * 1000L)
                     }
+                    if (!isActive || !shouldKeepRunning) break
 
                     val curRxBytes = android.net.TrafficStats.getTotalRxBytes()
-                    if (curRxBytes > lastRxBytes + 2048L) {
-                        lastRxBytes = curRxBytes
-                        failCount = 0
-                        continue
-                    }
+                    val hadTraffic = curRxBytes > lastRxBytes + 2048L
                     lastRxBytes = curRxBytes
 
-                    val pingMethod = (prefs.getString("ping_method", "STUN") ?: "STUN").uppercase()
-                    val fixedTarget = if (pingMethod == "STUN" && rawTarget == "1.1.1.1") "stun.cloudflare.com:3478" else rawTarget
+                    var pingMethod = (prefs.getString("ping_method", "TCP") ?: "TCP").uppercase()
+                    var effectiveRaw = rawTarget
+                    if (isV2Ray && pingMethod == "STUN") {
+                        pingMethod = if (rawTarget.startsWith("http")) "HTTP" else "TCP"
+                        if (effectiveRaw.contains("stun.cloudflare.com")) effectiveRaw = "1.1.1.1:443"
+                    }
+                    val fixedTarget = if (pingMethod == "STUN" && effectiveRaw == "1.1.1.1") "stun.cloudflare.com:3478" else effectiveRaw
                     val (targetHost, targetPort) = parsePingTarget(fixedTarget, pingMethod)
-                    val effectiveTimeoutMs = if (config.ns.isNotEmpty()) maxOf(timeoutSec, 15) * 1000 else timeoutSec * 1000
+                    val effectiveTimeoutMs = if (config.ns.isNotEmpty()) maxOf(timeoutSec, 10) * 1000 else timeoutSec * 1000
 
                     try {
                         val start = System.currentTimeMillis()
                         executeProbe(socksProxy, pingMethod, fixedTarget, targetHost, targetPort, effectiveTimeoutMs)
-                        val ping = System.currentTimeMillis() - start
+                        val ping = (System.currentTimeMillis() - start).coerceAtLeast(1L)
                         lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
-                        if (failCount > 0) {
-                            TunnelLogger.recordPing(ping)
-                            TunnelLogger.log("Auto Ping [$pingMethod] pulih ($ping ms)", "#4ADE80")
-                        } else {
-                            TunnelLogger.recordPing(ping)
-                            TunnelLogger.log("Auto Ping [$pingMethod] ($targetHost:$targetPort): $ping ms", "#81C784")
+                        TunnelLogger.recordPing(ping)
+                        if (pingMode != "off") {
+                            if (failCount > 0) {
+                                TunnelLogger.log("Auto Ping [$pingMethod] pulih ($ping ms)", "#4ADE80")
+                            } else {
+                                TunnelLogger.log("Auto Ping [$pingMethod] ($targetHost:$targetPort): $ping ms", "#81C784")
+                            }
                         }
                         failCount = 0
                     } catch (_: Exception) {
                         val afterRxBytes = android.net.TrafficStats.getTotalRxBytes()
-                        if (afterRxBytes > lastRxBytes + 1024L) {
+                        if (hadTraffic || afterRxBytes > lastRxBytes + 1024L) {
                             lastRxBytes = afterRxBytes
                             failCount = 0
                             continue
                         }
+                        if (pingMode == "off") continue
                         failCount++
                         if (pingMode == "keepalive") {
                             TunnelLogger.log("Auto Ping [$pingMethod] lambat ($targetHost:$targetPort) ($failCount)", "#FFB74D")

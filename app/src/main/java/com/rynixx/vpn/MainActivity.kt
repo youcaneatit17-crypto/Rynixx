@@ -343,6 +343,66 @@ class MainActivity : AppCompatActivity() {
         btnImportJson.setOnClickListener { importProfileFromJson() }
     }
 
+
+    private var reactorPulseAnimator: android.animation.ObjectAnimator? = null
+
+    private fun setupSmoothMotion() {
+        try {
+            btnConnect.setOnTouchListener { v, event ->
+                when (event.action) {
+                    android.view.MotionEvent.ACTION_DOWN -> {
+                        v.animate().scaleX(0.94f).scaleY(0.94f).setDuration(110L)
+                            .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
+                    }
+                    android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                        v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(220L)
+                            .setInterpolator(android.view.animation.OvershootInterpolator(1.6f)).start()
+                    }
+                }
+                false
+            }
+            updateReactorPulse(TunnelVpnService.connectionState)
+        } catch (_: Exception) {}
+    }
+
+    private fun updateReactorPulse(state: Int) {
+        try {
+            if (state == TunnelVpnService.STATE_CONNECTING || state == TunnelVpnService.STATE_CONNECTED) {
+                if (reactorPulseAnimator == null) {
+                    val pvhX = android.animation.PropertyValuesHolder.ofFloat(View.SCALE_X, 1.0f, 1.028f)
+                    val pvhY = android.animation.PropertyValuesHolder.ofFloat(View.SCALE_Y, 1.0f, 1.028f)
+                    reactorPulseAnimator = android.animation.ObjectAnimator.ofPropertyValuesHolder(btnConnect, pvhX, pvhY).apply {
+                        duration = if (state == TunnelVpnService.STATE_CONNECTING) 650L else 1400L
+                        repeatCount = android.animation.ValueAnimator.INFINITE
+                        repeatMode = android.animation.ValueAnimator.REVERSE
+                        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                        start()
+                    }
+                } else {
+                    reactorPulseAnimator?.duration = if (state == TunnelVpnService.STATE_CONNECTING) 650L else 1400L
+                    if (reactorPulseAnimator?.isStarted != true) reactorPulseAnimator?.start()
+                }
+            } else {
+                reactorPulseAnimator?.cancel()
+                reactorPulseAnimator = null
+                btnConnect.animate().scaleX(1.0f).scaleY(1.0f).setDuration(180L).start()
+            }
+        } catch (_: Exception) {}
+    }
+
+    private fun animatePageEntrance(view: View?) {
+        view ?: return
+        view.animate().cancel()
+        view.alpha = 0f
+        view.translationY = 18f
+        view.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(210L)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .start()
+    }
+
     private fun bindViews() {
         etEditProfileName = findViewById(R.id.etEditProfileName)
         spDnsType = findViewById(R.id.spDnsType)
@@ -827,7 +887,7 @@ class MainActivity : AppCompatActivity() {
                 ivBrandLogo.visibility = View.VISIBLE
                 tvTopTitle.text = "Rynixx"
                 tvTopTitle.setTextColor(Color.parseColor("#F8FAFC"))
-                tvHeaderStatus.visibility = View.VISIBLE
+                tvHeaderStatus.visibility = View.GONE
                 
                 btnConnect.visibility = View.VISIBLE
                 layoutUtama.visibility = View.VISIBLE
@@ -963,6 +1023,13 @@ class MainActivity : AppCompatActivity() {
                 loadInstalledAppsAsync()
             }
         }
+        val activePage: View? = listOf(
+            layoutUtama, layoutLog, layoutProfil, layoutProfileEditor,
+            layoutSettingsMenu, layoutSettingsAutoPing, layoutSettingsVpnBehavior,
+            layoutSettingsTunnelCore, layoutSettingsSlowDns,
+            findViewById(R.id.layoutSettingsGuide), layoutPengaturan
+        ).firstOrNull { it != null && it.visibility == View.VISIBLE }
+        animatePageEntrance(activePage)
     }
 
     private fun showAddProtocolPopup(anchor: View) {
@@ -1958,6 +2025,7 @@ class MainActivity : AppCompatActivity() {
                 tvStatDown.text = formatBps(downBps)
                 tvStatUp.text = "↑ ${formatBps(upBps)}"
                 tvStatDownPeak.text = "Peak: ${formatBps(maxDownPeakBps)}"
+                updateTelemetryHud()
                 findViewById<TextView>(R.id.tvSessionBytes)?.text = "${formatBytesShort(sessionRxBytes)} ↓  ${formatBytesShort(sessionTxBytes)} ↑"
 
                 if (connectedStartTimeMs > 0L) {
