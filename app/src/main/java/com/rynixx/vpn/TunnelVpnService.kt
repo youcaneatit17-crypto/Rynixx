@@ -494,13 +494,11 @@ class TunnelVpnService : VpnService() {
                     val hadTraffic = curRxBytes > lastRxBytes + 2048L
                     lastRxBytes = curRxBytes
 
-                    var pingMethod = (prefs.getString("ping_method", "TCP") ?: "TCP").uppercase()
-                    var effectiveRaw = rawTarget
-                    if (isV2Ray && pingMethod == "STUN") {
-                        pingMethod = if (rawTarget.startsWith("http")) "HTTP" else "TCP"
-                        if (effectiveRaw.contains("stun.cloudflare.com")) effectiveRaw = "1.1.1.1:443"
+                    val pingMethod = (prefs.getString("ping_method", "STUN") ?: "STUN").uppercase()
+                    val fixedTarget = when {
+                        pingMethod == "STUN" && (rawTarget == "1.1.1.1" || rawTarget == "1.1.1.1:80" || rawTarget == "1.1.1.1:443" || rawTarget == "stun.cloudflare.com:3478") -> "turn.cloudflare.com:3478"
+                        else -> rawTarget
                     }
-                    val fixedTarget = if (pingMethod == "STUN" && effectiveRaw == "1.1.1.1") "stun.cloudflare.com:3478" else effectiveRaw
                     val (targetHost, targetPort) = parsePingTarget(fixedTarget, pingMethod)
                     val effectiveTimeoutMs = if (config.ns.isNotEmpty()) maxOf(timeoutSec, 10) * 1000 else timeoutSec * 1000
 

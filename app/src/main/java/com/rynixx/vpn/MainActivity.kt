@@ -346,6 +346,23 @@ class MainActivity : AppCompatActivity() {
 
     private var reactorPulseAnimator: android.animation.ObjectAnimator? = null
 
+
+    private fun applyGoogleSansToTree(view: View?) {
+        view ?: return
+        val gsFont = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+        } catch (_: Exception) { null } ?: return
+        if (view is TextView) {
+            val style = view.typeface?.style ?: Typeface.NORMAL
+            view.setTypeface(gsFont, style)
+        }
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                applyGoogleSansToTree(view.getChildAt(i))
+            }
+        }
+    }
+
     private fun setupSmoothMotion() {
         try {
             btnConnect.setOnTouchListener { v, event ->
@@ -589,7 +606,7 @@ class MainActivity : AppCompatActivity() {
             val c = m.indexOf((prefs.getString("ping_method", "STUN") ?: "STUN").uppercase()).coerceAtLeast(0)
             AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Metode ping").setSingleChoiceItems(m, c) { d, w ->
                 val ch = m[w]
-                val dt = when (ch) { "STUN" -> "stun.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
+                val dt = when (ch) { "STUN" -> "turn.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
                 prefs.edit().putString("ping_method", ch).putString("ping_target", dt).apply()
                 refreshAllSettingsLabels(); d.dismiss()
             }.setNegativeButton("Batal", null).show()
@@ -731,7 +748,7 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("app_settings", MODE_PRIVATE)
         val pingMode = prefs.getString("ping_mode", "off") ?: "off"
         val pm = (prefs.getString("ping_method", "STUN") ?: "STUN").uppercase()
-        val defT = when (pm) { "STUN" -> "stun.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
+        val defT = when (pm) { "STUN" -> "turn.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
         val target = prefs.getString("ping_target", defT) ?: defT
         val interval = prefs.getInt("ping_interval", 5)
         val timeout = prefs.getInt("ping_timeout", 5)
@@ -1029,6 +1046,7 @@ class MainActivity : AppCompatActivity() {
             layoutSettingsTunnelCore, layoutSettingsSlowDns,
             findViewById(R.id.layoutSettingsGuide), layoutPengaturan
         ).firstOrNull { it != null && it.visibility == View.VISIBLE }
+        applyGoogleSansToTree(activePage)
         animatePageEntrance(activePage)
     }
 
@@ -1539,7 +1557,7 @@ class MainActivity : AppCompatActivity() {
                 text = proto.take(1).uppercase()
                 setTextColor(if (isSelected) Color.parseColor("#38BDF8") else Color.parseColor("#E5E7EB"))
                 textSize = 13f
-                setTypeface(null, Typeface.BOLD)
+                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
                 gravity = Gravity.CENTER
                 setBackgroundResource(R.drawable.bg_input)
                 layoutParams = LinearLayout.LayoutParams(78, 78).apply { rightMargin = 26 }
@@ -1553,7 +1571,7 @@ class MainActivity : AppCompatActivity() {
                 text = if (isSelected) "$name  ✓" else name
                 setTextColor(Color.WHITE)
                 textSize = 15f
-                setTypeface(null, Typeface.BOLD)
+                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
             }
             val tvSub = TextView(this).apply {
                 text = "$proto • $method"
@@ -1775,13 +1793,13 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    setTypeface(null, Typeface.BOLD)
+                    setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans), Typeface.BOLD)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
-                    typeface = Typeface.MONOSPACE
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
                 }
                 textCol.addView(tvName)
                 textCol.addView(tvPkg)
