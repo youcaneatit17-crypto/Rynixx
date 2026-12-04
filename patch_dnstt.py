@@ -29,7 +29,7 @@ txt = txt.replace(
 )
 txt = txt.replace(
     "conn.SetWindowSize(turbotunnel.QueueSize/2, turbotunnel.QueueSize/2)",
-    "w := *windowSize\n\tif w < 1 {\n\t\tw = 1\n\t}\n\tif w > 65535 {\n\t\tw = 65535\n\t}\n\tif *pollLimitFlag >= 1 && *pollLimitFlag <= 4096 {\n\t\tpollLimit = *pollLimitFlag\n\t}\n\tconn.SetNoDelay(1, 10, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
+    "w := *windowSize\n\tif w < 1 {\n\t\tw = 1\n\t}\n\tif w > 65535 {\n\t\tw = 65535\n\t}\n\tif *pollLimitFlag >= 1 && *pollLimitFlag <= 4096 {\n\t\tpollLimit = *pollLimitFlag\n\t}\n\tconn.SetNoDelay(1, 20, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
     1,
 )
 txt = txt.replace(
@@ -56,12 +56,11 @@ if tt_c.exists():
 cd_g = root / "dnstt-client" / "dns.go"
 if cd_g.exists():
     c = cd_g.read_text()
-    c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 40 * time.Millisecond", c, 1)
-    c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 8 * time.Second", c, 1)
-    c = re.sub(r"pollLimit\s*=\s*\d+", "", c, 1)
-    c = re.sub(r"\bpollLimit\b", "activePollLimit(pollLimit, pollDelay)", c) + "
-var pollLimit = 128
-"
+    c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 40 * time.Millisecond", c, count=1)
+    c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 8 * time.Second", c, count=1)
+    c = re.sub(r"pollLimit\s*=\s*\d+", "", c, count=1)
+    c = re.sub(r"\bpollLimit\b", "activePollLimit(pollLimit)", c)
+    c += "\nvar pollLimit = 128\nvar lastDataNano int64\n"
     cd_g.write_text(c)
 
 
@@ -113,15 +112,6 @@ txt = txt.replace("Type:  dns.RRTypeTXT,", "Type:  c.nextRRType(),", 1)
 txt = txt.replace("Class: 4096,", "Class: c.edns0Sz,", 1)
 
 helper_code = """
-func activePollLimit(maxLimit int, delay time.Duration) int {
-	if delay > 250*time.Millisecond {
-		if maxLimit > 4 {
-			return 4
-		}
-	}
-	return maxLimit
-}
-
 func clampDNSCapacity(base int, domain dns.Name, qname int) int {
 \tif qname >= 120 && qname < 255 {
 \t\twireDomain := len(domain.String()) + 2
@@ -179,7 +169,25 @@ func skipWireName(b []byte, off int) (int, bool) {
 \treturn 0, false
 }
 
+func activePollLimit(maxLimit int) int {
+	last := atomic.LoadInt64(&lastDataNano)
+	if last == 0 || time.Since(time.Unix(0, last)) > 500*time.Millisecond {
+		if maxLimit > 2 {
+			return 2
+		}
+	}
+	return maxLimit
+}
+
 func extractDNSTTPayload(answer dns.RR) []byte {
+	p := extractDNSTTPayloadRaw(answer)
+	if len(p) > 0 {
+		atomic.StoreInt64(&lastDataNano, time.Now().UnixNano())
+	}
+	return p
+}
+
+func extractDNSTTPayloadRaw(answer dns.RR) []byte {
 \tswitch answer.Type {
 \tcase dns.RRTypeTXT:
 \t\tpayload, err := dns.DecodeRDataTXT(answer.Data)
