@@ -956,7 +956,11 @@ func renderPayloadString(raw, sshAddr string) string {
 	return p
 }
 
-var lastServerRxNs atomic.Int64
+var (
+	lastServerRxNs atomic.Int64
+	totalTunnelRx  atomic.Uint64
+	totalTunnelTx  atomic.Uint64
+)
 
 type rxTrackConn struct{ net.Conn }
 
@@ -964,6 +968,15 @@ func (c *rxTrackConn) Read(p []byte) (int, error) {
 	n, err := c.Conn.Read(p)
 	if n > 0 {
 		lastServerRxNs.Store(time.Now().UnixNano())
+		totalTunnelRx.Add(uint64(n))
+	}
+	return n, err
+}
+
+func (c *rxTrackConn) Write(p []byte) (int, error) {
+	n, err := c.Conn.Write(p)
+	if n > 0 {
+		totalTunnelTx.Add(uint64(n))
 	}
 	return n, err
 }
@@ -1607,6 +1620,15 @@ func main() {
 	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
 
 	fmt.Println("READY_CONNECTED")
+	go func() {
+		for range time.Tick(1 * time.Second) {
+			rx := totalTunnelRx.Load()
+			tx := totalTunnelTx.Load()
+			if rx > 0 || tx > 0 {
+				fmt.Printf("STATS:%d:%d\n", rx, tx)
+			}
+		}
+	}()
 
 	<-sigCh
 	if v2BridgeListener != nil {

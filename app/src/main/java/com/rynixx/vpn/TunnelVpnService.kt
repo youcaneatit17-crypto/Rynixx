@@ -353,6 +353,13 @@ class TunnelVpnService : VpnService() {
                         var line: String?
                         while (reader.readLine().also { line = it } != null) {
                             val msg = line ?: continue
+                            if (msg.startsWith("STATS:")) {
+                                val parts = msg.removePrefix("STATS:").split(":")
+                                if (parts.size == 2) {
+                                    TunnelLogger.updateTraffic(parts[0].toLongOrNull() ?: 0L, parts[1].toLongOrNull() ?: 0L)
+                                }
+                                continue
+                            }
                             if (msg.contains("begin stream ") || msg.contains("end stream ")) continue
                             if (msg == "READY_CONNECTED") {
                                 connectedDeferred.complete(true)
@@ -394,7 +401,7 @@ class TunnelVpnService : VpnService() {
             val pfd = Builder().apply {
                 setSession("Custom Tunnel (${config.profileName})")
                 setMtu(syncedTunMtu)
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) { setMetered(false) }
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) { setMetered(true) }
                 addAddress("10.0.0.2", 24)
                 addRoute("0.0.0.0", 0)
                 addDnsServer(dns1)

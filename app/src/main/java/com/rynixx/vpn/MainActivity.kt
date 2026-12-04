@@ -2013,8 +2013,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun startRealTrafficMonitor() {
         val uid = Process.myUid()
-        lastRxBytes = TrafficStats.getUidRxBytes(uid).coerceAtLeast(0L)
-        lastTxBytes = TrafficStats.getUidTxBytes(uid).coerceAtLeast(0L)
+        var usingCoreStats = TunnelLogger.hasCoreTraffic
+        lastRxBytes = if (usingCoreStats) TunnelLogger.tunnelRxBytes else TrafficStats.getUidRxBytes(uid).coerceAtLeast(0L)
+        lastTxBytes = if (usingCoreStats) TunnelLogger.tunnelTxBytes else TrafficStats.getUidTxBytes(uid).coerceAtLeast(0L)
         lastSampleTime = System.currentTimeMillis()
 
         uiHandler.post(object : Runnable {
@@ -2022,8 +2023,13 @@ class MainActivity : AppCompatActivity() {
                 if (!isTrafficMonitorActive) return
                 val now = System.currentTimeMillis()
                 val elapsedMs = (now - lastSampleTime).coerceAtLeast(1L)
-                val curRx = TrafficStats.getUidRxBytes(uid).coerceAtLeast(0L)
-                val curTx = TrafficStats.getUidTxBytes(uid).coerceAtLeast(0L)
+                if (!usingCoreStats && TunnelLogger.hasCoreTraffic) {
+                    usingCoreStats = true
+                    lastRxBytes = 0L
+                    lastTxBytes = 0L
+                }
+                val curRx = if (usingCoreStats) TunnelLogger.tunnelRxBytes else TrafficStats.getUidRxBytes(uid).coerceAtLeast(0L)
+                val curTx = if (usingCoreStats) TunnelLogger.tunnelTxBytes else TrafficStats.getUidTxBytes(uid).coerceAtLeast(0L)
 
                 val deltaRxBytes = (curRx - lastRxBytes).coerceAtLeast(0L)
                 val deltaTxBytes = (curTx - lastTxBytes).coerceAtLeast(0L)

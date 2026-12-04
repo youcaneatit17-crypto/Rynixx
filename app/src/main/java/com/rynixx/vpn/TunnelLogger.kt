@@ -38,6 +38,18 @@ object TunnelLogger {
         private set
     @Volatile var jitterMs: Double = 0.0
         private set
+    @Volatile var tunnelRxBytes: Long = 0L
+        private set
+    @Volatile var tunnelTxBytes: Long = 0L
+        private set
+    @Volatile var hasCoreTraffic: Boolean = false
+        private set
+
+    fun updateTraffic(rx: Long, tx: Long) {
+        if (rx >= 0L) tunnelRxBytes = rx
+        if (tx >= 0L) tunnelTxBytes = tx
+        hasCoreTraffic = true
+    }
 
     private var pingSum: Long = 0L
     private var pingSamples: Int = 0
@@ -70,6 +82,9 @@ object TunnelLogger {
         maxPingMs = 0L
         avgPingMs = 0L
         jitterMs = 0.0
+        tunnelRxBytes = 0L
+        tunnelTxBytes = 0L
+        hasCoreTraffic = false
         pingSum = 0L
         pingSamples = 0
         prevPingSample = -1L
