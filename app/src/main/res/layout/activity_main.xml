@@ -1,191 +1,290 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#070B14"
-    android:fitsSystemWindows="true">
+    android:background="#060A12"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
+    <!-- TOP COMMAND BAR -->
     <LinearLayout
+        android:id="@+id/topBarMain"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="58dp"
+        android:background="#080D17"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp">
 
-        <!-- TOP BAR UTAMA & PROFIL -->
+        <ImageButton
+            android:id="@+id/btnBackFromEditor"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/ivBrandLogo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_launcher_foreground" />
+
         <LinearLayout
-            android:id="@+id/topBarMain"
-            android:layout_width="match_parent"
-            android:layout_height="?android:attr/actionBarSize"
-            android:background="#0B1120"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="14dp">
-
-            <ImageButton
-                android:id="@+id/btnBackFromEditor"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="6dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_arrow_back"
-                android:visibility="gone" />
-
-            <ImageView
-                android:id="@+id/ivBrandLogo"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_marginEnd="8dp"
-                android:src="@drawable/ic_launcher_foreground" />
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvTopTitle"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.01"
-                android:text="Rynixx"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.06"
+                android:text="RYNIXX"
                 android:textColor="#F8FAFC"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <TextView
-                android:id="@+id/tvHeaderStatus"
+                android:id="@+id/tvVersionBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_pill_offline"
-                android:fontFamily="sans-serif-medium"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="● Offline"
-                android:textColor="#9CA3AF"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/btnAddProfileMenu"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:gravity="center"
-                android:text="+"
-                android:textColor="#F3F4F6"
-                android:textSize="26sp"
-                android:visibility="gone" />
-
-            <ImageButton
-                android:id="@+id/btnV2RayPaste"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_action_copy"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/btnV2RayToggleJson"
-                android:layout_width="42dp"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/bg_hud_badge"
                 android:fontFamily="monospace"
-                android:gravity="center"
-                android:text="&lt;&gt;"
-                android:textColor="#E5E7EB"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-        </LinearLayout>
-
-        <!-- TOP BAR PENGATURAN (SUB-HALAMAN DENGAN PANAH BACK BERSIH) -->
-        <LinearLayout
-            android:id="@+id/topBarSettings"
-            android:layout_width="match_parent"
-            android:layout_height="?android:attr/actionBarSize"
-            android:background="#0B1120"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:visibility="gone">
-
-            <ImageButton
-                android:id="@+id/btnBackFromSettings"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_arrow_back" />
-
-            <TextView
-                android:id="@+id/tvSettingsSubTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="Pengaturan"
-                android:textColor="#F3F4F6"
-                android:textSize="18sp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="1dp"
+                android:text="v2.0 • STABLE"
+                android:textColor="#22D3EE"
+                android:textSize="9.5sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btnClearSelectedApps"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:gravity="center"
-                android:rotation="45"
-                android:text="+"
-                android:textColor="#E2E8F0"
-                android:textSize="24sp"
-                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- SUB-TABS BERANDA -->
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabLayout"
+        <TextView
+            android:id="@+id/tvHeaderStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_offline"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="● OFFLINE"
+            android:textColor="#94A3B8"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnAddProfileMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#22D3EE"
+            android:textSize="26sp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnV2RayPaste"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_action_copy"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btnV2RayToggleJson"
+            android:layout_width="42dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="&lt;&gt;"
+            android:textColor="#22D3EE"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnSaveEditorFab"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_hud_badge"
+            android:src="@drawable/ic_save"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- TOP BAR PENGATURAN SUB-HALAMAN -->
+    <LinearLayout
+        android:id="@+id/topBarSettings"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#080D17"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/btnBackFromSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:id="@+id/tvSettingsSubTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="Pengaturan"
+            android:textColor="#F8FAFC"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnClearSelectedApps"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:rotation="45"
+            android:text="+"
+            android:textColor="#E2E8F0"
+            android:textSize="24sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- MAIN CONTENT FRAME -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 1. TACTICAL HUD HOME DASHBOARD -->
+        <ScrollView
+            android:id="@+id/layoutUtama"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:background="#0B1120"
-            app:tabIndicatorColor="#38BDF8"
-            app:tabIndicatorHeight="2.5dp"
-            app:tabSelectedTextColor="#38BDF8"
-            app:tabTextAppearance="@android:style/TextAppearance.Small"
-            app:tabTextColor="#9CA3AF">
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
 
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Dashboard" />
-
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Console Log" />
-        </com.google.android.material.tabs.TabLayout>
-
-        <!-- CONTENT AREA -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <!-- 1. BERANDA: UTAMA (CLEAN & SIMPEL) -->
-            <ScrollView
-                android:id="@+id/layoutUtama"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="14dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="14dp">
 
+                <!-- HERO CONNECTION REACTOR CARD -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingBottom="84dp">
+                    android:paddingVertical="14dp"
+                    android:paddingHorizontal="12dp">
 
-                    <!-- KARTU TRAFIK LIVE -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <FrameLayout
+                        android:id="@+id/btnConnect"
+                        android:layout_width="184dp"
+                        android:layout_height="184dp"
+                        android:background="@drawable/bg_reactor_offline"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/tvStatusDotLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-black"
+                                android:letterSpacing="0.06"
+                                android:text="CONNECT"
+                                android:textColor="#F8FAFC"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/tvSessionTimer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="monospace"
+                                android:text="00:00:00"
+                                android:textColor="#CBD5E1"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvReactorEngine"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="monospace"
+                                android:text="SLOWDNS • TUN"
+                                android:textColor="#22D3EE"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:layout_width="64dp"
+                                android:layout_height="16dp"
+                                android:layout_marginTop="5dp"
+                                android:src="@drawable/ic_hud_wave" />
+
+                            <TextView
+                                android:id="@+id/tvReactorHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="monospace"
+                                android:text="TAP TO CONNECT"
+                                android:textColor="#94A3B8"
+                                android:textSize="9sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/tvReactorSpecs"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.05"
+                        android:text="1 SESSION  •  KCP 512  •  MTU 1400"
+                        android:textColor="#94A3B8"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+
+                <!-- BENTO ROW 1: DOWNLOAD & PING/JITTER -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <!-- CARD DOWNLOAD -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
                         android:background="@drawable/bg_card"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="12dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -197,282 +296,406 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:drawableStart="@drawable/ic_traffic"
-                                android:drawablePadding="8dp"
-                                android:gravity="center_vertical"
-                                android:text="Monitor Trafik Live"
-                                android:textColor="#E5E7EB"
-                                android:textSize="14sp"
+                                android:fontFamily="monospace"
+                                android:text="↓ DOWNLOAD"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="12dp"
+                                android:src="@drawable/ic_hud_wave" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvStatDown"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="monospace"
+                            android:text="0 bps"
+                            android:textColor="#F8FAFC"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStatDownPeak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="monospace"
+                            android:text="Peak: 0 bps"
+                            android:textColor="#34D399"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- CARD PING / JITTER -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="monospace"
+                                android:text="⚡ PING / JITTER"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
                                 android:textStyle="bold" />
 
                             <TextView
-                                android:id="@+id/tvActiveProtocolBadge"
+                                android:id="@+id/tvPingDot"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_input"
-                                android:fontFamily="monospace"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="3dp"
-                                android:text="SSH • SlowDNS"
-                                android:textColor="#38BDF8"
-                                android:textSize="10.5sp" />
+                                android:text="●"
+                                android:textColor="#10B981"
+                                android:textSize="11sp" />
                         </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvLivePing"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="monospace"
+                            android:text="-- ms"
+                            android:textColor="#F8FAFC"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvPingStats"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="monospace"
+                            android:text="Avg: -- ms • Jitter: -- ms"
+                            android:textColor="#94A3B8"
+                            android:textSize="9.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- BENTO ROW 2: ACTIVE PROFILE & TRAFFIC -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <!-- CARD ACTIVE PROFILE -->
+                    <LinearLayout
+                        android:id="@+id/btnHomePickProfile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="12dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:orientation="horizontal">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="↓ Unduh"
-                                    android:textColor="#FBBF24"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tvStatDown"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:fontFamily="monospace"
-                                    android:text="0 bps"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="18sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tvStatDownPeak"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Puncak 0 bps"
-                                    android:textColor="#9CA3AF"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:gravity="end"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="↑ Unggah"
-                                    android:textColor="#9CA3AF"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tvStatUp"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:fontFamily="monospace"
-                                    android:text="0 bps"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="18sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tvStatUpPeak"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Puncak 0 bps"
-                                    android:textColor="#9CA3AF"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:gravity="center"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
                             <TextView
-                                android:id="@+id/tvStatusDotLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="monospace"
+                                android:text="ACTIVE PROFILE"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnHomeEditProfile"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_input"
-                                android:paddingHorizontal="14dp"
-                                android:paddingVertical="5dp"
-                                android:text="● Tidak aktif"
-                                android:textColor="#9CA3AF"
-                                android:textSize="11.5sp" />
+                                android:paddingHorizontal="4dp"
+                                android:text="⚙"
+                                android:textColor="#22D3EE"
+                                android:textSize="13sp" />
                         </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvHomeProfileName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Default"
+                            android:textColor="#F8FAFC"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvActiveProtocolBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="@drawable/bg_hud_badge"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:text="SSH • SlowDNS"
+                            android:textColor="#22D3EE"
+                            android:textSize="9.5sp" />
+
+                        <TextView
+                            android:id="@+id/tvHomeProfileSub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- CARD TRAFFIC -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="end|center_vertical"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="monospace"
+                                android:text="↓↑ TRAFFIC"
+                                android:textColor="#94A3B8"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/tvLocalIp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="monospace"
-                                android:drawableStart="@drawable/ic_globe"
-                                android:drawablePadding="6dp"
-                                android:gravity="center_vertical"
-                                android:text="192.168.42.22"
-                                android:textColor="#9CA3AF"
-                                android:textSize="11.5sp" />
+                                android:text="127.0.0.1"
+                                android:textColor="#64748B"
+                                android:textSize="9sp" />
                         </LinearLayout>
-                    </LinearLayout>
 
-                    <!-- KARTU KONEKSI UTAMA (PROFIL AKTIF) -->
+                        <TextView
+                            android:id="@+id/tvSessionBytes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:fontFamily="monospace"
+                            android:text="0.0 MB ↓  0.0 MB ↑"
+                            android:textColor="#F8FAFC"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStatUp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="monospace"
+                            android:text="↑ 0 bps"
+                            android:textColor="#FBBF24"
+                            android:textSize="10sp" />
+
+                        <TextView
+                            android:id="@+id/tvStatUpPeak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- INLINE SMART TERMINAL LOG CARD -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="11dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="14dp"
-                        android:background="@drawable/bg_card"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Profil Koneksi Aktif"
-                            android:textColor="#F3F4F6"
-                            android:textSize="14sp"
+                            android:fontFamily="monospace"
+                            android:text="SMART TERMINAL LOG"
+                            android:textColor="#E2E8F0"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="monospace"
+                            android:text="[COMPACTED]"
+                            android:textColor="#10B981"
+                            android:textSize="9.5sp"
                             android:textStyle="bold" />
 
                         <View
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="1dp"
-                            android:layout_marginVertical="10dp"
-                            android:background="#232936" />
+                            android:layout_weight="1" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:id="@+id/btnHomeCopyLog"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:background="@drawable/bg_input"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp"
+                            android:text="COPY"
+                            android:textColor="#22D3EE"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
 
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/tvHomeProfileName"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Default"
-                                    android:textColor="#E5E7EB"
-                                    android:textSize="15sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tvHomeProfileSub"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:fontFamily="monospace"
-                                    android:text="Belum ada server diatur"
-                                    android:textColor="#9CA3AF"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-
-                            <Button
-                                android:id="@+id/btnHomePickProfile"
-                                android:layout_width="wrap_content"
-                                android:layout_height="38dp"
-                                android:layout_marginEnd="6dp"
-                                android:backgroundTint="#162238"
-                                android:text="✓ Profil"
-                                android:textAllCaps="false"
-                                android:textColor="#E5E7EB"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/btnHomeEditProfile"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="?android:attr/selectableItemBackground"
-                                android:paddingHorizontal="10dp"
-                                android:paddingVertical="8dp"
-                                android:text="Lihat"
-                                android:textColor="#38BDF8"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/btnHomeCleanLog"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_input"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp"
+                            android:text="CLEAR"
+                            android:textColor="#94A3B8"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
-
-                </LinearLayout>
-            </ScrollView>
-
-            <!-- 2. BERANDA: LOG -->
-            <LinearLayout
-                android:id="@+id/layoutLog"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="8dp"
+                        android:background="#1B263B" />
 
                     <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="monospace" android:text="RYNIXX LIVE CONSOLE • 150 BARIS"
-                        android:textColor="#6B7280"
-                        android:textSize="11sp" />
-
-                    <Button android:id="@+id/btnCopyLog" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginEnd="6dp" android:backgroundTint="#162238" android:text="SALIN" android:textColor="#38BDF8" android:textSize="11sp" />
-                    <Button
-                        android:id="@+id/btnCleanLog"
-                        android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:backgroundTint="#162238"
-                        android:text="BERSIHKAN LOG"
-                        android:textColor="#E5E7EB"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <ScrollView
-                    android:id="@+id/scrollLog"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_card"
-                    android:padding="10dp">
-
-                    <TextView
-                        android:id="@+id/tvLogs"
+                        android:id="@+id/tvHomeLogs"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
                         android:lineSpacingExtra="3dp"
-                        android:textColor="#D1D5DB"
-                        android:textIsSelectable="true"
-                        android:textSize="11sp" />
-                </ScrollView>
+                        android:maxLines="8"
+                        android:textColor="#CBD5E1"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/tvSpamSuppressed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="monospace"
+                        android:text="0 spam lines suppressed by Smart Log Compactor"
+                        android:textColor="#64748B"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 2. FULL LOG TERMINAL VIEW -->
+        <LinearLayout
+            android:id="@+id/layoutLog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFullLogSuppressed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="SMART TERMINAL • 0 SPAM SUPPRESSED"
+                    android:textColor="#22D3EE"
+                    android:textSize="10.5sp" />
+
+                <Button
+                    android:id="@+id/btnCopyLog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:backgroundTint="#122B3A"
+                    android:text="COPY"
+                    android:textColor="#22D3EE"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnCleanLog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:backgroundTint="#1E293B"
+                    android:text="CLEAR"
+                    android:textColor="#E2E8F0"
+                    android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- 3. PROFIL: DAFTAR PROFIL -->
+            <ScrollView
+                android:id="@+id/scrollLog"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_card"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvLogs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="#D1D5DB"
+                    android:textIsSelectable="true"
+                    android:textSize="11sp" />
+            </ScrollView>
+        </LinearLayout>
+
+<!-- 3. PROFIL: DAFTAR PROFIL -->
             <ScrollView
                 android:id="@+id/layoutProfil"
                 android:layout_width="match_parent"
@@ -2526,117 +2749,120 @@
                     android:divider="#1E222A"
                     android:dividerHeight="1dp" />
             </LinearLayout>
-        </FrameLayout>
+        
+    </FrameLayout>
 
-        <!-- BOTTOM NAV BAR -->
+    <!-- FLOATING 4-TAB TACTICAL BOTTOM DOCK -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_dock_bar"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp">
+
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="#0B1120"
-            android:orientation="horizontal"
-            android:paddingVertical="4dp">
+            android:id="@+id/navBeranda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:id="@+id/navBeranda"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <ImageView
+                android:id="@+id/pillBeranda"
+                android:layout_width="50dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_nav_pill"
+                android:padding="4dp"
+                android:src="@drawable/ic_nav_home" />
 
-                <ImageView
-                    android:id="@+id/pillBeranda"
-                    android:layout_width="56dp"
-                    android:layout_height="26dp"
-                    android:background="@drawable/bg_nav_pill"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_nav_home" />
+            <TextView
+                android:id="@+id/txtNavBeranda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Home"
+                android:textColor="#22D3EE"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtNavBeranda"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Beranda"
-                    android:textColor="#E5E7EB"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/navProfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:id="@+id/navProfil"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <ImageView
+                android:id="@+id/pillProfil"
+                android:layout_width="50dp"
+                android:layout_height="26dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_nav_profiles" />
 
-                <ImageView
-                    android:id="@+id/pillProfil"
-                    android:layout_width="56dp"
-                    android:layout_height="26dp"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_nav_profiles" />
+            <TextView
+                android:id="@+id/txtNavProfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Profiles"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
+        </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtNavProfil"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Profil"
-                    android:textColor="#9CA3AF"
-                    android:textSize="10sp" />
-            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/navPengaturan"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:id="@+id/navPengaturan"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <ImageView
+                android:id="@+id/pillPengaturan"
+                android:layout_width="50dp"
+                android:layout_height="26dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_nav_settings" />
 
-                <ImageView
-                    android:id="@+id/pillPengaturan"
-                    android:layout_width="56dp"
-                    android:layout_height="26dp"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_nav_settings" />
+            <TextView
+                android:id="@+id/txtNavPengaturan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Settings"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
+        </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtNavPengaturan"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Pengaturan"
-                    android:textColor="#9CA3AF"
-                    android:textSize="10sp" />
-            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/navLog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/pillLog"
+                android:layout_width="50dp"
+                android:layout_height="26dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_nav_terminal" />
+
+            <TextView
+                android:id="@+id/txtNavLog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Log Terminal"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>
-
-    <!-- FAB CONNECT / DISCONNECT (BERANDA) -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btnConnect"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end|bottom"
-        android:layout_marginEnd="18dp"
-        android:layout_marginBottom="72dp"
-        android:src="@drawable/ic_play"
-        app:backgroundTint="#1D4ED8"
-        app:tint="#FFFFFF" />
-
-    <!-- FAB SIMPAN PROFIL (EDITOR PROFIL) -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btnSaveEditorFab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end|bottom"
-        android:layout_marginEnd="18dp"
-        android:layout_marginBottom="72dp"
-        android:src="@drawable/ic_save"
-        android:visibility="gone"
-        app:backgroundTint="#2563EB"
-        app:tint="#FFFFFF" />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

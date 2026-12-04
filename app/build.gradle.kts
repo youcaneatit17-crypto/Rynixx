@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.custom.tunnel"
+    namespace = "com.rynixx.vpn"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.custom.tunnel"
+        applicationId = "com.rynixx.vpn"
         minSdk = 24
         targetSdk = 35
         versionCode = 2

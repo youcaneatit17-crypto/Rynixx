@@ -1,4 +1,4 @@
-package com.custom.tunnel
+package com.rynixx.vpn
 
 import android.util.Base64
 import org.json.JSONArray

@@ -1,4 +1,4 @@
-package com.custom.tunnel
+package com.rynixx.vpn
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -462,7 +462,8 @@ class TunnelVpnService : VpnService() {
             updateState(STATE_CONNECTED)
             wasConnected = true
             updateNotification("Terhubung • ${config.profileName}")
-            TunnelLogger.log("TUN aktif (10.0.0.2/24, MTU $syncedTunMtu) -> SOCKS5 127.0.0.1:$localSocksPort", "#4ADE80")
+            TunnelLogger.resetTelemetry()
+            TunnelLogger.log("TUN active (10.0.0.2/24, MTU $syncedTunMtu) -> SOCKS5 127.0.0.1:$localSocksPort", "#4ADE80")
             if (!isV2Ray) {
                 TunnelLogger.log("Relay UDPGW aktif -> 127.0.0.1:${config.udpgwPort.ifEmpty { "7300" }}", "#4ADE80")
             }
@@ -506,8 +507,10 @@ class TunnelVpnService : VpnService() {
                         val ping = System.currentTimeMillis() - start
                         lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
                         if (failCount > 0) {
+                            TunnelLogger.recordPing(ping)
                             TunnelLogger.log("Auto Ping [$pingMethod] pulih ($ping ms)", "#4ADE80")
                         } else {
+                            TunnelLogger.recordPing(ping)
                             TunnelLogger.log("Auto Ping [$pingMethod] ($targetHost:$targetPort): $ping ms", "#81C784")
                         }
                         failCount = 0

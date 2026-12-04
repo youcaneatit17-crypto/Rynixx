@@ -1,4 +1,4 @@
-package com.custom.tunnel
+package com.rynixx.vpn
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -73,8 +73,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etRemoteProxy: EditText
     private lateinit var etTlsSni: EditText
 
-    private lateinit var btnConnect: FloatingActionButton
-    private lateinit var btnSaveEditorFab: FloatingActionButton
+    private lateinit var btnConnect: View
+    private lateinit var btnSaveEditorFab: View
     private lateinit var btnCleanLog: Button
     private lateinit var tvLogs: TextView
     private lateinit var tvHeaderStatus: TextView
@@ -109,7 +109,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var layoutSettingsSlowDns: ScrollView
     private lateinit var layoutPengaturan: LinearLayout
     private lateinit var scrollLog: ScrollView
-    private lateinit var tabLayout: TabLayout
+    
 
     private lateinit var navBeranda: LinearLayout
     private lateinit var navProfil: LinearLayout
@@ -183,6 +183,9 @@ class MainActivity : AppCompatActivity() {
     private var lastSampleTime = 0L
     private var maxDownPeakBps = 0L
     private var maxUpPeakBps = 0L
+    private var connectedStartTimeMs = 0L
+    private var sessionRxBytes = 0L
+    private var sessionTxBytes = 0L
 
     private var allInstalledApps: List<AppEntry> = emptyList()
     private var filteredApps: List<AppEntry> = emptyList()
@@ -229,6 +232,14 @@ class MainActivity : AppCompatActivity() {
         navBeranda.setOnClickListener { switchNav("beranda") }
         navProfil.setOnClickListener { switchNav("profil") }
         navPengaturan.setOnClickListener { switchNav("pengaturan") }
+        findViewById<View>(R.id.navLog)?.setOnClickListener { switchNav("log") }
+        findViewById<View>(R.id.btnHomeCopyLog)?.setOnClickListener {
+            val cb = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cb.setPrimaryClip(ClipData.newPlainText("Rynixx Log", TunnelLogger.getPlainLogs()))
+            Toast.makeText(this, "Log ringkas disalin", Toast.LENGTH_SHORT).show()
+        }
+        findViewById<View>(R.id.btnHomeCleanLog)?.setOnClickListener { TunnelLogger.clear() }
+        TunnelLogger.onTelemetryUpdated = { uiHandler.post { updateTelemetryHud() } }
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
         findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 8)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 8)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (64 - 1024)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(64, 1024)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 1232)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 1232)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 1232)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() };
@@ -282,21 +293,7 @@ class MainActivity : AppCompatActivity() {
 
         btnSaveEditorFab.setOnClickListener { saveEditorProfile() }
 
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab?) {
-                if (currentNav != "beranda") return
-                if (tab?.position == 0) {
-                    layoutUtama.visibility = View.VISIBLE
-                    layoutLog.visibility = View.GONE
-                } else {
-                    layoutUtama.visibility = View.GONE
-                    layoutLog.visibility = View.VISIBLE
-                    renderLogsNow()
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab?) {}
-            override fun onTabReselected(tab: TabLayout.Tab?) {}
-        })
+        
 
         TunnelVpnService.onStateChanged = {
             uiHandler.post { updateButtonState() }
@@ -414,7 +411,7 @@ class MainActivity : AppCompatActivity() {
         layoutSettingsSlowDns = findViewById(R.id.layoutSettingsSlowDns)
         layoutPengaturan = findViewById(R.id.layoutPengaturan)
         scrollLog = findViewById(R.id.scrollLog)
-        tabLayout = findViewById(R.id.tabLayout)
+        
 
         navBeranda = findViewById(R.id.navBeranda)
         navProfil = findViewById(R.id.navProfil)
@@ -799,9 +796,11 @@ class MainActivity : AppCompatActivity() {
         pillBeranda.background = null
         pillProfil.background = null
         pillPengaturan.background = null
-        txtNavBeranda.setTextColor(Color.parseColor("#9CA3AF"))
-        txtNavProfil.setTextColor(Color.parseColor("#9CA3AF"))
-        txtNavPengaturan.setTextColor(Color.parseColor("#9CA3AF"))
+        findViewById<View>(R.id.pillLog)?.background = null
+        txtNavBeranda.setTextColor(Color.parseColor("#94A3B8"))
+        txtNavProfil.setTextColor(Color.parseColor("#94A3B8"))
+        txtNavPengaturan.setTextColor(Color.parseColor("#94A3B8"))
+        findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#94A3B8"))
 
         layoutUtama.visibility = View.GONE
         layoutLog.visibility = View.GONE
@@ -820,7 +819,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnV2RayPaste).visibility = View.GONE
         findViewById<View>(R.id.btnV2RayToggleJson).visibility = View.GONE
         btnClearSelectedApps.visibility = View.GONE
-        btnSaveEditorFab.hide()
+        btnSaveEditorFab.visibility = View.GONE
 
         when (target) {
             "beranda" -> {
@@ -830,8 +829,8 @@ class MainActivity : AppCompatActivity() {
                 tvTopTitle.text = "Rynixx"
                 tvTopTitle.setTextColor(Color.parseColor("#F8FAFC"))
                 tvHeaderStatus.visibility = View.VISIBLE
-                tabLayout.visibility = View.VISIBLE
-                btnConnect.show()
+                
+                btnConnect.visibility = View.VISIBLE
                 if (tabLayout.selectedTabPosition == 0) {
                     layoutUtama.visibility = View.VISIBLE
                 } else {
@@ -845,23 +844,23 @@ class MainActivity : AppCompatActivity() {
             "profil" -> {
                 topBarMain.visibility = View.VISIBLE
                 topBarSettings.visibility = View.GONE
-                ivBrandLogo.visibility = View.GONE
+                ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
                 tvTopTitle.text = "Profil"
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
                 btnAddProfileMenu.visibility = View.VISIBLE
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutProfil.visibility = View.VISIBLE
                 renderProfilesList()
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavProfil.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavProfil.setTextColor(Color.parseColor("#22D3EE"))
             }
             "editor" -> {
                 topBarMain.visibility = View.VISIBLE
                 topBarSettings.visibility = View.GONE
                 btnBackFromEditor.visibility = View.VISIBLE
-                ivBrandLogo.visibility = View.GONE
+                ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
                 tvTopTitle.text = editorProtocol
                 if (editorProtocol == "V2Ray") {
                     findViewById<View>(R.id.btnV2RayPaste).visibility = View.VISIBLE
@@ -869,91 +868,91 @@ class MainActivity : AppCompatActivity() {
                 }
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
-                btnSaveEditorFab.show()
+                
+                
+                btnSaveEditorFab.visibility = View.VISIBLE
                 layoutProfileEditor.visibility = View.VISIBLE
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavProfil.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavProfil.setTextColor(Color.parseColor("#22D3EE"))
             }
             "pengaturan" -> {
                 topBarMain.visibility = View.VISIBLE
                 topBarSettings.visibility = View.GONE
-                ivBrandLogo.visibility = View.GONE
+                ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
                 tvTopTitle.text = "Pengaturan"
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutSettingsMenu.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 refreshAllSettingsLabels()
             }
             "settings_autoping" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "Auto Ping"
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutSettingsAutoPing.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 refreshAllSettingsLabels()
             }
             "settings_vpn" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "Perilaku VPN"
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutSettingsVpnBehavior.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 refreshAllSettingsLabels()
             }
             "settings_tunnel" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "SSH & SlowDNS"
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutSettingsTunnelCore.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 refreshAllSettingsLabels()
             }
             "settings_slowdns" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "SlowDNS"
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutSettingsSlowDns.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 refreshAllSettingsLabels()
             }
             "settings_guide" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "Panduan & Cara Pakai"
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 findViewById<View>(R.id.layoutSettingsGuide).visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
             }
             "settings_apps" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
                 tvSettingsSubTitle.text = "VPN per aplikasi"
                 btnClearSelectedApps.visibility = View.VISIBLE
-                tabLayout.visibility = View.GONE
-                btnConnect.hide()
+                
+                
                 layoutPengaturan.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#E5E7EB"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
                 updateSplitTunnelLabels()
                 loadInstalledAppsAsync()
             }
@@ -1741,7 +1740,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderLogsNow() {
-        tvLogs.text = Html.fromHtml(TunnelLogger.getHtmlLogs(), Html.FROM_HTML_MODE_LEGACY)
+        val fullHtml = Html.fromHtml(TunnelLogger.getHtmlLogs(150), Html.FROM_HTML_MODE_LEGACY)
+        tvLogs.text = fullHtml
+        val compactHtml = Html.fromHtml(TunnelLogger.getHtmlLogs(8), Html.FROM_HTML_MODE_LEGACY)
+        findViewById<TextView>(R.id.tvHomeLogs)?.text = compactHtml
+        val sup = TunnelLogger.suppressedCount
+        findViewById<TextView>(R.id.tvSpamSuppressed)?.text = "$sup spam lines suppressed by Smart Log Compactor"
+        findViewById<TextView>(R.id.tvFullLogSuppressed)?.text = "SMART TERMINAL • $sup SPAM SUPPRESSED"
         scrollLog.post { scrollLog.fullScroll(View.FOCUS_DOWN) }
     }
 
@@ -1821,50 +1826,98 @@ class MainActivity : AppCompatActivity() {
         updateButtonState()
     }
 
+    private fun updateTelemetryHud() {
+        val pPrefs = getSharedPreferences("app_settings", MODE_PRIVATE)
+        val sdSess = pPrefs.getInt("slowdns_sessions", 1)
+        val sdWin = pPrefs.getInt("slowdns_kcp_window", 512)
+        val vpnMtu = pPrefs.getInt("vpn_mtu", 1400)
+        findViewById<TextView>(R.id.tvReactorSpecs)?.text = "$sdSess SESSION  •  KCP $sdWin  •  MTU $vpnMtu"
+
+        val active = getActiveProfile()
+        val proto = active?.optString("protocol", "SSH") ?: "SSH"
+        val meth = active?.optString("method", "SlowDNS") ?: "SlowDNS"
+        findViewById<TextView>(R.id.tvReactorEngine)?.text = "$proto • $meth".uppercase()
+
+        val lastP = TunnelLogger.lastPingMs
+        val tvLivePing = findViewById<TextView>(R.id.tvLivePing)
+        val tvPingStats = findViewById<TextView>(R.id.tvPingStats)
+        val tvPingDot = findViewById<TextView>(R.id.tvPingDot)
+        if (lastP > 0L) {
+            tvLivePing?.text = "$lastP ms"
+            val jStr = String.format("%.1f", TunnelLogger.jitterMs)
+            tvPingStats?.text = "Avg: ${TunnelLogger.avgPingMs} ms • Jitter: $jStr ms"
+            val dotColor = when {
+                lastP < 250L -> "#10B981"
+                lastP < 550L -> "#FBBF24"
+                else -> "#F87171"
+            }
+            tvPingDot?.setTextColor(Color.parseColor(dotColor))
+            if (TunnelVpnService.connectionState == TunnelVpnService.STATE_CONNECTED) {
+                tvHeaderStatus.text = "● CONNECTED • ${lastP}ms"
+            }
+        } else {
+            tvLivePing?.text = "-- ms"
+            tvPingStats?.text = "Avg: -- ms • Jitter: -- ms"
+            tvPingDot?.setTextColor(Color.parseColor("#64748B"))
+        }
+    }
+
     private fun updateButtonState() {
+        val tvHint = findViewById<TextView>(R.id.tvReactorHint)
+        val tvTimer = findViewById<TextView>(R.id.tvSessionTimer)
         when (TunnelVpnService.connectionState) {
             TunnelVpnService.STATE_CONNECTED -> {
-                btnConnect.setImageResource(R.drawable.ic_stop)
-                btnConnect.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#DC2626"))
-                tvHeaderStatus.text = "● Connected"
+                btnConnect.setBackgroundResource(R.drawable.bg_reactor_connected)
+                tvStatusDotLabel.text = "CONNECTED"
+                tvStatusDotLabel.setTextColor(Color.parseColor("#F8FAFC"))
+                tvHint?.text = "TAP TO DISCONNECT"
+                tvHint?.setTextColor(Color.parseColor("#34D399"))
+                val pTxt = if (TunnelLogger.lastPingMs > 0L) " • ${TunnelLogger.lastPingMs}ms" else ""
+                tvHeaderStatus.text = "● CONNECTED$pTxt"
                 tvHeaderStatus.setTextColor(Color.parseColor("#10B981"))
                 tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_online)
-                tvStatusDotLabel.text = "● Terhubung"
-                tvStatusDotLabel.setTextColor(Color.parseColor("#10B981"))
 
+                if (connectedStartTimeMs == 0L) connectedStartTimeMs = System.currentTimeMillis()
                 if (!isTrafficMonitorActive) {
                     isTrafficMonitorActive = true
                     startRealTrafficMonitor()
                 }
             }
             TunnelVpnService.STATE_CONNECTING -> {
-                btnConnect.setImageResource(R.drawable.ic_stop)
-                btnConnect.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D97706"))
-                tvHeaderStatus.text = "● Connecting"
+                btnConnect.setBackgroundResource(R.drawable.bg_reactor_connecting)
+                tvStatusDotLabel.text = "LINKING..."
+                tvStatusDotLabel.setTextColor(Color.parseColor("#FBBF24"))
+                tvHint?.text = "TAP TO CANCEL"
+                tvHint?.setTextColor(Color.parseColor("#FBBF24"))
+                tvHeaderStatus.text = "● CONNECTING"
                 tvHeaderStatus.setTextColor(Color.parseColor("#FBBF24"))
                 tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_offline)
-                tvStatusDotLabel.text = "● Menghubungkan..."
-                tvStatusDotLabel.setTextColor(Color.parseColor("#FBBF24"))
                 isTrafficMonitorActive = false
             }
             else -> {
-                btnConnect.setImageResource(R.drawable.ic_play)
-                btnConnect.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0284C7"))
-                tvHeaderStatus.text = "● Offline"
-                tvHeaderStatus.setTextColor(Color.parseColor("#9CA3AF"))
+                btnConnect.setBackgroundResource(R.drawable.bg_reactor_offline)
+                tvStatusDotLabel.text = "CONNECT"
+                tvStatusDotLabel.setTextColor(Color.parseColor("#F8FAFC"))
+                tvHint?.text = "TAP TO CONNECT"
+                tvHint?.setTextColor(Color.parseColor("#94A3B8"))
+                tvHeaderStatus.text = "● OFFLINE"
+                tvHeaderStatus.setTextColor(Color.parseColor("#94A3B8"))
                 tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_offline)
-                tvStatusDotLabel.text = "● Tidak aktif"
-                tvStatusDotLabel.setTextColor(Color.parseColor("#9CA3AF"))
 
                 isTrafficMonitorActive = false
+                connectedStartTimeMs = 0L
+                sessionRxBytes = 0L
+                sessionTxBytes = 0L
+                tvTimer?.text = "00:00:00"
                 tvStatDown.text = "0 bps"
-                tvStatUp.text = "0 bps"
-                tvStatDownPeak.text = "Puncak 0 bps"
-                tvStatUpPeak.text = "Puncak 0 bps"
+                tvStatUp.text = "↑ 0 bps"
+                tvStatDownPeak.text = "Peak: 0 bps"
+                findViewById<TextView>(R.id.tvSessionBytes)?.text = "0.0 MB ↓  0.0 MB ↑"
                 maxDownPeakBps = 0L
                 maxUpPeakBps = 0L
             }
         }
+        updateTelemetryHud()
     }
 
     private fun startRealTrafficMonitor() {
@@ -1883,6 +1936,8 @@ class MainActivity : AppCompatActivity() {
 
                 val deltaRxBytes = (curRx - lastRxBytes).coerceAtLeast(0L)
                 val deltaTxBytes = (curTx - lastTxBytes).coerceAtLeast(0L)
+                sessionRxBytes += deltaRxBytes
+                sessionTxBytes += deltaTxBytes
 
                 val downBps = (deltaRxBytes * 8L * 1000L) / elapsedMs
                 val upBps = (deltaTxBytes * 8L * 1000L) / elapsedMs
@@ -1895,18 +1950,35 @@ class MainActivity : AppCompatActivity() {
                 if (upBps > maxUpPeakBps) maxUpPeakBps = upBps
 
                 tvStatDown.text = formatBps(downBps)
-                tvStatUp.text = formatBps(upBps)
-                tvStatDownPeak.text = "Puncak ${formatBps(maxDownPeakBps)}"
-                tvStatUpPeak.text = "Puncak ${formatBps(maxUpPeakBps)}"
+                tvStatUp.text = "↑ ${formatBps(upBps)}"
+                tvStatDownPeak.text = "Peak: ${formatBps(maxDownPeakBps)}"
+                findViewById<TextView>(R.id.tvSessionBytes)?.text = "${formatBytesShort(sessionRxBytes)} ↓  ${formatBytesShort(sessionTxBytes)} ↑"
+
+                if (connectedStartTimeMs > 0L) {
+                    val sec = ((now - connectedStartTimeMs) / 1000L).coerceAtLeast(0L)
+                    val hh = sec / 3600L
+                    val mm = (sec % 3600L) / 60L
+                    val ss = sec % 60L
+                    findViewById<TextView>(R.id.tvSessionTimer)?.text = String.format("%02d:%02d:%02d", hh, mm, ss)
+                }
 
                 uiHandler.postDelayed(this, 1000)
             }
         })
     }
 
+    private fun formatBytesShort(bytes: Long): String {
+        return when {
+            bytes >= 1_073_741_824L -> String.format("%.2f GB", bytes / 1_073_741_824.0)
+            bytes >= 1_048_576L -> String.format("%.1f MB", bytes / 1_048_576.0)
+            bytes >= 1024L -> String.format("%.0f KB", bytes / 1024.0)
+            else -> "$bytes B"
+        }
+    }
+
     private fun formatBps(bits: Long): String {
         return when {
-            bits >= 1_000_000L -> String.format("%.1f Mbps", bits / 1_000_000.0)
+            bits >= 1_000_000L -> String.format("%.2f Mbps", bits / 1_000_000.0)
             bits >= 1_000L -> String.format("%.1f kbps", bits / 1_000.0)
             else -> "$bits bps"
         }
