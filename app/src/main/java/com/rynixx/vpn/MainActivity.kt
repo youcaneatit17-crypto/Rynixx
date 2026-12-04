@@ -251,7 +251,7 @@ class MainActivity : AppCompatActivity() {
         }
         btnAddProfileMenu.setOnClickListener { showAddProtocolPopup(it) }
 
-        findViewById<Button>(R.id.btnHomePickProfile).setOnClickListener { showQuickProfileSelector() }
+        findViewById<View>(R.id.btnHomePickProfile).setOnClickListener { showQuickProfileSelector() }
         findViewById<TextView>(R.id.btnHomeEditProfile).setOnClickListener {
             val active = getActiveProfile()
             if (active != null) { if (active.optString("protocol").equals("V2Ray", true)) openV2RayEditor(active) else openProfileEditor(active) } else switchNav("profil")
@@ -329,7 +329,6 @@ class MainActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
                 switchNav("beranda")
-                tabLayout.getTabAt(1)?.select()
                 prepareAndStartVpn()
             }
         }
@@ -831,7 +830,6 @@ class MainActivity : AppCompatActivity() {
                 tvHeaderStatus.visibility = View.VISIBLE
                 
                 btnConnect.visibility = View.VISIBLE
-                if (tabLayout.selectedTabPosition == 0) {
                     layoutUtama.visibility = View.VISIBLE
                 } else {
                     layoutLog.visibility = View.VISIBLE
