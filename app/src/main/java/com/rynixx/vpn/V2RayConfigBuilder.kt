@@ -236,9 +236,15 @@ object V2RayConfigBuilder {
                 }
                 val curStream = firstOutbound.optJSONObject("streamSettings") ?: JSONObject().put("network", "tcp")
                 val netName = curStream.optString("network", "tcp").uppercase()
-                curStream.put("security", "none")
-                curStream.remove("tlsSettings")
-                curStream.remove("realitySettings")
+                val curSec = curStream.optString("security", "none").lowercase()
+                if (curSec != "tls" && curSec != "reality") {
+                    curStream.put("security", "none")
+                    curStream.remove("tlsSettings")
+                    curStream.remove("realitySettings")
+                } else if (customHostSni.trim().isNotEmpty()) {
+                    curStream.optJSONObject("tlsSettings")?.put("serverName", customHostSni.trim())
+                    curStream.optJSONObject("realitySettings")?.put("serverName", customHostSni.trim())
+                }
                 if (!curStream.has("sockopt")) {
                     curStream.put("sockopt", sockopt)
                 }

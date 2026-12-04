@@ -161,7 +161,7 @@ class TunnelVpnService : VpnService() {
         TunnelLogger.log(reason, "#64B5F6")
         updateState(STATE_CONNECTING)
         tunnelJob?.cancel()
-        cleanupCoreProcessOnly()
+        cleanupAllResources()
         lastConfig?.let { startSupervisorLoop(it, token) }
     }
 
@@ -479,7 +479,7 @@ class TunnelVpnService : VpnService() {
             pingJob = launch {
                 val socksProxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", localSocksPort))
                 var failCount = 0
-                var lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
+                var lastRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                 var firstProbe = true
 
                 while (isActive && shouldKeepRunning) {
@@ -498,7 +498,7 @@ class TunnelVpnService : VpnService() {
                     }
                     if (!isActive || !shouldKeepRunning) break
 
-                    val curRxBytes = android.net.TrafficStats.getTotalRxBytes()
+                    val curRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                     val hadTraffic = curRxBytes > lastRxBytes + 2048L
                     lastRxBytes = curRxBytes
 
@@ -514,7 +514,7 @@ class TunnelVpnService : VpnService() {
                         val start = System.currentTimeMillis()
                         executeProbe(socksProxy, pingMethod, fixedTarget, targetHost, targetPort, effectiveTimeoutMs)
                         val ping = (System.currentTimeMillis() - start).coerceAtLeast(1L)
-                        lastRxBytes = android.net.TrafficStats.getTotalRxBytes()
+                        lastRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                         TunnelLogger.recordPing(ping)
                         if (pingMode != "off") {
                             if (failCount > 0) {
@@ -525,7 +525,7 @@ class TunnelVpnService : VpnService() {
                         }
                         failCount = 0
                     } catch (_: Exception) {
-                        val afterRxBytes = android.net.TrafficStats.getTotalRxBytes()
+                        val afterRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                         if (hadTraffic || afterRxBytes > lastRxBytes + 1024L) {
                             lastRxBytes = afterRxBytes
                             failCount = 0

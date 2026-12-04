@@ -49,6 +49,7 @@ object TunnelLogger {
         if (rx >= 0L) tunnelRxBytes = rx
         if (tx >= 0L) tunnelTxBytes = tx
         hasCoreTraffic = true
+        onTelemetryUpdated?.invoke()
     }
 
     private var pingSum: Long = 0L
