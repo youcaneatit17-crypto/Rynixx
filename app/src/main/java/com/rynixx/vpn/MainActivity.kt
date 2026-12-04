@@ -830,14 +830,22 @@ class MainActivity : AppCompatActivity() {
                 tvHeaderStatus.visibility = View.VISIBLE
                 
                 btnConnect.visibility = View.VISIBLE
-                    layoutUtama.visibility = View.VISIBLE
-                } else {
-                    layoutLog.visibility = View.VISIBLE
-                }
+                layoutUtama.visibility = View.VISIBLE
                 pillBeranda.setBackgroundResource(R.drawable.bg_nav_pill)
                 txtNavBeranda.setTextColor(Color.parseColor("#E5E7EB"))
                 refreshActiveProfileHomeCard()
                 refreshAllSettingsLabels()
+            }
+            "log" -> {
+                topBarMain.visibility = View.VISIBLE
+                topBarSettings.visibility = View.GONE
+                ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
+                tvTopTitle.text = "Terminal Log"
+                tvTopTitle.setTextColor(Color.WHITE)
+                tvHeaderStatus.visibility = View.GONE
+                layoutLog.visibility = View.VISIBLE
+                pillLog.setBackgroundResource(R.drawable.bg_nav_pill)
+                txtNavLog.setTextColor(Color.parseColor("#22D3EE"))
             }
             "profil" -> {
                 topBarMain.visibility = View.VISIBLE
