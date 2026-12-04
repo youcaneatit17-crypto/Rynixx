@@ -29,7 +29,7 @@ txt = txt.replace(
 )
 txt = txt.replace(
     "conn.SetWindowSize(turbotunnel.QueueSize/2, turbotunnel.QueueSize/2)",
-    "w := *windowSize\n\tif w < 1 {\n\t\tw = 1\n\t}\n\tif w > 65535 {\n\t\tw = 65535\n\t}\n\tif *pollLimitFlag >= 1 && *pollLimitFlag <= 4096 {\n\t\tpollLimit = *pollLimitFlag\n\t}\n\tconn.SetNoDelay(1, 20, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
+    "w := *windowSize\n\tif w < 1 {\n\t\tw = 1\n\t}\n\tif w > 65535 {\n\t\tw = 65535\n\t}\n\tconn.SetNoDelay(1, 20, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
     1,
 )
 txt = txt.replace(
@@ -39,7 +39,7 @@ txt = txt.replace(
 )
 txt = txt.replace(
     "pconn = NewDNSPacketConn(pconn, remoteAddr, domain)",
-    "pconn = NewDNSPacketConn(pconn, remoteAddr, domain, *dnsType, *edns0Limit, *qnameLimit)",
+    "if *pollLimitFlag >= 1 && *pollLimitFlag <= 4096 {\n\t\tpollLimit = *pollLimitFlag\n\t}\n\tpconn = NewDNSPacketConn(pconn, remoteAddr, domain, *dnsType, *edns0Limit, *qnameLimit)",
     1,
 )
 if "smuxConfig := smux.DefaultConfig()" in txt:
@@ -59,7 +59,7 @@ if cd_g.exists():
     c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 40 * time.Millisecond", c, count=1)
     c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 8 * time.Second", c, count=1)
     c = re.sub(r"pollLimit\s*=\s*\d+", "", c, count=1)
-    c = re.sub(r"\bpollLimit\b", "activePollLimit(pollLimit)", c)
+    c = c.replace("if any {", "if any && len(c.pollChan) < activePollLimit(pollLimit) {", 1)
     c += "\nvar pollLimit = 128\nvar lastDataNano int64\n"
     cd_g.write_text(c)
 
@@ -181,7 +181,7 @@ func activePollLimit(maxLimit int) int {
 
 func extractDNSTTPayload(answer dns.RR) []byte {
 	p := extractDNSTTPayloadRaw(answer)
-	if len(p) > 0 {
+	if len(p) > 32 {
 		atomic.StoreInt64(&lastDataNano, time.Now().UnixNano())
 	}
 	return p

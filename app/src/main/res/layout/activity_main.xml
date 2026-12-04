@@ -828,63 +828,7 @@
                         android:orientation="vertical"
                         android:padding="14dp">
 
-                        <LinearLayout
-                            android:id="@+id/hdrCardMode"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:drawableStart="@drawable/ic_tune"
-                                android:drawablePadding="8dp"
-                                android:gravity="center_vertical"
-                                android:text="Mode"
-                                android:textColor="#F3F4F6"
-                                android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/google_sans" />
-
-                            <TextView
-                                android:id="@+id/arrowCardMode"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="⌃"
-                                android:textColor="#9CA3AF"
-                                android:textSize="16sp"  android:fontFamily="@font/google_sans" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/bodyCardMode"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:orientation="horizontal"
-                            android:visibility="gone">
-
-                            <Button
-                                android:id="@+id/btnModeSingle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="38dp"
-                                android:layout_marginEnd="8dp"
-                                android:backgroundTint="#1E3A5F"
-                                android:text="Standard (1 Sesi)"
-                                android:textAllCaps="false"
-                                android:textColor="#FFFFFF"
-                                android:textSize="12sp"  android:fontFamily="@font/google_sans" />
-
-                            <Button
-                                android:id="@+id/btnModeMulti"
-                                android:layout_width="wrap_content"
-                                android:layout_height="38dp"
-                                android:backgroundTint="#0F172A"
-                                android:text="Multi-Sesi (2x)"
-                                android:textAllCaps="false"
-                                android:textColor="#9CA3AF"
-                                android:textSize="12sp"  android:fontFamily="@font/google_sans" />
-                        </LinearLayout>
                     </LinearLayout>
 
                     <LinearLayout
@@ -1362,22 +1306,6 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="horizontal">
 
-                                <EditText
-                                    android:id="@+id/etSessions"
-                                    android:visibility="gone"
-                                    android:layout_width="0dp"
-                                    android:layout_height="46dp"
-                                    android:layout_marginEnd="6dp"
-                                    android:layout_weight="1"
-                                    android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/google_sans"
-                                    android:hint="Jumlah Sesi (1-16)"
-                                    android:inputType="number"
-                                    android:paddingHorizontal="12dp"
-                                    android:singleLine="true"
-                                    android:textColor="#F3F4F6"
-                                    android:textColorHint="#6B7280"
-                                    android:textSize="13sp" />
 
                                 <EditText
                                     android:id="@+id/etUdpgw"
@@ -1417,7 +1345,6 @@
 <LinearLayout android:id="@+id/layoutV2RaySlowDnsOpts" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" android:visibility="gone">
 <TextView android:id="@+id/tvV2RaySdSessionInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Sesi aktif: 1 sesi (mengikuti Pengaturan -> SlowDNS)" android:textColor="#9CA3AF" android:textSize="11.5sp"  android:fontFamily="@font/google_sans" />
 <Button android:id="@+id/btnOpenSlowDnsFromV2" android:layout_width="match_parent" android:layout_height="38dp" android:backgroundTint="#1E293B" android:text="Atur Session, KCP Window &amp; Kalibrasi ›" android:textAllCaps="false" android:textColor="#38BDF8" android:textSize="12sp"  android:fontFamily="@font/google_sans" />
-<EditText android:id="@+id/etV2RaySessions" android:visibility="gone" android:layout_width="match_parent" android:layout_height="46dp" android:background="@drawable/bg_input" android:fontFamily="@font/google_sans" android:hint="6" android:inputType="number" android:paddingHorizontal="12dp" android:singleLine="true" android:textColor="#F3F4F6" android:textColorHint="#6B7280" android:textSize="13sp" />
 </LinearLayout></LinearLayout>
 
                             <!-- KARTU SERVER -->
@@ -2138,7 +2065,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="14dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3. Optimasi SlowDNS (Record, Session &amp; Kalibrasi)" android:textColor="#FBBF24" android:textSize="14sp" android:textStyle="bold"  android:fontFamily="@font/google_sans" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• DNS Type: NULL &amp; HTTPS (Type 65) paling cepat; pakai AUTO jika operator memfilter record tertentu.
-• Session (1 - 8): Membuka terowongan paralel round-robin agar kecepatan lebih tinggi.
+• Session (1 - 16): Membuka terowongan paralel round-robin agar kecepatan lebih tinggi.
 • KCP Window (64 - 1024): Ukuran buffer paket; 512–1024 cocok untuk download.
 • Kalibrasi Otomatis: Menguji batas QNAME (hingga 255 B) &amp; EDNS0 (hingga 4096 B) sebelum terhubung." android:textColor="#D1D5DB" android:textSize="12.5sp"  android:fontFamily="@font/google_sans" />
                     </LinearLayout>

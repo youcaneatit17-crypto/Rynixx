@@ -189,9 +189,27 @@ object V2RayConfigBuilder {
         if (firstOutbound != null) {
             val cleanBug = bugAddress.trim()
             if (cleanBug.isNotEmpty()) {
+                val bugHost: String
+                val bugPort: Int?
+                if (cleanBug.startsWith("[")) {
+                    bugHost = cleanBug.substringBefore("]").removePrefix("[")
+                    bugPort = cleanBug.substringAfter("]:", "").toIntOrNull()
+                } else if (cleanBug.count { it == ':' } == 1) {
+                    bugHost = cleanBug.substringBefore(":")
+                    bugPort = cleanBug.substringAfter(":").toIntOrNull()
+                } else {
+                    bugHost = cleanBug
+                    bugPort = null
+                }
                 val settings = firstOutbound.optJSONObject("settings")
-                settings?.optJSONArray("vnext")?.optJSONObject(0)?.put("address", cleanBug)
-                settings?.optJSONArray("servers")?.optJSONObject(0)?.put("address", cleanBug)
+                settings?.optJSONArray("vnext")?.optJSONObject(0)?.apply {
+                    put("address", bugHost)
+                    if (bugPort != null && bugPort in 1..65535) put("port", bugPort)
+                }
+                settings?.optJSONArray("servers")?.optJSONObject(0)?.apply {
+                    put("address", bugHost)
+                    if (bugPort != null && bugPort in 1..65535) put("port", bugPort)
+                }
             }
             val cleanHost = customHostSni.trim()
             val stream = firstOutbound.optJSONObject("streamSettings")
@@ -249,7 +267,6 @@ object V2RayConfigBuilder {
                     curStream.put("sockopt", sockopt)
                 }
                 firstOutbound.put("streamSettings", curStream)
-                fullConfig.remove("dns")
                 summary = "${firstOutbound.optString("protocol", "VLESS").uppercase()} • $netName + SlowDNS"
             } else {
                 val curStream = firstOutbound.optJSONObject("streamSettings") ?: JSONObject().put("network", "tcp")
@@ -276,7 +293,11 @@ object V2RayConfigBuilder {
         val sni: String = "",
         val alpn: String = "",
         val fp: String = "chrome",
-        val allowInsecure: Boolean = true
+        val allowInsecure: Boolean = true,
+        val securityType: String = "none",
+        val publicKey: String = "",
+        val shortId: String = "",
+        val headerType: String = "none"
     )
 
     fun parseToEditable(rawInput: String): EditableV2Ray {
@@ -349,8 +370,12 @@ object V2RayConfigBuilder {
         val alpnStr = if (alpnArr != null) (0 until alpnArr.length()).mapNotNull { alpnArr.optString(it) }.joinToString(",") else ""
         val fpStr = tlsObj?.optString("fingerprint", "chrome")?.ifEmpty { "chrome" } ?: "chrome"
         val allowIns = tlsObj?.optBoolean("allowInsecure", true) ?: true
+        val realityObj = stream.optJSONObject("realitySettings")
+        val pbkStr = realityObj?.optString("publicKey", "") ?: ""
+        val sidStr = realityObj?.optString("shortId", "") ?: ""
+        val tcpHeaderType = stream.optJSONObject("tcpSettings")?.optJSONObject("header")?.optString("type", "none") ?: "none"
         val addrPort = if (addr.isNotEmpty()) "$addr:$port" else ""
-        return EditableV2Ray(parsed.remarks, proto, addrPort, uuid, sec, flow, net, path, host, isTls, sni, alpnStr, fpStr, allowIns)
+        return EditableV2Ray(parsed.remarks, proto, addrPort, uuid, sec, flow, net, path, host, isTls, sni, alpnStr, fpStr, allowIns, secType, pbkStr, sidStr, tcpHeaderType)
     }
 
     fun buildOutboundJsonFromEditable(e: EditableV2Ray): String {
@@ -392,9 +417,13 @@ object V2RayConfigBuilder {
         }
 
         val net = e.network.lowercase()
-        val secStr = if (e.tls) "tls" else "none"
+        val secStr = when {
+            e.securityType.equals("reality", ignoreCase = true) || e.publicKey.isNotEmpty() -> "reality"
+            e.tls -> "tls"
+            else -> "none"
+        }
         val sniVal = e.sni.trim().ifEmpty { e.host.trim().ifEmpty { hostPart } }
-        val streamObj = buildStreamSettings(net, "none", e.host.trim(), e.path.trim(), secStr, sniVal, e.alpn, e.fp.ifEmpty { "chrome" }, "", "")
+        val streamObj = buildStreamSettings(net, e.headerType.ifEmpty { "none" }, e.host.trim(), e.path.trim(), secStr, sniVal, e.alpn, e.fp.ifEmpty { "chrome" }, e.publicKey, e.shortId)
         streamObj.optJSONObject("tlsSettings")?.put("allowInsecure", e.allowInsecure)
         outbound.put("streamSettings", streamObj)
 

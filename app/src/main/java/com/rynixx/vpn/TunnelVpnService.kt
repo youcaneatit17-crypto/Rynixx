@@ -117,7 +117,11 @@ class TunnelVpnService : VpnService() {
         val defaultUdpgw = appPrefs.getString("default_udpgw", "7300") ?: "7300"
 
         val method = intent?.getStringExtra("method") ?: "SlowDNS"
-        val useSlowDns = method.contains("SlowDNS", ignoreCase = true)
+        val rawNs = intent?.getStringExtra("ns") ?: ""
+        val rawPubkey = intent?.getStringExtra("pubkey") ?: ""
+        val useSlowDns = method.contains("SlowDNS", ignoreCase = true) ||
+            intent?.getBooleanExtra("useSlowDns", false) == true ||
+            (rawNs.isNotEmpty() && rawPubkey.isNotEmpty())
         val usePayload = method.contains("Payload", ignoreCase = true)
         val useTls = method.contains("TLS", ignoreCase = true)
         val config = TunnelConfig(
@@ -219,7 +223,7 @@ class TunnelVpnService : VpnService() {
             val handshakeTimeoutMs = (appPrefs.getInt("connect_timeout", 45).coerceIn(10, 90)) * 1000L
             val vpnMtu = appPrefs.getInt("vpn_mtu", 1400).coerceIn(1200, 1500)
             val sdMultiLogin = appPrefs.getBoolean("slowdns_multi_login", false)
-            val sdSessionsPref = appPrefs.getInt("slowdns_sessions", 1).coerceIn(1, 8)
+            val sdSessionsPref = appPrefs.getInt("slowdns_sessions", 1).coerceIn(1, 16)
             val sdKcpWindow = appPrefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535)
             val sdPollLimit = appPrefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096)
             val sdAutoCal = appPrefs.getBoolean("slowdns_auto_calibrate", false)
@@ -342,7 +346,8 @@ class TunnelVpnService : VpnService() {
                 "-ssh", config.sshHostPort,
                 "-user", config.user,
                 "-pass", config.pass,
-                "-sessions", config.sessions.toString(),
+                "-sessions", effSessions.toString(),
+                "-udpgw", config.udpgwPort.ifEmpty { "7300" },
                 "-keepalive", keepaliveSec.toString(),
                 "-socks", "127.0.0.1:$localSocksPort"
             )
@@ -512,7 +517,7 @@ class TunnelVpnService : VpnService() {
                         else -> rawTarget
                     }
                     val (targetHost, targetPort) = parsePingTarget(fixedTarget, pingMethod)
-                    val effectiveTimeoutMs = if (config.ns.isNotEmpty()) maxOf(timeoutSec, 10) * 1000 else timeoutSec * 1000
+                    val effectiveTimeoutMs = if (config.ns.isNotEmpty() && pingMode != "agresif") maxOf(timeoutSec, 10) * 1000 else timeoutSec * 1000
 
                     try {
                         val start = System.currentTimeMillis()
@@ -540,7 +545,7 @@ class TunnelVpnService : VpnService() {
                         if (pingMode == "keepalive") {
                             TunnelLogger.log("Auto Ping [$pingMethod] lambat ($targetHost:$targetPort) ($failCount)", "#FFB74D")
                         } else {
-                            val resetLimit = if (config.ns.isNotEmpty()) maxOf(failThreshold, 3) else failThreshold
+                            val resetLimit = if (config.ns.isNotEmpty() && pingMode != "agresif") maxOf(failThreshold, 3) else failThreshold
                             TunnelLogger.log("Auto Ping gagal ($failCount/$resetLimit)", "#FFB74D")
                             if (failCount >= resetLimit) {
                                 TunnelLogger.log("Ambang kegagalan Auto Ping tercapai, mereset koneksi...", "#EF5350")
@@ -698,7 +703,18 @@ class TunnelVpnService : VpnService() {
 
     @Synchronized
     private fun cleanupCoreProcessOnly() {
+        val activeCtrl = ctrlSockName
         ctrlSockName = null
+        if (activeCtrl != null) {
+            try {
+                LocalSocket().use { s ->
+                    s.connect(LocalSocketAddress(activeCtrl, LocalSocketAddress.Namespace.ABSTRACT))
+                    s.soTimeout = 400
+                    s.outputStream.write("STOP\n".toByteArray(Charsets.UTF_8))
+                    s.outputStream.flush()
+                }
+            } catch (_: Exception) {}
+        }
         val proc = coreProcess
         coreProcess = null
         if (proc != null) {

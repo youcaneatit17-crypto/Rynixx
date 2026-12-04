@@ -53,14 +53,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etDns: EditText
     private lateinit var etNs: EditText
     private lateinit var etPubkey: EditText
-    private lateinit var etSessions: EditText
     private lateinit var etSshHostPort: EditText
     private lateinit var etSshUser: EditText
     private lateinit var etSshPass: EditText
     private lateinit var etUdpgw: EditText
-
-    private lateinit var btnModeSingle: Button
-    private lateinit var btnModeMulti: Button
     private var v2SlowDns = false
     private lateinit var btnMethodPayload: Button
     private lateinit var btnMethodTls: Button
@@ -242,7 +238,7 @@ class MainActivity : AppCompatActivity() {
         TunnelLogger.onTelemetryUpdated = { uiHandler.post { updateTelemetryHud() } }
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
-        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 8)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 8)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() };
+        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 16)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() };
         btnBackFromSettings.setOnClickListener {
             when (currentNav) {
                 "settings_autoping", "settings_vpn", "settings_tunnel", "settings_slowdns", "settings_apps", "settings_guide" -> switchNav("pengaturan")
@@ -257,14 +253,6 @@ class MainActivity : AppCompatActivity() {
             if (active != null) { if (active.optString("protocol").equals("V2Ray", true)) openV2RayEditor(active) else openProfileEditor(active) } else switchNav("profil")
         }
         
-        btnModeSingle.setOnClickListener {
-            etSessions.setText("1")
-            updateEditorChips()
-        }
-        btnModeMulti.setOnClickListener {
-            val cur = etSessions.text.toString().trim().toIntOrNull() ?: 1; if (cur <= 1) etSessions.setText("6")
-            updateEditorChips()
-        }
         btnMethodPayload.setOnClickListener {
             usePayloadFlag = !usePayloadFlag
             if (usePayloadFlag) useSlowDnsFlag = false
@@ -426,20 +414,11 @@ class MainActivity : AppCompatActivity() {
         etDns = findViewById(R.id.etDns)
         etNs = findViewById(R.id.etNs)
         etPubkey = findViewById(R.id.etPubkey)
-        etSessions = findViewById(R.id.etSessions)
         etSshHostPort = findViewById(R.id.etSshHostPort)
         etSshUser = findViewById(R.id.etSshUser)
         etSshPass = findViewById(R.id.etSshPass)
         etUdpgw = findViewById(R.id.etUdpgw)
 
-        btnModeSingle = findViewById(R.id.btnModeSingle)
-        btnModeMulti = findViewById(R.id.btnModeMulti)
-        btnModeMulti.text = "Multi-Sesi"
-        etSessions.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { updateEditorChips() }
-            override fun afterTextChanged(s: android.text.Editable?) {}
-        })
         btnMethodPayload = findViewById(R.id.btnMethodPayload)
         btnMethodTls = findViewById(R.id.btnMethodTls)
         btnMethodSlowDns = findViewById(R.id.btnMethodSlowDns)
@@ -786,7 +765,7 @@ class MainActivity : AppCompatActivity() {
                 "Dibatasi • Ketuk untuk menonaktifkan pembatasan baterai"
             }
         }
-        val sdMulti = prefs.getBoolean("slowdns_multi_login", false); val sdSess = prefs.getInt("slowdns_sessions", 1).coerceIn(1, 8); val sdWin = prefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535); val sdPoll = prefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096); val sdAuto = prefs.getBoolean("slowdns_auto_calibrate", false); val sdQname = prefs.getInt("slowdns_qname_limit", 0); val sdEdns0 = prefs.getInt("slowdns_edns0_limit", 0); findViewById<Switch>(R.id.swSdMultiLogin)?.isChecked = sdMulti; findViewById<TextView>(R.id.tvSdSessionVal)?.text = sdSess.toString()
+        val sdMulti = prefs.getBoolean("slowdns_multi_login", false); val sdSess = prefs.getInt("slowdns_sessions", 1).coerceIn(1, 16); val sdWin = prefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535); val sdPoll = prefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096); val sdAuto = prefs.getBoolean("slowdns_auto_calibrate", false); val sdQname = prefs.getInt("slowdns_qname_limit", 0); val sdEdns0 = prefs.getInt("slowdns_edns0_limit", 0); findViewById<Switch>(R.id.swSdMultiLogin)?.isChecked = sdMulti; findViewById<TextView>(R.id.tvSdSessionVal)?.text = sdSess.toString()
         findViewById<TextView>(R.id.tvV2RaySdSessionInfo)?.text = "Sesi aktif: $sdSess sesi (mengikuti Pengaturan -> SlowDNS)"; findViewById<TextView>(R.id.tvSdKcpWindowVal)?.text = sdWin.toString(); findViewById<TextView>(R.id.tvSdPollLimitVal)?.text = sdPoll.toString(); findViewById<Switch>(R.id.swSdAutoCal)?.isChecked = sdAuto; findViewById<TextView>(R.id.tvSdQnameVal)?.text = if (sdQname > 0) "$sdQname B" else "Bawaan"; findViewById<TextView>(R.id.tvSdEdns0Val)?.text = if (sdEdns0 > 0) "$sdEdns0 B" else "Bawaan"; findViewById<TextView>(R.id.tvMenuSlowDnsDesc)?.text = "Sesi $sdSess • KCP $sdWin • Poll $sdPoll • QNAME ${if (sdQname > 0) "${sdQname}B" else "Bawaan"} • EDNS0 ${if (sdEdns0 > 0) "${sdEdns0}B" else "Bawaan"}"; tvPingModeBanner.text = when (pingMode) {
             "keepalive" -> "Ping $target tiap $interval detik untuk menjaga jalur tetap hidup tanpa mereset koneksi."
             "reset" -> "Ping $target tiap $interval detik. Koneksi disambung ulang setelah $threshold kali gagal berturut-turut."
@@ -844,7 +823,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupCollapsibleCards() {
         val pairs = listOf(
-            Triple(R.id.hdrCardMode, R.id.bodyCardMode, R.id.arrowCardMode),
             Triple(R.id.hdrCardMethod, R.id.bodyCardMethod, R.id.arrowCardMethod),
             Triple(R.id.hdrCardPayload, R.id.bodyCardPayload, R.id.arrowCardPayload),
             Triple(R.id.hdrCardSlowDns, R.id.bodyCardSlowDns, R.id.arrowCardSlowDns),
@@ -1069,6 +1047,9 @@ class MainActivity : AppCompatActivity() {
     private fun updateV2RaySlowDnsUi() {
         val btn = findViewById<Button>(R.id.btnV2RaySlowDnsToggle)
         val box = findViewById<View>(R.id.layoutV2RaySlowDnsOpts)
+        val sdSess = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("slowdns_sessions", 1).coerceIn(1, 16)
+        findViewById<TextView>(R.id.tvV2RaySdSessionInfo)?.text = "Sesi aktif: $sdSess sesi (mengikuti Pengaturan -> SlowDNS)"
+        findViewById<View>(R.id.btnOpenSlowDnsFromV2)?.setOnClickListener { switchNav("settings_slowdns") }
         btn.text = if (v2SlowDns) "✓ Metode SlowDNS: Aktif" else "Metode SlowDNS: Nonaktif (Ketuk untuk Aktifkan)"
         btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor(if (v2SlowDns) "#2C3545" else "#161B24"))
         btn.setTextColor(if (v2SlowDns) Color.WHITE else Color.parseColor("#9CA3AF"))
@@ -1077,7 +1058,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setV2RayEditorVisibility(isV2: Boolean) {
-        (findViewById<View>(R.id.hdrCardMode).parent as View).visibility = if (isV2) View.GONE else View.VISIBLE
         cardPayloadSection.visibility = if (!isV2 && usePayloadFlag) View.VISIBLE else View.GONE
         cardTlsSection.visibility = if (!isV2 && useTlsFlag) View.VISIBLE else View.GONE
         cardSlowDnsSection.visibility = if (isV2) (if (v2SlowDns) View.VISIBLE else View.GONE) else (if (useSlowDnsFlag) View.VISIBLE else View.GONE)
@@ -1222,7 +1202,6 @@ class MainActivity : AppCompatActivity() {
             editingProfileId = null; v2SlowDns = false
             etEditProfileName.setText("v2ray${getProfilesArray().length() + 1}")
             spDnsType.setSelection(1); etDns.setText("8.8.8.8"); etNs.setText(""); etPubkey.setText("")
-            findViewById<EditText>(R.id.etV2RaySessions).setText("6")
             findViewById<EditText>(R.id.etV2RayBug).setText("")
             fillV2RayForm(V2RayConfigBuilder.EditableV2Ray())
         } else {
@@ -1233,14 +1212,12 @@ class MainActivity : AppCompatActivity() {
                 (savedNs.isNotEmpty() && savedPub.isNotEmpty())
             spDnsType.setSelection(profile.optInt("dnsTypeIdx", 1).coerceIn(0, dnsTypes.lastIndex))
             etDns.setText(profile.optString("dns", "8.8.8.8")); etNs.setText(savedNs); etPubkey.setText(savedPub)
-            findViewById<EditText>(R.id.etV2RaySessions).setText(profile.optString("sessions", "6"))
             editingProfileId = profile.optString("id")
             etEditProfileName.setText(profile.optString("name", "V2Ray"))
             findViewById<EditText>(R.id.etV2RayBug).setText(profile.optString("v2rayBug", ""))
             val rawSavedLink = profile.optString("v2rayLink", "").trim()
             val ed = runCatching {
-                val built = V2RayConfigBuilder.build(rawSavedLink, profile.optString("v2rayBug", ""), profile.optString("v2rayHost", ""))
-                V2RayConfigBuilder.parseToEditable(built.fullConfigJson)
+                V2RayConfigBuilder.parseToEditable(rawSavedLink)
             }.getOrDefault(V2RayConfigBuilder.EditableV2Ray())
             fillV2RayForm(ed)
             val jStr = if (rawSavedLink.startsWith("{")) {
@@ -1272,7 +1249,6 @@ class MainActivity : AppCompatActivity() {
             etDns.setText("1.1.1.1")
             etNs.setText("")
             etPubkey.setText("")
-            etSessions.setText("1")
             etSshHostPort.setText("127.0.0.1:22")
             etSshUser.setText("")
             etSshPass.setText("")
@@ -1292,7 +1268,6 @@ class MainActivity : AppCompatActivity() {
             etDns.setText(profile.optString("dns", "1.1.1.1"))
             etNs.setText(profile.optString("ns", ""))
             etPubkey.setText(profile.optString("pubkey", ""))
-            etSessions.setText(profile.optString("sessions", "1"))
             etSshHostPort.setText(profile.optString("sshHostPort", "127.0.0.1:22"))
             etSshUser.setText(profile.optString("user", ""))
             etSshPass.setText(profile.optString("pass", ""))
@@ -1304,19 +1279,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateEditorChips() {
-        val sess = etSessions.text.toString().trim().toIntOrNull() ?: 1
-        if (sess <= 1) {
-            btnModeSingle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E3A5F"))
-            btnModeSingle.setTextColor(Color.WHITE)
-            btnModeMulti.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
-            btnModeMulti.setTextColor(Color.parseColor("#9CA3AF"))
-        } else {
-            btnModeMulti.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E3A5F"))
-            btnModeMulti.setTextColor(Color.WHITE)
-            btnModeSingle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
-            btnModeSingle.setTextColor(Color.parseColor("#9CA3AF"))
-        }
-
         fun styleChip(btn: Button, active: Boolean) {
             btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor(if (active) "#2C3545" else "#161B24"))
             btn.setTextColor(if (active) Color.WHITE else Color.parseColor("#9CA3AF"))
@@ -1352,8 +1314,8 @@ class MainActivity : AppCompatActivity() {
                 val id = editingProfileId ?: System.currentTimeMillis().toString()
                 val name = etEditProfileName.text.toString().trim().ifEmpty { parsed.remarks }
                 val v2MethodStr = if (v2SlowDns) "${parsed.summaryMethod} + SlowDNS" else parsed.summaryMethod
-                val v2SessStr = (findViewById<EditText>(R.id.etV2RaySessions).text.toString().trim().toIntOrNull() ?: 6).coerceIn(1, 16).toString()
-                val obj = JSONObject().put("id", id).put("protocol", "V2Ray").put("name", name).put("method", v2MethodStr).put("useSlowDns", v2SlowDns).put("dnsTypeIdx", spDnsType.selectedItemPosition).put("dns", etDns.text.toString().trim().ifEmpty { "8.8.8.8" }).put("ns", etNs.text.toString().trim()).put("pubkey", etPubkey.text.toString().trim()).put("sessions", v2SessStr).put("v2rayLink", finalJson).put("v2rayBug", bugVal).put("v2rayHost", "")
+                val prevHost = (0 until arr.length()).map { arr.getJSONObject(it) }.firstOrNull { it.optString("id") == id }?.optString("v2rayHost", "") ?: ""
+                val obj = JSONObject().put("id", id).put("protocol", "V2Ray").put("name", name).put("method", v2MethodStr).put("useSlowDns", v2SlowDns).put("dnsTypeIdx", spDnsType.selectedItemPosition).put("dns", etDns.text.toString().trim().ifEmpty { "8.8.8.8" }).put("ns", etNs.text.toString().trim()).put("pubkey", etPubkey.text.toString().trim()).put("v2rayLink", finalJson).put("v2rayBug", bugVal).put("v2rayHost", prevHost)
                 val updated = JSONArray(); var replaced = false
                 for (i in 0 until arr.length()) { val cur = arr.getJSONObject(i); if (cur.optString("id") == id) { updated.put(obj); replaced = true } else updated.put(cur) }
                 val finalArr = if (replaced) updated else JSONArray().apply { put(obj); for (i in 0 until updated.length()) put(updated.getJSONObject(i)) }
@@ -1380,11 +1342,10 @@ class MainActivity : AppCompatActivity() {
             put("dns", etDns.text.toString().trim().ifEmpty { "1.1.1.1" })
             put("ns", etNs.text.toString().trim())
             put("pubkey", etPubkey.text.toString().trim())
-            put("sessions", (etSessions.text.toString().trim().toIntOrNull() ?: 1).coerceIn(1, 16).toString())
             put("sshHostPort", etSshHostPort.text.toString().trim().ifEmpty { "127.0.0.1:22" })
             put("user", etSshUser.text.toString().trim())
             put("pass", etSshPass.text.toString().trim())
-            put("udpgw", etUdpgw.text.toString().trim().ifEmpty { "7300" })
+            put("udpgw", etUdpgw.text.toString().trim())
         }
 
         val updated = JSONArray()
@@ -1863,12 +1824,13 @@ class MainActivity : AppCompatActivity() {
     private fun startTunnelService() {
         val active = getActiveProfile() ?: return
         val dnsIdx = active.optInt("dnsTypeIdx", 0).coerceIn(0, dnsTypes.lastIndex)
-        val sessionCount = (active.optString("sessions", "1").toIntOrNull() ?: 1).coerceIn(1, 16)
+        val globalSessions = getSharedPreferences("app_settings", MODE_PRIVATE).getInt("slowdns_sessions", 1).coerceIn(1, 16)
 
         val intent = Intent(this, TunnelVpnService::class.java).apply {
             action = TunnelVpnService.ACTION_START
             putExtra("profileName", active.optString("name", "ss"))
             putExtra("method", active.optString("method", "SlowDNS"))
+            putExtra("useSlowDns", active.optBoolean("useSlowDns", false))
             putExtra("payload", active.optString("payload", ""))
             putExtra("proxy", active.optString("proxy", ""))
             putExtra("sni", active.optString("sni", ""))
@@ -1876,11 +1838,11 @@ class MainActivity : AppCompatActivity() {
             putExtra("dns", active.optString("dns", "1.1.1.1"))
             putExtra("ns", active.optString("ns", ""))
             putExtra("pubkey", active.optString("pubkey", ""))
-            putExtra("sessions", sessionCount)
+            putExtra("sessions", globalSessions)
             putExtra("sshHostPort", active.optString("sshHostPort", "127.0.0.1:22"))
             putExtra("user", active.optString("user", ""))
             putExtra("pass", active.optString("pass", ""))
-            putExtra("udpgw", active.optString("udpgw", "7300"))
+            putExtra("udpgw", active.optString("udpgw", ""))
             putExtra("protocol", active.optString("protocol", "SSH"))
             putExtra("v2rayLink", active.optString("v2rayLink", ""))
             putExtra("v2rayBug", active.optString("v2rayBug", ""))
