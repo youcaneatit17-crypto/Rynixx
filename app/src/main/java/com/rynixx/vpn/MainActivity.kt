@@ -844,8 +844,8 @@ class MainActivity : AppCompatActivity() {
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
                 layoutLog.visibility = View.VISIBLE
-                pillLog.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavLog.setTextColor(Color.parseColor("#22D3EE"))
+                findViewById<View>(R.id.pillLog)?.setBackgroundResource(R.drawable.bg_nav_pill)
+                findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#22D3EE"))
             }
             "profil" -> {
                 topBarMain.visibility = View.VISIBLE
