@@ -292,7 +292,9 @@ class TunnelVpnService : VpnService() {
             val dns2 = appPrefs.getString("vpn_dns2", "1.1.1.1")?.trim().orEmpty().ifEmpty { "1.1.1.1" }
 
             val nativeDir = applicationInfo.nativeLibraryDir
-            val localSocksPort = runCatching { ServerSocket(0).use { it.localPort } }.getOrDefault(1080)
+            val (localSocksPort, v2BridgePort) = runCatching {
+                ServerSocket(0).use { s1 -> ServerSocket(0).use { s2 -> Pair(s1.localPort, s2.localPort) } }
+            }.getOrDefault(Pair(1080, 10809))
             val now = System.currentTimeMillis()
             val tunSockName = "custom_tunnel_fd_$now"
             val controlSock = "custom_tunnel_ctrl_$now"
@@ -309,7 +311,7 @@ class TunnelVpnService : VpnService() {
             }
 
             val coreCmd = if (isV2Ray) {
-                val v2BridgePort = if (v2UseSlowDns) runCatching { ServerSocket(0).use { it.localPort } }.getOrDefault(10809) else 0
+                // v2BridgePort dialokasikan bersama localSocksPort di atas agar tidak bentrok
                 val parsed = V2RayConfigBuilder.build(config.v2rayLink, config.v2rayBug, config.v2rayHost, localSocksPort, v2BridgePort)
                 val cfgFile = File(cacheDir, "xray_active.json")
                 cfgFile.writeText(parsed.fullConfigJson)
@@ -479,7 +481,8 @@ class TunnelVpnService : VpnService() {
             pingJob = launch {
                 val socksProxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", localSocksPort))
                 var failCount = 0
-                var lastRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
+                var pingUsingCore = TunnelLogger.hasCoreTraffic
+                var lastRxBytes = if (pingUsingCore) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                 var firstProbe = true
 
                 while (isActive && shouldKeepRunning) {
@@ -498,7 +501,8 @@ class TunnelVpnService : VpnService() {
                     }
                     if (!isActive || !shouldKeepRunning) break
 
-                    val curRxBytes = if (TunnelLogger.hasCoreTraffic) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
+                    if (!pingUsingCore && TunnelLogger.hasCoreTraffic) { pingUsingCore = true; lastRxBytes = 0L }
+                    val curRxBytes = if (pingUsingCore) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
                     val hadTraffic = curRxBytes > lastRxBytes + 2048L
                     lastRxBytes = curRxBytes
 

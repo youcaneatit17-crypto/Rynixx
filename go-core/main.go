@@ -283,7 +283,22 @@ func (m *tunnelManager) dialSingleSession(id int) (*tunnelSession, error) {
 			}
 		}
 	} else {
-		sshClient, err = ssh.Dial("tcp", targetDialAddr, config)
+		if rawTcp, dErr := net.DialTimeout("tcp", targetDialAddr, 20*time.Second); dErr != nil {
+			err = dErr
+		} else {
+			if tc, ok := rawTcp.(*net.TCPConn); ok {
+				_ = tc.SetNoDelay(true)
+			}
+			trackedTcp := &rxTrackConn{Conn: rawTcp}
+			c, chans, reqs, sshErr := ssh.NewClientConn(trackedTcp, targetDialAddr, config)
+			if sshErr != nil {
+				_ = trackedTcp.Close()
+				err = sshErr
+			} else {
+				sshClient = ssh.NewClient(c, chans, reqs)
+				err = nil
+			}
+		}
 	}
 	if err != nil {
 		if dnsttCmd != nil && dnsttCmd.Process != nil {
@@ -304,6 +319,9 @@ func (m *tunnelManager) dialSingleSession(id int) (*tunnelSession, error) {
 		log.Printf("[ss] Menggunakan algoritma: aes256-ctr / chacha20-poly1305@openssh.com")
 	}
 
+	if sshClient != nil {
+		lastServerRxNs.Store(time.Now().UnixNano())
+	}
 	return &tunnelSession{
 		id:        id,
 		dnsttCmd:  dnsttCmd,

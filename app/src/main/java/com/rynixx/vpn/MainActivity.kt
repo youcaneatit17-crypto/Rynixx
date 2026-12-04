@@ -1915,6 +1915,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateButtonState()
+        updateTelemetryHud()
     }
 
     private fun updateTelemetryHud() {
@@ -2014,6 +2015,10 @@ class MainActivity : AppCompatActivity() {
     private fun startRealTrafficMonitor() {
         val uid = Process.myUid()
         var usingCoreStats = TunnelLogger.hasCoreTraffic
+        if (usingCoreStats) {
+            sessionRxBytes = TunnelLogger.tunnelRxBytes
+            sessionTxBytes = TunnelLogger.tunnelTxBytes
+        }
         lastRxBytes = if (usingCoreStats) TunnelLogger.tunnelRxBytes else TrafficStats.getUidRxBytes(uid).coerceAtLeast(0L)
         lastTxBytes = if (usingCoreStats) TunnelLogger.tunnelTxBytes else TrafficStats.getUidTxBytes(uid).coerceAtLeast(0L)
         lastSampleTime = System.currentTimeMillis()
