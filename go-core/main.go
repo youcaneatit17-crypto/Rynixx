@@ -59,6 +59,7 @@ type tunnelManager struct {
 	pass       string
 	sessions   int
 	kcpWindow  int
+	pollLimit  int
 	qnameLimit int
 	edns0Limit int
 	multiLogin bool
@@ -1115,6 +1116,7 @@ func main() {
 	xrayCfg := flag.String("xraycfg", "", "Path to Xray JSON config")
 	v2Bridge := flag.String("v2bridge", "", "Local TCP bridge for V2Ray over SlowDNS")
 	kcpWindow := flag.Int("window", 512, "KCP window")
+	pollLimit := flag.Int("polllimit", 128, "DNS poll limit")
 	qnameLimit := flag.Int("qname", 0, "QNAME limit")
 	edns0Limit := flag.Int("edns0", 0, "EDNS0 limit")
 	multiLogin := flag.Bool("multilogin", false, "Multi login")
@@ -1398,6 +1400,7 @@ func main() {
 			pass:       *pass,
 			sessions:   *sessions,
 			kcpWindow:  *kcpWindow,
+			pollLimit:  *pollLimit,
 			qnameLimit: *qnameLimit,
 			edns0Limit: *edns0Limit,
 			multiLogin: *multiLogin,

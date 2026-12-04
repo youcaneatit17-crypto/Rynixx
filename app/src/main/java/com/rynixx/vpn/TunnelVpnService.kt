@@ -220,12 +220,13 @@ class TunnelVpnService : VpnService() {
             val vpnMtu = appPrefs.getInt("vpn_mtu", 1400).coerceIn(1200, 1500)
             val sdMultiLogin = appPrefs.getBoolean("slowdns_multi_login", false)
             val sdSessionsPref = appPrefs.getInt("slowdns_sessions", 1).coerceIn(1, 8)
-            val sdKcpWindow = appPrefs.getInt("slowdns_kcp_window", 512).coerceIn(64, 1024)
+            val sdKcpWindow = appPrefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535)
+            val sdPollLimit = appPrefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096)
             val sdAutoCal = appPrefs.getBoolean("slowdns_auto_calibrate", false)
             val sdQnameRaw = appPrefs.getInt("slowdns_qname_limit", 0)
             val sdEdns0Raw = appPrefs.getInt("slowdns_edns0_limit", 0)
             var effQname = if (sdQnameRaw > 0) sdQnameRaw.coerceIn(120, 255) else 0
-            var effEdns0 = if (sdEdns0Raw > 0) sdEdns0Raw.coerceIn(512, 1232) else 0
+            var effEdns0 = if (sdEdns0Raw > 0) sdEdns0Raw.coerceIn(512, 65507) else 0
             if (sdAutoCal && config.ns.isNotEmpty()) {
                 TunnelLogger.log("[ss] SlowDNS: Mengkalibrasi QNAME dan EDNS0", "#90CAF9")
                 withTimeoutOrNull(10000L) {
@@ -315,7 +316,7 @@ class TunnelVpnService : VpnService() {
                 if (v2UseSlowDns) {
                     arrayOf("$nativeDir/libsshcore.so", "-xraybin", "$nativeDir/libxray.so", "-xraycfg", cfgFile.absolutePath,
                         "-v2bridge", "127.0.0.1:$v2BridgePort", "-dnstt", "$nativeDir/libdnstt.so", "-dns", config.dns,
-                        "-type", config.dnsType, "-ns", config.ns, "-pubkey", config.pubkey, "-sessions", effSessions.toString(), "-window", sdKcpWindow.toString(), "-qname", effQname.toString(), "-edns0", effEdns0.toString(), "-multilogin=${if (sdMultiLogin) "true" else "false"}",
+                        "-type", config.dnsType, "-ns", config.ns, "-pubkey", config.pubkey, "-sessions", effSessions.toString(), "-window", sdKcpWindow.toString(), "-polllimit", sdPollLimit.toString(), "-qname", effQname.toString(), "-edns0", effEdns0.toString(), "-multilogin=${if (sdMultiLogin) "true" else "false"}",
                         "-tunbin", "$nativeDir/libtun2socks.so", "-tunsock", tunSockName, "-mtu", syncedTunMtu.toString(),
                         "-ctrlsock", controlSock, "-socks", "127.0.0.1:$localSocksPort")
                 } else {

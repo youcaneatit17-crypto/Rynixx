@@ -24,12 +24,12 @@ assert "pconn = NewDNSPacketConn(pconn, remoteAddr, domain)" in txt, "NewDNSPack
 
 txt = txt.replace(
     "func main()",
-    'var (\n\twindowSize = flag.Int("window", 512, "KCP window size")\n\tqnameLimit = flag.Int("qname", 0, "Max QNAME wire length (0=default)")\n\tedns0Limit = flag.Int("edns0", 0, "Max EDNS0 UDP payload size (0=default)")\n)\n\nfunc main()',
+    'var (\n\twindowSize = flag.Int("window", 512, "KCP window size")\n\tpollLimitFlag = flag.Int("polllimit", 128, "Max concurrent DNS polls")\n\tqnameLimit = flag.Int("qname", 0, "Max QNAME wire length (0=default)")\n\tedns0Limit = flag.Int("edns0", 0, "Max EDNS0 UDP payload size (0=default)")\n)\n\nfunc main()',
     1,
 )
 txt = txt.replace(
     "conn.SetWindowSize(turbotunnel.QueueSize/2, turbotunnel.QueueSize/2)",
-    "w := *windowSize\n\tif w < 64 {\n\t\tw = 64\n\t}\n\tif w > 1024 {\n\t\tw = 1024\n\t}\n\tconn.SetNoDelay(1, 10, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
+    "w := *windowSize\n\tif w < 1 {\n\t\tw = 1\n\t}\n\tif w > 65535 {\n\t\tw = 65535\n\t}\n\tif *pollLimitFlag >= 1 && *pollLimitFlag <= 4096 {\n\t\tpollLimit = *pollLimitFlag\n\t}\n\tconn.SetNoDelay(1, 10, 2, 1)\n\tconn.SetACKNoDelay(true)\n\tconn.SetWindowSize(w, w)",
     1,
 )
 txt = txt.replace(
@@ -58,7 +58,7 @@ if cd_g.exists():
     c = cd_g.read_text()
     c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 15 * time.Millisecond", c, 1)
     c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 1 * time.Second", c, 1)
-    c = re.sub(r"pollLimit\s*=\s*\d+", "pollLimit = 256", c, 1)
+    c = re.sub(r"pollLimit\s*=\s*\d+", "pollLimit = 128", c, 1)
     cd_g.write_text(c)
 
 
@@ -92,7 +92,7 @@ txt = txt.replace(
 )
 txt = txt.replace(
     "func NewDNSPacketConn(transport net.PacketConn, addr net.Addr, domain dns.Name) *DNSPacketConn {",
-    "func NewDNSPacketConn(transport net.PacketConn, addr net.Addr, domain dns.Name, dnsType string, edns0 int, qname int) *DNSPacketConn {\n\tsz := uint16(1200)\n\tif edns0 >= 512 && edns0 <= 1232 {\n\t\tsz = uint16(edns0)\n\t}",
+    "func NewDNSPacketConn(transport net.PacketConn, addr net.Addr, domain dns.Name, dnsType string, edns0 int, qname int) *DNSPacketConn {\n\tsz := uint16(1200)\n\tif edns0 >= 512 && edns0 <= 65507 {\n\t\tsz = uint16(edns0)\n\t}",
     1,
 )
 txt = txt.replace(
