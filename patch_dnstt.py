@@ -56,8 +56,9 @@ if tt_c.exists():
 cd_g = root / "dnstt-client" / "dns.go"
 if cd_g.exists():
     c = cd_g.read_text()
-    c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 15 * time.Millisecond", c, 1)
-    c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 1 * time.Second", c, 1)
+    c = re.sub(r"initPollDelay\s*=\s*[^\n]+", "initPollDelay = 40 * time.Millisecond", c, 1)
+    c = re.sub(r"maxPollDelay\s*=\s*[^\n]+", "maxPollDelay = 8 * time.Second", c, 1)
+    c = c.replace("pollLimit", "activePollLimit(pollLimit, pollDelay)")
     c = re.sub(r"pollLimit\s*=\s*\d+", "", c, 1) + "\nvar pollLimit = 128\n"
     cd_g.write_text(c)
 
@@ -110,6 +111,15 @@ txt = txt.replace("Type:  dns.RRTypeTXT,", "Type:  c.nextRRType(),", 1)
 txt = txt.replace("Class: 4096,", "Class: c.edns0Sz,", 1)
 
 helper_code = """
+func activePollLimit(maxLimit int, delay time.Duration) int {
+	if delay > 250*time.Millisecond {
+		if maxLimit > 4 {
+			return 4
+		}
+	}
+	return maxLimit
+}
+
 func clampDNSCapacity(base int, domain dns.Name, qname int) int {
 \tif qname >= 120 && qname < 255 {
 \t\twireDomain := len(domain.String()) + 2
