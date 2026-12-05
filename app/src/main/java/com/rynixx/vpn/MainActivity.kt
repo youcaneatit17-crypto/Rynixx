@@ -362,63 +362,39 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyGoogleSansToTree(view: View?) {
         view ?: return
-        val interReg = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_regular) } catch (_: Exception) { null } ?: return
-        val interMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium) } catch (_: Exception) { interReg }
-        val interLight = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_light) } catch (_: Exception) { interReg }
-        val jbMono = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular) } catch (_: Exception) { interReg }
-        val jbMonoMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_medium) } catch (_: Exception) { jbMono }
+        val interFont = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
+        } catch (_: Exception) { null } ?: return
+        val interLight = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_light)
+        } catch (_: Exception) { interFont }
+        val jbMono = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.jetbrains_mono)
+        } catch (_: Exception) { interFont }
 
-        val monoIds = setOf(
+        val monoOnlyIds = setOf(
             R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
-            R.id.tvReactorSpecs, R.id.tvHomeProfileSub,
-            R.id.tvStatDownPeak, R.id.tvPingStats, R.id.tvStatUp, R.id.tvStatUpPeak,
-            R.id.tvLogContent, R.id.tvHomeLogs, R.id.tvConsolePeek, R.id.tvConsoleLogsBadge, R.id.tvSpamSuppressed,
-            R.id.btnHomeCopyLog, R.id.btnHomeCleanLog, R.id.btnDrawerDone, R.id.btnCopyLog, R.id.btnClearLog,
-            R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc,
-            R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold,
-            R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw,
-            R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val,
-            R.id.tvSplitModeDesc, R.id.tvSelectedAppsCount, R.id.tvJsonLineNumbers
-        )
-
-        val monoMedIds = setOf(
-            R.id.tvHomeProfileName, R.id.tvStatDown, R.id.tvLivePing, R.id.tvSessionBytes
-        )
-
-        val interMedIds = setOf(
-            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvReactorHint,
-            R.id.txtNavBeranda, R.id.txtNavProfil, R.id.txtNavPengaturan, R.id.txtNavLog
-        )
-
-        val interEditIds = setOf(
-            R.id.etEditProfileName, R.id.etSearchApps
+            R.id.tvReactorSpecs, R.id.tvHomeProfileName, R.id.tvHomeProfileSub,
+            R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvLivePing, R.id.tvPingStats,
+            R.id.tvSessionBytes, R.id.tvStatUp, R.id.tvStatUpPeak,
+            R.id.tvConsolePeek, R.id.tvConsoleLogsBadge, R.id.tvHomeLogs,
+            R.id.tvSpamSuppressed, R.id.tvLogContent, R.id.tvJsonLineNumbers, R.id.etV2RayJsonEditor
         )
 
         fun walk(v: View?) {
             v ?: return
             if (v is TextView) {
-                val txt = v.text?.toString()?.trim() ?: ""
-                val isSectionHeader = txt in setOf("SESSION & TUNNEL", "NETWORK & SYSTEM", "HELP", "SMART TERMINAL")
-                val isPackageName = txt.contains(".") && !txt.contains(" ") && txt.firstOrNull()?.isLowerCase() == true
-                val isMonoValue = v.id in monoIds || isPackageName ||
-                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DISCONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑", "SSH", "V2RAY", "SLOWDNS", "compacted") ||
-                    txt.startsWith("[") || txt.startsWith("> [") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
-                    txt.contains(" · ") || txt.contains(" / ")
-
+                val style = v.typeface?.style ?: Typeface.NORMAL
                 when {
                     v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
-                    isSectionHeader || v.id in monoMedIds -> v.setTypeface(jbMonoMed, Typeface.NORMAL)
-                    isMonoValue -> v.setTypeface(jbMono, Typeface.NORMAL)
-                    v is EditText -> {
-                        if (v.id in interEditIds) v.setTypeface(interReg, Typeface.NORMAL)
-                        else v.setTypeface(jbMono, Typeface.NORMAL)
-                    }
-                    v.id in interMedIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.3f ->
-                        v.setTypeface(interMed, Typeface.NORMAL)
-                    else -> v.setTypeface(interReg, Typeface.NORMAL)
+                    v.id in monoOnlyIds -> v.setTypeface(jbMono, style)
+                    else -> v.setTypeface(interFont, style)
                 }
-            } else if (v is android.view.ViewGroup) {
-                for (i in 0 until v.childCount) walk(v.getChildAt(i))
+            }
+            if (v is android.view.ViewGroup) {
+                for (i in 0 until v.childCount) {
+                    walk(v.getChildAt(i))
+                }
             }
         }
         walk(view)
@@ -897,6 +873,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         spDnsType.adapter = adapter
+        spDnsType.post { applyGoogleSansToTree(spDnsType) }
     }
 
     private fun setupCollapsibleCards() {
@@ -1281,11 +1258,13 @@ class MainActivity : AppCompatActivity() {
         if (sp.adapter == null) {
             val opts = arrayOf("auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero", "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm")
             sp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, opts)
+        sp.post { applyGoogleSansToTree(sp) }
         }
         val spFp = findViewById<Spinner>(R.id.spV2RayFp)
         if (spFp.adapter == null) {
             val fpOpts = arrayOf("chrome", "firefox", "safari", "ios", "edge", "randomized")
             spFp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, fpOpts)
+        spFp.post { applyGoogleSansToTree(spFp) }
         }
         findViewById<Button>(R.id.btnV2ProtoVmess).setOnClickListener { v2Proto = "vmess"; refreshV2RayChips() }
         findViewById<Button>(R.id.btnV2ProtoVless).setOnClickListener { v2Proto = "vless"; refreshV2RayChips() }
@@ -1914,6 +1893,7 @@ class MainActivity : AppCompatActivity() {
                 row.addView(ivIcon)
                 row.addView(textCol)
                 row.addView(cb)
+                applyGoogleSansToTree(row)
                 return row
             }
         }
