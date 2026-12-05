@@ -1569,7 +1569,7 @@ class MainActivity : AppCompatActivity() {
                 text = "Belum ada profil.\nKetuk tombol + di pojok kanan atas untuk membuat atau mengimpor profil."
                 setTextColor(Color.parseColor("#71717A"))
                 textSize = 13f
-                typeface = interReg
+                typeface = Typeface.DEFAULT
                 gravity = Gravity.CENTER
                 setPadding(24, 72, 24, 72)
             }
@@ -1618,13 +1618,13 @@ class MainActivity : AppCompatActivity() {
                 text = name
                 setTextColor(if (isSelected) Color.parseColor("#F4F4F5") else Color.parseColor("#D4D4D8"))
                 textSize = 15f
-                typeface = if (isSelected) interSemi else interReg
+                typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
             }
             val tvSub = TextView(this).apply {
                 text = "${proto.uppercase()} · ${method.uppercase()}"
                 setTextColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#71717A"))
                 textSize = 11f
-                typeface = jbMono
+                typeface = Typeface.MONOSPACE
                 setPadding(0, 4, 0, 0)
             }
             infoCol.addView(tvName)
