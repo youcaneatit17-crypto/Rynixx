@@ -369,25 +369,37 @@ class MainActivity : AppCompatActivity() {
         val jbMonoMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_medium) } catch (_: Exception) { jbMono }
 
         val monoIds = setOf(
-            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine, R.id.tvHomeProfileSub, R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvConsolePeek, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc, R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold, R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw, R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
+            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
+            R.id.tvReactorSpecs, R.id.tvHomeProfileSub,
+            R.id.tvStatDownPeak, R.id.tvPingStats, R.id.tvStatUp, R.id.tvStatUpPeak,
+            R.id.tvLogContent, R.id.tvHomeLogs, R.id.tvConsolePeek, R.id.tvConsoleLogsBadge, R.id.tvSpamSuppressed,
+            R.id.btnHomeCopyLog, R.id.btnHomeCleanLog, R.id.btnDrawerDone, R.id.btnCopyLog, R.id.btnClearLog,
+            R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc,
+            R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold,
+            R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw,
+            R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val,
+            R.id.tvSplitModeDesc, R.id.tvSelectedAppsCount, R.id.tvJsonLineNumbers
         )
 
         val monoMedIds = setOf(
-            R.id.tvHomeProfileName
+            R.id.tvHomeProfileName, R.id.tvStatDown, R.id.tvLivePing, R.id.tvSessionBytes
         )
 
         val interMedIds = setOf(
-            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvHeaderStatus, R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvReactorHint,
+            R.id.txtNavBeranda, R.id.txtNavProfil, R.id.txtNavPengaturan, R.id.txtNavLog
         )
 
-        val interEditIds: Set<Int> = emptySet()
+        val interEditIds = setOf(
+            R.id.etEditProfileName, R.id.etSearchApps
+        )
 
         fun walk(v: View?) {
             v ?: return
             if (v is TextView) {
                 val txt = v.text?.toString()?.trim() ?: ""
                 val isSectionHeader = txt in setOf("SESSION & TUNNEL", "NETWORK & SYSTEM", "HELP", "SMART TERMINAL")
-                val isPackageName = txt.count { it == '.' } >= 2 && !txt.contains(" ") && txt.firstOrNull()?.isLowerCase() == true
+                val isPackageName = txt.contains(".") && !txt.contains(" ") && txt.firstOrNull()?.isLowerCase() == true
                 val isMonoValue = v.id in monoIds || isPackageName ||
                     txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DISCONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑", "SSH", "V2RAY", "SLOWDNS", "compacted") ||
                     txt.startsWith("[") || txt.startsWith("> [") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
@@ -401,7 +413,7 @@ class MainActivity : AppCompatActivity() {
                         if (v.id in interEditIds) v.setTypeface(interReg, Typeface.NORMAL)
                         else v.setTypeface(jbMono, Typeface.NORMAL)
                     }
-                    v.id in interMedIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.5f ->
+                    v.id in interMedIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.3f ->
                         v.setTypeface(interMed, Typeface.NORMAL)
                     else -> v.setTypeface(interReg, Typeface.NORMAL)
                 }
@@ -1869,7 +1881,7 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_semibold)
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
                     typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular)
