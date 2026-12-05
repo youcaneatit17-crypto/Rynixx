@@ -828,8 +828,6 @@
                         android:orientation="vertical" />
 
                     <!-- Blok Backup/Impor JSON dipindahkan ke dialog tombol + -->
-
-                    </LinearLayout>
                 </LinearLayout>
             </ScrollView>
 
