@@ -384,8 +384,8 @@ class MainActivity : AppCompatActivity() {
         )
 
         val mediumIds = setOf(
-            R.id.tvStatusText, R.id.tvHomeProfileName,
-            R.id.navHome, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+            R.id.tvHeaderStatus, R.id.tvHomeProfileName,
+            R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
         )
 
         fun walk(v: View?) {
