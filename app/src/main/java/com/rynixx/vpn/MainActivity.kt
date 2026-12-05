@@ -392,7 +392,7 @@ class MainActivity : AppCompatActivity() {
                     curTf === Typeface.MONOSPACE ||
                     txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑") ||
                     txt.startsWith("[") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
-                    txt.contains(" · ") || txt.matches(Regex("^[0-9.:/]+(\s*(ms|bps|KB|MB|GB|s|B))?$"))
+                    txt.contains(" · ") || txt.matches(Regex("^[0-9.:/]+(\\s*(ms|bps|KB|MB|GB|s|B))?$"))
 
                 when {
                     v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
