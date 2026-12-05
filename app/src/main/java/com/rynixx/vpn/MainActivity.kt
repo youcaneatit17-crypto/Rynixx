@@ -95,7 +95,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvTopTitle: TextView
     private lateinit var tvSettingsSubTitle: TextView
 
-    private lateinit var layoutUtama: ScrollView
+    private lateinit var layoutUtama: android.view.ViewGroup
     private lateinit var layoutLog: LinearLayout
     private lateinit var layoutProfil: ScrollView
     private lateinit var layoutProfileEditor: ScrollView
