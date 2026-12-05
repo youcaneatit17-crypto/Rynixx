@@ -360,37 +360,10 @@ class MainActivity : AppCompatActivity() {
     private var reactorPulseAnimator: android.animation.ObjectAnimator? = null
 
 
-    private fun applyGoogleSansToTree(view: View?) {
-        view ?: return
-        val interFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
-        } catch (_: Exception) { null } ?: return
-        val interLight = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_light)
-        } catch (_: Exception) { interFont }
 
-        fun walk(v: View?) {
-            v ?: return
-            if (v is TextView) {
-                val style = v.typeface?.style ?: Typeface.NORMAL
-                if (v.id == R.id.tvSessionTimer) {
-                    v.setTypeface(interLight, Typeface.NORMAL)
-                } else {
-                    v.setTypeface(interFont, style)
-                }
-            }
-            if (v is android.view.ViewGroup) {
-                for (i in 0 until v.childCount) {
-                    walk(v.getChildAt(i))
-                }
-            }
-        }
-        walk(view)
-    }
 
     private fun AlertDialog.Builder.showStyled(): AlertDialog {
         val dlg = this.show()
-        dlg.window?.decorView?.let { applyGoogleSansToTree(it) }
         return dlg
     }
 
@@ -861,7 +834,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
         spDnsType.adapter = adapter
-        spDnsType.post { applyGoogleSansToTree(spDnsType) }
     }
 
     private fun setupCollapsibleCards() {
@@ -1075,7 +1047,6 @@ class MainActivity : AppCompatActivity() {
             layoutSettingsTunnelCore, layoutSettingsSlowDns,
             findViewById(R.id.layoutSettingsGuide), layoutPengaturan
         ).firstOrNull { it != null && it.visibility == View.VISIBLE }
-        applyGoogleSansToTree(activePage)
         animatePageEntrance(activePage)
     }
 
@@ -1113,7 +1084,6 @@ class MainActivity : AppCompatActivity() {
             textSize = 12f
             minLines = 4
             maxLines = 8
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter)
             setPadding(36, 28, 36, 28)
         }
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
@@ -1246,13 +1216,11 @@ class MainActivity : AppCompatActivity() {
         if (sp.adapter == null) {
             val opts = arrayOf("auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero", "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm")
             sp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, opts)
-        sp.post { applyGoogleSansToTree(sp) }
         }
         val spFp = findViewById<Spinner>(R.id.spV2RayFp)
         if (spFp.adapter == null) {
             val fpOpts = arrayOf("chrome", "firefox", "safari", "ios", "edge", "randomized")
             spFp.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, fpOpts)
-        spFp.post { applyGoogleSansToTree(spFp) }
         }
         findViewById<Button>(R.id.btnV2ProtoVmess).setOnClickListener { v2Proto = "vmess"; refreshV2RayChips() }
         findViewById<Button>(R.id.btnV2ProtoVless).setOnClickListener { v2Proto = "vless"; refreshV2RayChips() }
@@ -1589,14 +1557,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun getGoogleSansTypeface(): Typeface? {
         return cachedGoogleSans ?: runCatching {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_regular)
         }.getOrNull()?.also { cachedGoogleSans = it }
     }
 
     private fun renderProfilesList() {
-        val interSemi = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_semibold)
-        val interReg = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_regular)
-        val jbMono = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
         profilesContainer.removeAllViews()
         val arr = getProfilesArray()
         val activeId = getActiveProfile()?.optString("id") ?: ""
@@ -1848,10 +1812,8 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_regular)
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
@@ -1881,7 +1843,6 @@ class MainActivity : AppCompatActivity() {
                 row.addView(ivIcon)
                 row.addView(textCol)
                 row.addView(cb)
-                applyGoogleSansToTree(row)
                 return row
             }
         }

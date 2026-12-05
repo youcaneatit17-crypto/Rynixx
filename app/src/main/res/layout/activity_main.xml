@@ -43,7 +43,6 @@
                 android:id="@+id/tvTopTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter"
                 android:text="rynixx."
                 android:textColor="#F4F4F5"
                 android:textSize="19sp"
@@ -54,7 +53,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:fontFamily="@font/inter"
                 android:text="v2.0"
                 android:textColor="#52525B"
                 android:textSize="11sp"
@@ -72,7 +70,6 @@
             android:id="@+id/tvLocalIp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter"
             android:text="127.0.0.1"
             android:textColor="#71717A"
             android:textSize="11sp" />
@@ -81,7 +78,7 @@
             android:id="@+id/tvHeaderStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="gone"  android:fontFamily="@font/inter" />
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/btnAddProfileMenu"
@@ -89,7 +86,6 @@
             android:layout_height="38dp"
             android:layout_marginStart="6dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:fontFamily="@font/inter"
             android:gravity="center"
             android:text="+"
             android:textColor="#10B981"
@@ -109,7 +105,6 @@
             android:layout_width="40dp"
             android:layout_height="38dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:fontFamily="@font/inter"
             android:gravity="center"
             android:text="&lt;&gt;"
             android:textColor="#10B981"
@@ -153,7 +148,7 @@
             android:text="Pengaturan"
             android:textColor="#F4F4F5"
             android:textSize="17sp"
-            android:textStyle="bold"  android:fontFamily="@font/inter" />
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnClearSelectedApps"
@@ -165,7 +160,7 @@
             android:text="+"
             android:textColor="#E4E4E7"
             android:textSize="24sp"
-            android:visibility="gone"  android:fontFamily="@font/inter" />
+            android:visibility="gone" />
     </LinearLayout>
 
     <!-- MAIN CONTENT FRAME -->
@@ -215,7 +210,6 @@
                             android:id="@+id/tvStatusDotLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.18"
                             android:text="STANDBY"
                             android:textColor="#71717A"
@@ -227,7 +221,6 @@
                         android:id="@+id/tvSessionTimer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_light"
                         android:letterSpacing="-0.04"
                         android:fontFeatureSettings="tnum"
                         android:text="00:00:00"
@@ -271,7 +264,6 @@
                                 android:id="@+id/tvReactorHint"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="Disconnected"
                                 android:textColor="#E4E4E7"
                                 android:textSize="13sp"
@@ -282,7 +274,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:fontFamily="@font/inter"
                                 android:text="tap switch to start"
                                 android:textColor="#71717A"
                                 android:textSize="11sp" />
@@ -307,7 +298,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:fontFamily="@font/inter"
                             android:maxLines="1"
                             android:text="Default"
                             android:textColor="#F4F4F5"
@@ -318,7 +308,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="6dp"
-                            android:fontFamily="@font/inter"
                             android:text="·"
                             android:textColor="#3F3F46"
                             android:textSize="13sp" />
@@ -327,7 +316,6 @@
                             android:id="@+id/tvActiveProtocolBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:text="SSH / SLOWDNS"
                             android:textColor="#71717A"
                             android:textSize="12sp" />
@@ -340,20 +328,20 @@
                             android:paddingEnd="4dp"
                             android:text="›"
                             android:textColor="#71717A"
-                            android:textSize="16sp"  android:fontFamily="@font/inter" />
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvReactorEngine"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:visibility="gone"  android:fontFamily="@font/inter" />
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/tvHomeProfileSub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:visibility="gone"  android:fontFamily="@font/inter" />
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- Borderless Sparkline directly on Canvas -->
@@ -391,7 +379,6 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.12"
                             android:text="DOWN"
                             android:textColor="#71717A"
@@ -402,7 +389,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:fontFamily="@font/inter"
                             android:text="0 bps"
                             android:textColor="#F4F4F5"
                             android:textSize="14sp"
@@ -413,7 +399,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:fontFamily="@font/inter"
                             android:text="peak 0 bps"
                             android:textColor="#52525B"
                             android:textSize="10sp" />
@@ -441,7 +426,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:letterSpacing="0.12"
                                 android:text="LATENCY"
                                 android:textColor="#71717A"
@@ -454,7 +438,7 @@
                                 android:layout_marginStart="4dp"
                                 android:text="●"
                                 android:textColor="#52525B"
-                                android:textSize="8sp"  android:fontFamily="@font/inter" />
+                                android:textSize="8sp" />
                         </LinearLayout>
 
                         <TextView
@@ -462,7 +446,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:fontFamily="@font/inter"
                             android:text="-- ms"
                             android:textColor="#F4F4F5"
                             android:textSize="14sp"
@@ -473,7 +456,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:fontFamily="@font/inter"
                             android:text="jit -- ms"
                             android:textColor="#52525B"
                             android:textSize="10sp" />
@@ -495,7 +477,6 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.12"
                             android:text="DATA"
                             android:textColor="#71717A"
@@ -506,7 +487,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
-                            android:fontFamily="@font/inter"
                             android:text="0.0 MB ↓"
                             android:textColor="#F4F4F5"
                             android:textSize="14sp"
@@ -517,7 +497,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:fontFamily="@font/inter"
                             android:text="0.0 MB ↑"
                             android:textColor="#52525B"
                             android:textSize="10sp" />
@@ -526,7 +505,7 @@
                             android:id="@+id/tvStatUpPeak"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:visibility="gone"  android:fontFamily="@font/inter" />
+                            android:visibility="gone" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -553,7 +532,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
-                        android:fontFamily="@font/inter"
                         android:text="&gt;"
                         android:textColor="#10B981"
                         android:textSize="11.5sp" />
@@ -564,7 +542,6 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
-                        android:fontFamily="@font/inter"
                         android:maxLines="1"
                         android:text="[IDLE] Tunnel standby"
                         android:textColor="#A1A1AA"
@@ -575,7 +552,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:fontFamily="@font/inter"
                         android:letterSpacing="0.08"
                         android:text="LOGS ↑"
                         android:textColor="#71717A"
@@ -625,7 +601,6 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter"
                         android:letterSpacing="0.1"
                         android:text="SMART TERMINAL"
                         android:textColor="#F4F4F5"
@@ -637,7 +612,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:fontFamily="@font/inter"
                         android:text="compacted"
                         android:textColor="#10B981"
                         android:textSize="10sp" />
@@ -648,7 +622,6 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="@font/inter"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Copy"
@@ -661,7 +634,6 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="@font/inter"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Clear"
@@ -674,7 +646,6 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="@font/inter"
                         android:paddingStart="8dp"
                         android:paddingVertical="4dp"
                         android:text="Done"
@@ -699,7 +670,6 @@
                         android:id="@+id/tvHomeLogs"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter"
                         android:lineSpacingExtra="4dp"
                         android:textColor="#A1A1AA"
                         android:textIsSelectable="true"
@@ -717,7 +687,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:fontFamily="@font/inter"
                     android:text="0 spam lines suppressed"
                     android:textColor="#71717A"
                     android:textSize="10sp" />
@@ -747,7 +716,6 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/inter"
                     android:letterSpacing="0.08"
                     android:text="SMART TERMINAL"
                     android:textColor="#71717A"
@@ -761,7 +729,6 @@
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="@font/inter"
                     android:paddingVertical="4dp"
                     android:text="Copy"
                     android:textColor="#10B981"
@@ -774,7 +741,6 @@
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="@font/inter"
                     android:paddingVertical="4dp"
                     android:text="Clear"
                     android:textColor="#71717A"
@@ -798,7 +764,6 @@
                     android:id="@+id/tvLogContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter"
                     android:lineSpacingExtra="5dp"
                     android:text="00:00:00 [SYS] Siap menyambungkan terowongan."
                     android:textColor="#A1A1AA"
@@ -871,7 +836,7 @@
                             android:textColor="#FFFFFF"
                             android:textColorHint="#71717A"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter" />
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -910,7 +875,7 @@
                                 android:text="Metode"
                                 android:textColor="#F4F4F5"
                                 android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/arrowCardMethod"
@@ -918,7 +883,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="⌃"
                                 android:textColor="#A1A1AA"
-                                android:textSize="16sp"  android:fontFamily="@font/inter" />
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <HorizontalScrollView
@@ -942,7 +907,7 @@
                                     android:text="Payload"
                                     android:textAllCaps="false"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="12sp" />
 
                                 <Button
                                     android:id="@+id/btnMethodTls"
@@ -953,7 +918,7 @@
                                     android:text="TLS"
                                     android:textAllCaps="false"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="12sp" />
 
                                 <Button
                                     android:id="@+id/btnMethodSlowDns"
@@ -964,7 +929,7 @@
                                     android:text="SlowDNS"
                                     android:textAllCaps="false"
                                     android:textColor="#FFFFFF"
-                                    android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="12sp" />
 
                                 <Button
                                     android:id="@+id/btnMethodDirect"
@@ -974,7 +939,7 @@
                                     android:text="Direct SSH"
                                     android:textAllCaps="false"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="12sp" />
                             </LinearLayout>
                         </HorizontalScrollView>
                     </LinearLayout>
@@ -1007,7 +972,7 @@
                                 android:text="Payload"
                                 android:textColor="#F4F4F5"
                                 android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/arrowCardPayload"
@@ -1015,7 +980,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="⌃"
                                 android:textColor="#A1A1AA"
-                                android:textSize="16sp"  android:fontFamily="@font/inter" />
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1031,7 +996,7 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="Payload kustom"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etCustomPayload"
@@ -1039,7 +1004,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="12dp"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:gravity="top|start"
                                 android:hint="GET / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf][crlf]"
                                 android:inputType="textMultiLine|textNoSuggestions"
@@ -1055,14 +1019,13 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="Proxy jarak jauh"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etRemoteProxy"
                                 android:layout_width="match_parent"
                                 android:layout_height="46dp"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:hint="104.18.1.196:80"
                                 android:paddingHorizontal="12dp"
                                 android:singleLine="true"
@@ -1076,7 +1039,7 @@
                                 android:layout_marginTop="6dp"
                                 android:text="Gunakan host:port. Tambahkan user:pass@ di depan host jika perlu. IPv6: [2001:db8::1]:80 atau user:pass@[2001:db8::1]:80."
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -1100,7 +1063,7 @@
                             android:text="TLS / SSL (SNI)"
                             android:textColor="#F4F4F5"
                             android:textSize="14sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1109,14 +1072,13 @@
                             android:layout_marginBottom="4dp"
                             android:text="Server Name Indication (SNI)"
                             android:textColor="#A1A1AA"
-                            android:textSize="11sp"  android:fontFamily="@font/inter" />
+                            android:textSize="11sp" />
 
                         <EditText
                             android:id="@+id/etTlsSni"
                             android:layout_width="match_parent"
                             android:layout_height="46dp"
                             android:background="@drawable/bg_input"
-                            android:fontFamily="@font/inter"
                             android:hint="investors.spotify.com"
                             android:paddingHorizontal="12dp"
                             android:singleLine="true"
@@ -1151,7 +1113,7 @@
                                 android:text="SlowDNS"
                                 android:textColor="#F4F4F5"
                                 android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/arrowCardSlowDns"
@@ -1159,7 +1121,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="⌃"
                                 android:textColor="#A1A1AA"
-                                android:textSize="16sp"  android:fontFamily="@font/inter" />
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1175,7 +1137,7 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="Type"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <Spinner
                                 android:id="@+id/spDnsType"
@@ -1191,7 +1153,7 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="DNS (Domain Name System)"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etDns"
@@ -1199,7 +1161,6 @@
                                 android:layout_height="46dp"
                                 android:layout_marginBottom="10dp"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:hint="1.1.1.1"
                                 android:paddingHorizontal="12dp"
                                 android:singleLine="true"
@@ -1213,7 +1174,7 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="NS (Nameserver)"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etNs"
@@ -1221,7 +1182,6 @@
                                 android:layout_height="46dp"
                                 android:layout_marginBottom="10dp"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:hint="ns.domain.com"
                                 android:paddingHorizontal="12dp"
                                 android:singleLine="true"
@@ -1235,14 +1195,13 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="Kunci publik"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etPubkey"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:hint="64-char hex public key"
                                 android:minHeight="46dp"
                                 android:paddingHorizontal="12dp"
@@ -1277,7 +1236,7 @@
                                 android:text="Akun SSH &amp; UDPGW"
                                 android:textColor="#F4F4F5"
                                 android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/arrowCardSsh"
@@ -1285,7 +1244,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="⌃"
                                 android:textColor="#A1A1AA"
-                                android:textSize="16sp"  android:fontFamily="@font/inter" />
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1301,7 +1260,7 @@
                                 android:layout_marginBottom="4dp"
                                 android:text="Host:Port SSH"
                                 android:textColor="#A1A1AA"
-                                android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                android:textSize="11sp" />
 
                             <EditText
                                 android:id="@+id/etSshHostPort"
@@ -1309,7 +1268,6 @@
                                 android:layout_height="46dp"
                                 android:layout_marginBottom="10dp"
                                 android:background="@drawable/bg_input"
-                                android:fontFamily="@font/inter"
                                 android:hint="127.0.0.1:22"
                                 android:paddingHorizontal="12dp"
                                 android:singleLine="true"
@@ -1330,7 +1288,6 @@
                                     android:layout_marginEnd="6dp"
                                     android:layout_weight="1"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="Username"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1345,7 +1302,6 @@
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="Password"
                                     android:inputType="textPassword"
                                     android:paddingHorizontal="12dp"
@@ -1368,7 +1324,6 @@
                                     android:layout_marginStart="6dp"
                                     android:layout_weight="1"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="UDPGW (7300)"
                                     android:inputType="number"
                                     android:paddingHorizontal="12dp"
@@ -1395,10 +1350,10 @@
                             android:layout_height="wrap_content"
                             android:orientation="vertical">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-<Button android:id="@+id/btnV2RaySlowDnsToggle" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="#18181B" android:text="Metode SlowDNS: Nonaktif (Ketuk untuk Aktifkan)" android:textAllCaps="false" android:textColor="#A1A1AA" android:textSize="12sp"  android:fontFamily="@font/inter" />
+<Button android:id="@+id/btnV2RaySlowDnsToggle" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="#18181B" android:text="Metode SlowDNS: Nonaktif (Ketuk untuk Aktifkan)" android:textAllCaps="false" android:textColor="#A1A1AA" android:textSize="12sp" />
 <LinearLayout android:id="@+id/layoutV2RaySlowDnsOpts" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" android:visibility="gone">
-<TextView android:id="@+id/tvV2RaySdSessionInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Sesi aktif: 1 sesi (mengikuti Pengaturan -&gt; SlowDNS)" android:textColor="#A1A1AA" android:textSize="11.5sp"  android:fontFamily="@font/inter" />
-<Button android:id="@+id/btnOpenSlowDnsFromV2" android:layout_width="match_parent" android:layout_height="38dp" android:backgroundTint="#27272A" android:text="Atur Session, KCP Window &amp; Kalibrasi ›" android:textAllCaps="false" android:textColor="#34D399" android:textSize="12sp"  android:fontFamily="@font/inter" />
+<TextView android:id="@+id/tvV2RaySdSessionInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Sesi aktif: 1 sesi (mengikuti Pengaturan -&gt; SlowDNS)" android:textColor="#A1A1AA" android:textSize="11.5sp" />
+<Button android:id="@+id/btnOpenSlowDnsFromV2" android:layout_width="match_parent" android:layout_height="38dp" android:backgroundTint="#27272A" android:text="Atur Session, KCP Window &amp; Kalibrasi ›" android:textAllCaps="false" android:textColor="#34D399" android:textSize="12sp" />
 </LinearLayout></LinearLayout>
 
                             <!-- KARTU SERVER -->
@@ -1420,7 +1375,7 @@
                                     android:text="Server"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14sp"
-                                    android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                    android:textStyle="bold" />
 
                                 <HorizontalScrollView
                                     android:layout_width="match_parent"
@@ -1442,7 +1397,7 @@
                                             android:text="✓ VMess"
                                             android:textAllCaps="false"
                                             android:textColor="#FFFFFF"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2ProtoVless"
@@ -1453,7 +1408,7 @@
                                             android:text="VLESS"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2ProtoTrojan"
@@ -1464,7 +1419,7 @@
                                             android:text="Trojan"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2ProtoSs"
@@ -1474,7 +1429,7 @@
                                             android:text="Shadowsocks"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
                                     </LinearLayout>
                                 </HorizontalScrollView>
 
@@ -1484,14 +1439,13 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="Alamat server:port"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RayAddrPort"
                                     android:layout_width="match_parent"
                                     android:layout_height="46dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="104.18.1.196:443"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1505,7 +1459,7 @@
                                     android:layout_marginTop="6dp"
                                     android:text="Gunakan host:port, contoh v2ray.example.com:443 atau [2001:db8::1]:443"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
                             </LinearLayout>
 
                             <!-- KARTU AKUN -->
@@ -1527,7 +1481,7 @@
                                     android:text="Akun"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14sp"
-                                    android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:id="@+id/tvV2RayUuidLabel"
@@ -1536,7 +1490,7 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="UUID"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RayUuid"
@@ -1544,7 +1498,6 @@
                                     android:layout_height="46dp"
                                     android:layout_marginBottom="10dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1558,7 +1511,7 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="Keamanan"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <Spinner
                                     android:id="@+id/spV2RaySecurity"
@@ -1574,14 +1527,13 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="Flow / AlterID (Opsional)"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RayFlow"
                                     android:layout_width="match_parent"
                                     android:layout_height="46dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="0 atau xtls-rprx-vision"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1608,7 +1560,7 @@
                                     android:text="Transport"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14sp"
-                                    android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                    android:textStyle="bold" />
 
                                 <HorizontalScrollView
                                     android:layout_width="match_parent"
@@ -1630,7 +1582,7 @@
                                             android:text="✓ WebSocket"
                                             android:textAllCaps="false"
                                             android:textColor="#FFFFFF"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2NetTcp"
@@ -1641,7 +1593,7 @@
                                             android:text="TCP"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2NetHu"
@@ -1652,7 +1604,7 @@
                                             android:text="HTTPUpgrade"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2NetXhttp"
@@ -1663,7 +1615,7 @@
                                             android:text="XHTTP"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
 
                                         <Button
                                             android:id="@+id/btnV2NetGrpc"
@@ -1673,7 +1625,7 @@
                                             android:text="gRPC"
                                             android:textAllCaps="false"
                                             android:textColor="#A1A1AA"
-                                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                            android:textSize="12sp" />
                                     </LinearLayout>
                                 </HorizontalScrollView>
 
@@ -1683,7 +1635,7 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="Path / ServiceName"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RayPath"
@@ -1691,7 +1643,6 @@
                                     android:layout_height="46dp"
                                     android:layout_marginBottom="10dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="/vmess"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1705,7 +1656,7 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="Host (Header)"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RayHost"
@@ -1713,7 +1664,6 @@
                                     android:layout_height="46dp"
                                     android:layout_marginBottom="10dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="bug.host.com"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
@@ -1737,14 +1687,14 @@
                                         android:text="TLS: Off"
                                         android:textAllCaps="false"
                                         android:textColor="#A1A1AA"
-                                        android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                        android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:text="Aktifkan TLS / SNI di bawah"
                                         android:textColor="#A1A1AA"
-                                        android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                        android:textSize="11sp" />
                                 </LinearLayout>
 
                                 <TextView
@@ -1753,7 +1703,7 @@
                                     android:layout_marginBottom="4dp"
                                     android:text="SNI (Server Name Indication)"
                                     android:textColor="#A1A1AA"
-                                    android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                    android:textSize="11sp" />
 
                                 <EditText
                                     android:id="@+id/etV2RaySni"
@@ -1761,28 +1711,27 @@
                                     android:layout_height="46dp"
                                     android:layout_marginBottom="10dp"
                                     android:background="@drawable/bg_input"
-                                    android:fontFamily="@font/inter"
                                     android:hint="sni.domain.com"
                                     android:paddingHorizontal="12dp"
                                     android:singleLine="true"
                                     android:textColor="#F4F4F5"
                                     android:textColorHint="#71717A"
                                     android:textSize="13sp" />
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="Bug / CDN Address (Opsional)" android:textColor="#A1A1AA" android:textSize="11sp"  android:fontFamily="@font/inter" />
-                                <EditText android:id="@+id/etV2RayBug" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_input" android:fontFamily="@font/inter" android:hint="IP/domain CDN (misal 104.18.1.196)" android:paddingHorizontal="12dp" android:singleLine="true" android:textColor="#F4F4F5" android:textColorHint="#71717A" android:textSize="13sp" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="Bug / CDN Address (Opsional)" android:textColor="#A1A1AA" android:textSize="11sp" />
+                                <EditText android:id="@+id/etV2RayBug" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_input" android:hint="IP/domain CDN (misal 104.18.1.196)" android:paddingHorizontal="12dp" android:singleLine="true" android:textColor="#F4F4F5" android:textColorHint="#71717A" android:textSize="13sp" />
                                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
                                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
-                                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="ALPN" android:textColor="#A1A1AA" android:textSize="11sp"  android:fontFamily="@font/inter" />
-                                        <EditText android:id="@+id/etV2RayAlpn" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_input" android:fontFamily="@font/inter" android:hint="h2,http/1.1" android:paddingHorizontal="10dp" android:singleLine="true" android:textColor="#F4F4F5" android:textColorHint="#71717A" android:textSize="12.5sp" />
+                                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="ALPN" android:textColor="#A1A1AA" android:textSize="11sp" />
+                                        <EditText android:id="@+id/etV2RayAlpn" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_input" android:hint="h2,http/1.1" android:paddingHorizontal="10dp" android:singleLine="true" android:textColor="#F4F4F5" android:textColorHint="#71717A" android:textSize="12.5sp" />
                                     </LinearLayout>
                                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:orientation="vertical">
-                                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="uTLS Fingerprint" android:textColor="#A1A1AA" android:textSize="11sp"  android:fontFamily="@font/inter" />
+                                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="uTLS Fingerprint" android:textColor="#A1A1AA" android:textSize="11sp" />
                                         <Spinner android:id="@+id/spV2RayFp" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_input" android:paddingHorizontal="8dp" />
                                     </LinearLayout>
                                 </LinearLayout>
                                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Allow Insecure (sertifikat TLS)" android:textColor="#A1A1AA" android:textSize="11.5sp"  android:fontFamily="@font/inter" />
-                                    <Switch android:id="@+id/swV2RayAllowInsecure" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"  android:fontFamily="@font/inter" />
+                                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Allow Insecure (sertifikat TLS)" android:textColor="#A1A1AA" android:textSize="11.5sp" />
+                                    <Switch android:id="@+id/swV2RayAllowInsecure" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
@@ -1807,7 +1756,7 @@
                                 android:text="Editor JSON"
                                 android:textColor="#F4F4F5"
                                 android:textSize="14sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -1820,7 +1769,6 @@
                                     android:id="@+id/tvJsonLineNumbers"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter"
                                     android:gravity="end"
                                     android:lineSpacingExtra="2dp"
                                     android:paddingEnd="8dp"
@@ -1834,7 +1782,6 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:background="@android:color/transparent"
-                                    android:fontFamily="@font/inter"
                                     android:gravity="top|start"
                                     android:inputType="textMultiLine|textNoSuggestions"
                                     android:lineSpacingExtra="2dp"
@@ -1877,7 +1824,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.08"
                             android:text="SESSION &amp; TUNNEL"
                             android:textColor="#10B981"
@@ -1887,7 +1833,6 @@
                             android:id="@+id/arrowCatTunnel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:text="⌃"
                             android:textColor="#71717A"
                             android:textSize="14sp" />
@@ -1918,7 +1863,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="SlowDNS Engine"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -1928,7 +1872,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="1 ses · kcp 512 · poll 128"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -1937,7 +1880,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -1964,7 +1906,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="SSH &amp; UDPGW"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -1973,7 +1914,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="Keep-alive · timeout · port 7300"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -1982,7 +1922,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2009,7 +1948,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="Auto Ping"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -2019,7 +1957,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="Keep-alive &amp; auto reset"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -2028,7 +1965,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2055,7 +1991,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.08"
                             android:text="NETWORK &amp; SYSTEM"
                             android:textColor="#10B981"
@@ -2065,7 +2000,6 @@
                             android:id="@+id/arrowCatNetwork"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:text="⌃"
                             android:textColor="#71717A"
                             android:textSize="14sp" />
@@ -2096,7 +2030,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="VPN Behavior"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -2105,7 +2038,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="DNS · MTU 1400 · auto reconnect"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -2114,7 +2046,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2141,7 +2072,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="Split Tunneling"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -2151,7 +2081,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="All apps routed"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -2160,7 +2089,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2187,7 +2115,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="Battery Optimization"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -2197,7 +2124,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="Background execution status"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -2206,7 +2132,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2233,7 +2158,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/inter"
                             android:letterSpacing="0.08"
                             android:text="HELP"
                             android:textColor="#10B981"
@@ -2243,7 +2167,6 @@
                             android:id="@+id/arrowCatHelp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter"
                             android:text="⌃"
                             android:textColor="#71717A"
                             android:textSize="14sp" />
@@ -2274,7 +2197,6 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_medium"
                                     android:text="User Guide"
                                     android:textColor="#F4F4F5"
                                     android:textSize="14.5sp" />
@@ -2283,7 +2205,6 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/inter"
                                     android:text="SSH · V2Ray · SlowDNS · Split Tunnel"
                                     android:textColor="#71717A"
                                     android:textSize="11.5sp" />
@@ -2292,7 +2213,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter"
                                 android:text="›"
                                 android:textColor="#52525B"
                                 android:textSize="20sp" />
@@ -2304,33 +2224,33 @@
             <ScrollView android:id="@+id/layoutSettingsGuide" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="48dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1. Mode SSH (Direct / Payload / TLS / SlowDNS)" android:textColor="#34D399" android:textSize="14sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1. Mode SSH (Direct / Payload / TLS / SlowDNS)" android:textColor="#34D399" android:textSize="14sp" android:textStyle="bold" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Direct: Koneksi langsung ke Host:Port SSH.
 • Payload + Proxy: Suntik HTTP header kustom lewat Remote Proxy.
 • TLS / SNI: Bungkus SSH dengan SSL/TLS memakai SNI.
 • SlowDNS: Bungkus trafik SSH ke query DNS saat port TCP diblokir.
-• BadVPN UDPGW (7300): Teruskan trafik UDP (game/call) via SSH." android:textColor="#D1D5DB" android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+• BadVPN UDPGW (7300): Teruskan trafik UDP (game/call) via SSH." android:textColor="#D1D5DB" android:textSize="12.5sp" />
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2. V2Ray (VMess / VLESS / Trojan / SS) + SlowDNS" android:textColor="#34D399" android:textSize="14sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2. V2Ray (VMess / VLESS / Trojan / SS) + SlowDNS" android:textColor="#34D399" android:textSize="14sp" android:textStyle="bold" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Ketuk Tempel di kanan atas editor V2Ray untuk impor link vmess://, vless://, trojan://, atau ss://.
 • Aktifkan 'Metode SlowDNS' di bagian atas form, lalu isi DNS Resolver, NS, dan Kunci Publik.
 • Transport didukung: WS, TCP, HTTPUpgrade, XHTTP, dan gRPC (samakan dengan inbound server).
-• Bug / CDN Address: Opsional untuk menimpa IP/domain tujuan tanpa mengubah SNI/Host." android:textColor="#D1D5DB" android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+• Bug / CDN Address: Opsional untuk menimpa IP/domain tujuan tanpa mengubah SNI/Host." android:textColor="#D1D5DB" android:textSize="12.5sp" />
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3. Optimasi SlowDNS (Record, Session &amp; Kalibrasi)" android:textColor="#FBBF24" android:textSize="14sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3. Optimasi SlowDNS (Record, Session &amp; Kalibrasi)" android:textColor="#FBBF24" android:textSize="14sp" android:textStyle="bold" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• DNS Type: NULL &amp; HTTPS (Type 65) paling cepat; pakai AUTO jika operator memfilter record tertentu.
 • Session (1 - 16): Membuka terowongan paralel round-robin agar kecepatan lebih tinggi.
 • KCP Window (64 - 1024): Ukuran buffer paket; 512–1024 cocok untuk download.
-• Kalibrasi Otomatis: Menguji batas QNAME (hingga 255 B) &amp; EDNS0 (hingga 4096 B) sebelum terhubung." android:textColor="#D1D5DB" android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+• Kalibrasi Otomatis: Menguji batas QNAME (hingga 255 B) &amp; EDNS0 (hingga 4096 B) sebelum terhubung." android:textColor="#D1D5DB" android:textSize="12.5sp" />
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4. Auto Ping &amp; Split Tunneling" android:textColor="#A78BFA" android:textSize="14sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4. Auto Ping &amp; Split Tunneling" android:textColor="#A78BFA" android:textSize="14sp" android:textStyle="bold" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Keep Alive: Jaga sesi tetap aktif agar tidak diputus operator saat idle.
 • Reset &amp; Agresif: Segarkan sesi otomatis jika ping gagal melewati ambang batas.
 • Metode Ping: STUN (RFC 5389), DNS query, TCP handshake, dan HTTP 204.
-• VPN per Aplikasi: Pilih 'Kecualikan' agar aplikasi perbankan/ojol memakai jaringan asli." android:textColor="#D1D5DB" android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+• VPN per Aplikasi: Pilih 'Kecualikan' agar aplikasi perbankan/ojol memakai jaringan asli." android:textColor="#D1D5DB" android:textSize="12.5sp" />
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
@@ -2369,7 +2289,7 @@
                                 android:text="Nonaktif"
                                 android:textAllCaps="false"
                                 android:textColor="#E5E7EB"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
 
                             <Button
                                 android:id="@+id/btnPingModeKeepAlive"
@@ -2380,7 +2300,7 @@
                                 android:text="Keep-alive"
                                 android:textAllCaps="false"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
 
                             <Button
                                 android:id="@+id/btnPingModeReset"
@@ -2391,7 +2311,7 @@
                                 android:text="Reset"
                                 android:textAllCaps="false"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
 
                             <Button
                                 android:id="@+id/btnPingModeAgresif"
@@ -2401,7 +2321,7 @@
                                 android:text="Agresif"
                                 android:textAllCaps="false"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
                         </LinearLayout>
                     </HorizontalScrollView>
 
@@ -2419,7 +2339,7 @@
                             android:layout_height="wrap_content"
                             android:text="Auto Ping nonaktif. Reconnect tetap dipantau otomatis lewat SSH Keepalive &amp; status jaringan."
                             android:textColor="#D1D5DB"
-                            android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                            android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <!-- HEADER LANJUTAN -->
@@ -2439,7 +2359,7 @@
                             android:layout_marginEnd="10dp"
                             android:text="⌃"
                             android:textColor="#A1A1AA"
-                            android:textSize="16sp"  android:fontFamily="@font/inter" />
+                            android:textSize="16sp" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -2448,14 +2368,14 @@
                             android:text="Lanjutan"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="4 setelan"
                             android:textColor="#A1A1AA"
-                            android:textSize="12sp"  android:fontFamily="@font/inter" />
+                            android:textSize="12sp" />
                     </LinearLayout>
 
                     <!-- ISI SETELAN LANJUTAN AUTO PING -->
@@ -2465,7 +2385,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
-                        <LinearLayout android:id="@+id/itemPingMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Metode ping" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/valPingMethod" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="STUN" android:textColor="#A1A1AA" android:textSize="12.5sp" android:fontFamily="@font/inter" /></LinearLayout>
+                        <LinearLayout android:id="@+id/itemPingMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Metode ping" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/valPingMethod" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="STUN" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout>
 <LinearLayout
                             android:id="@+id/itemPingTarget"
                             android:layout_width="match_parent"
@@ -2480,14 +2400,13 @@
                                 android:id="@+id/lblPingTarget" android:text="Target STUN"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/valPingTarget"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:fontFamily="@font/inter"
                                 android:text="1.1.1.1:80"
                                 android:textColor="#A1A1AA"
                                 android:textSize="12.5sp" />
@@ -2507,7 +2426,7 @@
                                 android:text="Interval ping (detik)"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/valPingInterval"
@@ -2516,7 +2435,7 @@
                                 android:layout_marginTop="2dp"
                                 android:text="5 detik"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -2533,7 +2452,7 @@
                                 android:text="Batas waktu ping (detik)"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/valPingTimeout"
@@ -2542,7 +2461,7 @@
                                 android:layout_marginTop="2dp"
                                 android:text="5 detik"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -2559,7 +2478,7 @@
                                 android:text="Ambang kegagalan"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/valPingThreshold"
@@ -2568,7 +2487,7 @@
                                 android:layout_marginTop="2dp"
                                 android:text="2 kegagalan"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -2608,7 +2527,7 @@
                                 android:text="Sambung ulang otomatis"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -2616,14 +2535,14 @@
                                 android:layout_marginTop="2dp"
                                 android:text="Mulai ulang sesi bersih secara otomatis saat SSH terputus atau jaringan berganti."
                                 android:textColor="#A1A1AA"
-                                android:textSize="12sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12sp" />
                         </LinearLayout>
 
                         <Switch
                             android:id="@+id/swAutoReconnect"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:checked="true"  android:fontFamily="@font/inter" />
+                            android:checked="true" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -2640,14 +2559,13 @@
                             android:text="DNS VPN (Utama &amp; Cadangan)"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/valVpnDns"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:fontFamily="@font/inter"
                             android:text="8.8.8.8, 1.1.1.1"
                             android:textColor="#A1A1AA"
                             android:textSize="12.5sp" />
@@ -2667,7 +2585,7 @@
                             android:text="MTU antarmuka TUN"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/valVpnMtu"
@@ -2676,7 +2594,7 @@
                             android:layout_marginTop="2dp"
                             android:text="1400"
                             android:textColor="#A1A1AA"
-                            android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                            android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -2700,7 +2618,7 @@
                                 android:text="VPN per aplikasi"
                                 android:textColor="#F4F4F5"
                                 android:textSize="15sp"
-                                android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/valVpnSplitSub"
@@ -2709,7 +2627,7 @@
                                 android:layout_marginTop="2dp"
                                 android:text="Semua aplikasi"
                                 android:textColor="#A1A1AA"
-                                android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                                android:textSize="12.5sp" />
                         </LinearLayout>
 
                         <TextView
@@ -2717,12 +2635,12 @@
                             android:layout_height="wrap_content"
                             android:text="›"
                             android:textColor="#A1A1AA"
-                            android:textSize="22sp"  android:fontFamily="@font/inter" />
+                            android:textSize="22sp" />
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
 
-            <ScrollView android:id="@+id/layoutSettingsSlowDns" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp" android:visibility="gone"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="40dp"><LinearLayout android:id="@+id/sdRowMultiLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Multi login" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Gunakan login terpisah per sesi pada tunnel yang mendukungnya. Saat nonaktif, sesi berbagi satu login." android:textColor="#A1A1AA" android:textSize="12sp"  android:fontFamily="@font/inter" /></LinearLayout><Switch android:id="@+id/swSdMultiLogin" android:layout_width="wrap_content" android:layout_height="wrap_content"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowSession" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Session" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/tvSdSessionVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="1" android:textColor="#A1A1AA" android:textSize="12.5sp"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowKcpWindow" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KCP Window" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/tvSdKcpWindowVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="512" android:textColor="#A1A1AA" android:textSize="12.5sp"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowPollLimit" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Poll Limit" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/tvSdPollLimitVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="128" android:textColor="#A1A1AA" android:textSize="12.5sp"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowAutoCal" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kalibrasi otomatis" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Uji batas QNAME dan EDNS0 sebelum terhubung. Menambah trafik dan waktu awal; nilai manual tetap tersimpan." android:textColor="#A1A1AA" android:textSize="12sp"  android:fontFamily="@font/inter" /></LinearLayout><Switch android:id="@+id/swSdAutoCal" android:layout_width="wrap_content" android:layout_height="wrap_content"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowQname" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas QNAME" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/tvSdQnameVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="12.5sp"  android:fontFamily="@font/inter" /></LinearLayout><LinearLayout android:id="@+id/sdRowEdns0" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas EDNS0" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold"  android:fontFamily="@font/inter_medium" /><TextView android:id="@+id/tvSdEdns0Val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="12.5sp"  android:fontFamily="@font/inter" /></LinearLayout></LinearLayout></ScrollView>
+            <ScrollView android:id="@+id/layoutSettingsSlowDns" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp" android:visibility="gone"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="40dp"><LinearLayout android:id="@+id/sdRowMultiLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Multi login" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Gunakan login terpisah per sesi pada tunnel yang mendukungnya. Saat nonaktif, sesi berbagi satu login." android:textColor="#A1A1AA" android:textSize="12sp" /></LinearLayout><Switch android:id="@+id/swSdMultiLogin" android:layout_width="wrap_content" android:layout_height="wrap_content" /></LinearLayout><LinearLayout android:id="@+id/sdRowSession" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Session" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdSessionVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="1" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout><LinearLayout android:id="@+id/sdRowKcpWindow" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KCP Window" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdKcpWindowVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="512" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout><LinearLayout android:id="@+id/sdRowPollLimit" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Poll Limit" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdPollLimitVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="128" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout><LinearLayout android:id="@+id/sdRowAutoCal" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kalibrasi otomatis" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Uji batas QNAME dan EDNS0 sebelum terhubung. Menambah trafik dan waktu awal; nilai manual tetap tersimpan." android:textColor="#A1A1AA" android:textSize="12sp" /></LinearLayout><Switch android:id="@+id/swSdAutoCal" android:layout_width="wrap_content" android:layout_height="wrap_content" /></LinearLayout><LinearLayout android:id="@+id/sdRowQname" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas QNAME" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdQnameVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout><LinearLayout android:id="@+id/sdRowEdns0" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas EDNS0" android:textColor="#F4F4F5" android:textSize="15sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdEdns0Val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="12.5sp" /></LinearLayout></LinearLayout></ScrollView>
 <!-- 5D. PENGATURAN -> SSH & SLOWDNS -->
             <ScrollView
                 android:id="@+id/layoutSettingsTunnelCore"
@@ -2751,7 +2669,7 @@
                             android:text="Interval SSH Keep-alive (detik)"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/valSshKeepalive"
@@ -2760,7 +2678,7 @@
                             android:layout_marginTop="2dp"
                             android:text="3 detik"
                             android:textColor="#A1A1AA"
-                            android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                            android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -2777,7 +2695,7 @@
                             android:text="Batas waktu koneksi (detik)"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/valConnectTimeout"
@@ -2786,7 +2704,7 @@
                             android:layout_marginTop="2dp"
                             android:text="30 detik"
                             android:textColor="#A1A1AA"
-                            android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                            android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -2803,14 +2721,13 @@
                             android:text="Port default BadVPN UDPGW"
                             android:textColor="#F4F4F5"
                             android:textSize="15sp"
-                            android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/valDefaultUdpgw"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:fontFamily="@font/inter"
                             android:text="7300"
                             android:textColor="#A1A1AA"
                             android:textSize="12.5sp" />
@@ -2833,7 +2750,7 @@
                     android:layout_height="wrap_content"
                     android:text="ⓘ Menampilkan aplikasi terpasang untuk memilih mana yang lewat VPN. Daftarnya tetap di perangkat ini."
                     android:textColor="#A1A1AA"
-                    android:textSize="11.5sp"  android:fontFamily="@font/inter" />
+                    android:textSize="11.5sp" />
 
                 <LinearLayout
                     android:id="@+id/btnSelectSplitMode"
@@ -2850,7 +2767,7 @@
                         android:text="Mode"
                         android:textColor="#F4F4F5"
                         android:textSize="15sp"
-                        android:textStyle="bold"  android:fontFamily="@font/inter_medium" />
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvSplitModeDesc"
@@ -2859,7 +2776,7 @@
                         android:layout_marginTop="2dp"
                         android:text="Semua aplikasi"
                         android:textColor="#A1A1AA"
-                        android:textSize="12.5sp"  android:fontFamily="@font/inter" />
+                        android:textSize="12.5sp" />
                 </LinearLayout>
 
                 <TextView
@@ -2868,7 +2785,7 @@
                     android:layout_marginTop="6dp"
                     android:text="ⓘ Sambungkan ulang agar berlaku."
                     android:textColor="#A1A1AA"
-                    android:textSize="11.5sp"  android:fontFamily="@font/inter" />
+                    android:textSize="11.5sp" />
 
                 <TextView
                     android:id="@+id/tvSelectedAppsCount"
@@ -2878,7 +2795,7 @@
                     android:text="0 dipilih"
                     android:textColor="#E5E7EB"
                     android:textSize="12.5sp"
-                    android:textStyle="bold"  android:fontFamily="@font/inter" />
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -2895,7 +2812,7 @@
                         android:text="Aplikasi pengguna"
                         android:textAllCaps="false"
                         android:textColor="#E4E4E7"
-                        android:textSize="12sp"  android:fontFamily="@font/inter" />
+                        android:textSize="12sp" />
 
                     <Button
                         android:id="@+id/btnFilterAllApps"
@@ -2905,7 +2822,7 @@
                         android:text="Semua aplikasi"
                         android:textAllCaps="false"
                         android:textColor="#A1A1AA"
-                        android:textSize="12sp"  android:fontFamily="@font/inter" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <EditText
@@ -2922,7 +2839,7 @@
                     android:singleLine="true"
                     android:textColor="#F4F4F5"
                     android:textColorHint="#71717A"
-                    android:textSize="13sp"  android:fontFamily="@font/inter" />
+                    android:textSize="13sp" />
 
                 <ListView
                     android:id="@+id/lvInstalledApps"
@@ -2958,7 +2875,6 @@
                 android:id="@+id/txtNavBeranda"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter"
                 android:text="Home"
                 android:textColor="#F4F4F5"
                 android:textSize="12sp"
@@ -2984,7 +2900,6 @@
                 android:id="@+id/txtNavProfil"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter"
                 android:text="Profiles"
                 android:textColor="#71717A"
                 android:textSize="12sp" />
@@ -3010,7 +2925,6 @@
                 android:id="@+id/txtNavPengaturan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter"
                 android:text="Settings"
                 android:textColor="#71717A"
                 android:textSize="12sp" />
@@ -3036,7 +2950,6 @@
                 android:id="@+id/txtNavLog"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter"
                 android:text="Logs"
                 android:textColor="#71717A"
                 android:textSize="12sp" />
