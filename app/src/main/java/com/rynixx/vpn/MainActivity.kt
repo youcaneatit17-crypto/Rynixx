@@ -1439,11 +1439,14 @@ class MainActivity : AppCompatActivity() {
         val method = active.optString("method", "SlowDNS")
         val hostInfo = when {
             method.contains("SlowDNS", ignoreCase = true) -> active.optString("ns", "").ifEmpty { active.optString("sshHostPort", "") }
+            proto.equals("V2Ray", ignoreCase = true) -> active.optString("v2rayBug", "").ifEmpty {
+                runCatching { V2RayConfigBuilder.parseToEditable(active.optString("v2rayLink", "")).addressPort }.getOrDefault("")
+            }
             active.optString("proxy", "").isNotEmpty() -> active.optString("proxy", "")
             else -> active.optString("sshHostPort", "")
         }
         tvHomeProfileName.text = name
-        tvHomeProfileSub.text = "$proto • $method ($hostInfo)"
+        tvHomeProfileSub.text = if (hostInfo.isNotEmpty()) "$proto • $method ($hostInfo)" else "$proto • $method"
         tvActiveProtocolBadge.text = "$proto • $method"
     }
 
@@ -1518,7 +1521,7 @@ class MainActivity : AppCompatActivity() {
                 text = proto.take(1).uppercase()
                 setTextColor(if (isSelected) Color.parseColor("#38BDF8") else Color.parseColor("#E5E7EB"))
                 textSize = 13f
-                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
+                setTypeface(gsTypeface, Typeface.BOLD)
                 gravity = Gravity.CENTER
                 setBackgroundResource(R.drawable.bg_input)
                 layoutParams = LinearLayout.LayoutParams(78, 78).apply { rightMargin = 26 }
@@ -1532,7 +1535,7 @@ class MainActivity : AppCompatActivity() {
                 text = if (isSelected) "$name  ✓" else name
                 setTextColor(Color.WHITE)
                 textSize = 15f
-                setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
+                setTypeface(gsTypeface, Typeface.BOLD)
             }
             val tvSub = TextView(this).apply {
                 text = "$proto • $method"
@@ -1717,7 +1720,12 @@ class MainActivity : AppCompatActivity() {
         }.start()
     }
 
+    private var cachedGoogleSans: Typeface? = null
+
     private fun filterInstalledApps() {
+        val gsTypeface = cachedGoogleSans ?: runCatching {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+        }.getOrNull()?.also { cachedGoogleSans = it }
         val q = etSearchApps.text.toString().trim().lowercase()
         val prefs = getSharedPreferences("split_tunnel", MODE_PRIVATE)
         val selected = (prefs.getStringSet("packages", emptySet()) ?: emptySet()).toMutableSet()
@@ -1754,13 +1762,13 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans), Typeface.BOLD)
+                    setTypeface(gsTypeface, Typeface.BOLD)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans)
+                    typeface = gsTypeface
                 }
                 textCol.addView(tvName)
                 textCol.addView(tvPkg)
@@ -1804,12 +1812,25 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         isTrafficMonitorActive = false
+        TunnelVpnService.onStateChanged = null
         TunnelLogger.onLogUpdated = null
+        TunnelLogger.onTelemetryUpdated = null
+        reactorPulseAnimator?.cancel()
+        reactorPulseAnimator = null
         uiHandler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
 
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1001)
+            }
+        }
+    }
+
     private fun prepareAndStartVpn() {
+        requestNotificationPermissionIfNeeded()
         TunnelLogger.clear()
         TunnelLogger.log("Perangkat: ${Build.MODEL} (Android ${Build.VERSION.RELEASE} / ${Build.SUPPORTED_ABIS.firstOrNull()})", "#9CA3AF")
 
@@ -1972,6 +1993,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         updateTelemetryHud()
+        updateReactorPulse(TunnelVpnService.connectionState)
     }
 
     private fun startRealTrafficMonitor() {
@@ -1992,6 +2014,8 @@ class MainActivity : AppCompatActivity() {
                 val elapsedMs = (now - lastSampleTime).coerceAtLeast(1L)
                 if (!usingCoreStats && TunnelLogger.hasCoreTraffic) {
                     usingCoreStats = true
+                    sessionRxBytes = 0L
+                    sessionTxBytes = 0L
                     lastRxBytes = 0L
                     lastTxBytes = 0L
                 }

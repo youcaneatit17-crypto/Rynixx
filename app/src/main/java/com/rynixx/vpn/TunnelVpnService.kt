@@ -41,6 +41,9 @@ class TunnelVpnService : VpnService() {
 
     @Volatile
     private var activeNetworkHandle: Long = -1L
+    private var cachedCalKey: String = ""
+    private var cachedCalQname: Int = 0
+    private var cachedCalEdns0: Int = 0
 
     private data class TunnelConfig(
         val profileName: String,
@@ -231,7 +234,11 @@ class TunnelVpnService : VpnService() {
             val sdEdns0Raw = appPrefs.getInt("slowdns_edns0_limit", 0)
             var effQname = if (sdQnameRaw > 0) sdQnameRaw.coerceIn(120, 255) else 0
             var effEdns0 = if (sdEdns0Raw > 0) sdEdns0Raw.coerceIn(512, 65507) else 0
-            if (sdAutoCal && config.ns.isNotEmpty()) {
+            val calKey = "${config.dns}|${config.ns}"
+            if (sdAutoCal && config.ns.isNotEmpty() && cachedCalKey == calKey && cachedCalEdns0 > 0) {
+                if (effEdns0 == 0) effEdns0 = cachedCalEdns0
+                if (effQname == 0) effQname = cachedCalQname
+            } else if (sdAutoCal && config.ns.isNotEmpty()) {
                 TunnelLogger.log("[ss] SlowDNS: Mengkalibrasi QNAME dan EDNS0", "#90CAF9")
                 withTimeoutOrNull(10000L) {
                     try {
@@ -283,6 +290,9 @@ class TunnelVpnService : VpnService() {
                         val calQname = if (calEdns0 >= 1232) 255 else 224
                         if (effEdns0 == 0) effEdns0 = calEdns0
                         if (effQname == 0) effQname = calQname
+                        cachedCalKey = calKey
+                        cachedCalQname = calQname
+                        cachedCalEdns0 = calEdns0
                         TunnelLogger.log("[ss] SlowDNS: Kalibrasi terverifikasi, QNAME ${effQname} B, EDNS0 ${effEdns0} B", "#81C784")
                         if (maxReply > 0) {
                             TunnelLogger.log("[ss] SlowDNS: Balasan terbesar yang diterima saat kalibrasi ${maxReply} B", "#81C784")
@@ -306,6 +316,9 @@ class TunnelVpnService : VpnService() {
             val connectedDeferred = CompletableDeferred<Boolean>()
 
             val isV2Ray = config.protocol.equals("V2Ray", ignoreCase = true)
+            if (isV2Ray && config.ns.isNotEmpty() && config.pubkey.isEmpty()) {
+                throw IllegalStateException("Pubkey SlowDNS wajib diisi untuk V2Ray + SlowDNS")
+            }
             val v2UseSlowDns = isV2Ray && config.ns.isNotEmpty() && config.pubkey.isNotEmpty()
             if (isV2Ray) {
                 val sessInfo = if (v2UseSlowDns) " ($effSessions sesi)" else ""
@@ -463,11 +476,17 @@ class TunnelVpnService : VpnService() {
                 }
                 ?: throw IllegalStateException("Gagal membuat antarmuka TUN Android")
 
-            LocalSocket().use { clientSocket ->
+            val clientSocket = LocalSocket()
+            try {
                 clientSocket.connect(LocalSocketAddress(tunSockName, LocalSocketAddress.Namespace.ABSTRACT))
+                clientSocket.soTimeout = 2000
                 clientSocket.setFileDescriptorsForSend(arrayOf(pfd.fileDescriptor))
                 clientSocket.outputStream.write(byteArrayOf(1))
                 clientSocket.outputStream.flush()
+            } finally {
+                try { clientSocket.shutdownInput() } catch (_: Exception) {}
+                try { clientSocket.shutdownOutput() } catch (_: Exception) {}
+                try { clientSocket.close() } catch (_: Exception) {}
             }
 
             if (!isTokenValid()) {
@@ -487,7 +506,7 @@ class TunnelVpnService : VpnService() {
                 val socksProxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", localSocksPort))
                 var failCount = 0
                 var pingUsingCore = TunnelLogger.hasCoreTraffic
-                var lastRxBytes = if (pingUsingCore) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes()
+                var lastRxBytes = if (pingUsingCore) TunnelLogger.tunnelRxBytes else android.net.TrafficStats.getTotalRxBytes().coerceAtLeast(0L)
                 var firstProbe = true
 
                 while (isActive && shouldKeepRunning) {
@@ -628,16 +647,19 @@ class TunnelVpnService : VpnService() {
 
     private fun sendCtrlRefresh(): Boolean {
         val sock = ctrlSockName ?: return false
+        val s = LocalSocket()
         return try {
-            android.net.LocalSocket().use { s ->
-                s.connect(android.net.LocalSocketAddress(sock, android.net.LocalSocketAddress.Namespace.ABSTRACT))
-                s.soTimeout = 1500
-                s.outputStream.write("REFRESH\n".toByteArray(Charsets.UTF_8))
-                s.outputStream.flush()
-            }
+            s.connect(LocalSocketAddress(sock, LocalSocketAddress.Namespace.ABSTRACT))
+            s.soTimeout = 1500
+            s.outputStream.write("REFRESH\n".toByteArray(Charsets.UTF_8))
+            s.outputStream.flush()
             true
         } catch (_: Exception) {
             false
+        } finally {
+            try { s.shutdownInput() } catch (_: Exception) {}
+            try { s.shutdownOutput() } catch (_: Exception) {}
+            try { s.close() } catch (_: Exception) {}
         }
     }
 
@@ -706,34 +728,46 @@ class TunnelVpnService : VpnService() {
         val activeCtrl = ctrlSockName
         ctrlSockName = null
         if (activeCtrl != null) {
+            val s = LocalSocket()
             try {
-                LocalSocket().use { s ->
-                    s.connect(LocalSocketAddress(activeCtrl, LocalSocketAddress.Namespace.ABSTRACT))
-                    s.soTimeout = 400
-                    s.outputStream.write("STOP\n".toByteArray(Charsets.UTF_8))
-                    s.outputStream.flush()
-                }
-            } catch (_: Exception) {}
+                s.connect(LocalSocketAddress(activeCtrl, LocalSocketAddress.Namespace.ABSTRACT))
+                s.soTimeout = 400
+                s.outputStream.write("STOP\n".toByteArray(Charsets.UTF_8))
+                s.outputStream.flush()
+            } catch (_: Exception) {
+            } finally {
+                try { s.shutdownInput() } catch (_: Exception) {}
+                try { s.shutdownOutput() } catch (_: Exception) {}
+                try { s.close() } catch (_: Exception) {}
+            }
         }
         val proc = coreProcess
         coreProcess = null
         if (proc != null) {
             try {
-                try {
-                    val pidField = proc.javaClass.getDeclaredField("pid").apply { isAccessible = true }
-                    val parentPid = pidField.getInt(proc)
-                    java.io.File("/proc").listFiles()?.forEach { dir ->
-                        val childPid = dir.name.toIntOrNull() ?: return@forEach
-                        val statFile = java.io.File(dir, "stat")
-                        if (statFile.exists()) {
-                            val stat = statFile.readText()
-                            val ppid = stat.substringAfterLast(") ").split(" ").getOrNull(1)?.toIntOrNull()
-                            if (ppid == parentPid) {
-                                android.os.Process.killProcess(childPid)
+                val parentPid = runCatching {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        proc.pid().toInt()
+                    } else {
+                        Regex("""pid=(\d+)""").find(proc.toString())?.groupValues?.getOrNull(1)?.toIntOrNull() ?: -1
+                    }
+                }.getOrDefault(-1)
+                if (parentPid > 0) {
+                    runCatching {
+                        File("/proc").listFiles()?.forEach { dir ->
+                            val childPid = dir.name.toIntOrNull() ?: return@forEach
+                            val statFile = File(dir, "stat")
+                            if (statFile.exists()) {
+                                val stat = statFile.readText()
+                                val ppid = stat.substringAfterLast(") ").split(" ").getOrNull(1)?.toIntOrNull()
+                                if (ppid == parentPid) {
+                                    android.os.Process.killProcess(childPid)
+                                    android.os.Process.sendSignal(childPid, 9)
+                                }
                             }
                         }
                     }
-                } catch (_: Exception) {}
+                }
                 proc.destroy()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     if (!proc.waitFor(350, TimeUnit.MILLISECONDS)) {
