@@ -252,7 +252,7 @@ class MainActivity : AppCompatActivity() {
         TunnelLogger.onTelemetryUpdated = { uiHandler.post { updateTelemetryHud() } }
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
-        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 16)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() };
+        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 16)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() };
         listOf(
             Triple(R.id.hdrCatTunnel, R.id.bodyCatTunnel, R.id.arrowCatTunnel),
             Triple(R.id.hdrCatNetwork, R.id.bodyCatNetwork, R.id.arrowCatNetwork),
@@ -362,36 +362,59 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyGoogleSansToTree(view: View?) {
         view ?: return
-        val interFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter)
-        } catch (_: Exception) { null } ?: return
-        val interLightFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_light)
-        } catch (_: Exception) { interFont }
-        val jbMonoFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono)
-        } catch (_: Exception) { interFont }
+        val interReg = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_regular) } catch (_: Exception) { null } ?: return
+        val interMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium) } catch (_: Exception) { interReg }
+        val interSemi = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_semibold) } catch (_: Exception) { interMed }
+        val interLight = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_light) } catch (_: Exception) { interReg }
+        val jbMono = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular) } catch (_: Exception) { interReg }
+        val jbMonoMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_medium) } catch (_: Exception) { jbMono }
+
         val monoIds = setOf(
-            R.id.tvLocalIp, R.id.tvActiveProtocolBadge, R.id.tvStatDown, R.id.tvStatDownPeak,
-            R.id.tvStatUp, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvMenuSlowDnsDesc,
-            R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc
+            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
+            R.id.tvHomeProfileSub, R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak,
+            R.id.tvLogContent, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc,
+            R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc,
+            R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold,
+            R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw,
+            R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
         )
+
         fun walk(v: View?) {
             v ?: return
             if (v is TextView) {
+                val curTf = v.typeface
+                if (curTf === jbMono || curTf === jbMonoMed || curTf === interSemi || curTf === interLight) {
+                    return
+                }
+                val txt = v.text?.toString()?.trim() ?: ""
+                val isSectionHeader = txt in setOf("SESSION & TUNNEL", "NETWORK & SYSTEM", "HELP", "SMART TERMINAL")
+                val isMonoValue = v.id in monoIds ||
+                    curTf === Typeface.MONOSPACE ||
+                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑") ||
+                    txt.startsWith("[") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
+                    txt.contains(" · ") || txt.matches(Regex("^[0-9.:/]+(\s*(ms|bps|KB|MB|GB|s|B))?$"))
+
                 when {
-                    v.id == R.id.tvSessionTimer -> v.typeface = interLightFont
-                    v.id in monoIds || v.typeface === Typeface.MONOSPACE -> v.typeface = jbMonoFont
-                    else -> {
-                        val style = v.typeface?.style ?: Typeface.NORMAL
-                        v.setTypeface(interFont, style)
-                    }
+                    v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
+                    isSectionHeader -> v.setTypeface(jbMonoMed, Typeface.NORMAL)
+                    isMonoValue -> v.setTypeface(jbMono, Typeface.NORMAL)
+                    v is EditText -> v.setTypeface(interReg, Typeface.NORMAL)
+                    v.id == R.id.tvTopTitle || v.id == R.id.tvSettingsSubTitle -> v.setTypeface(interSemi, Typeface.NORMAL)
+                    (curTf?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.2f ->
+                        v.setTypeface(interMed, Typeface.NORMAL)
+                    else -> v.setTypeface(interReg, Typeface.NORMAL)
                 }
             } else if (v is android.view.ViewGroup) {
                 for (i in 0 until v.childCount) walk(v.getChildAt(i))
             }
         }
         walk(view)
+    }
+
+    private fun AlertDialog.Builder.showStyled(): AlertDialog {
+        val dlg = this.show()
+        dlg.window?.decorView?.let { applyGoogleSansToTree(it) }
+        return dlg
     }
 
     private fun setupSmoothMotion() {
@@ -1079,26 +1102,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAddProtocolPopup(anchor: View) {
-        val popup = android.widget.PopupMenu(this, anchor)
-        popup.menu.add(0, 1, 0, "+ Profil SSH Baru")
-        popup.menu.add(0, 2, 1, "+ Profil V2Ray Baru")
-        popup.menu.add(0, 3, 2, "Salin Backup JSON")
-        popup.menu.add(0, 4, 3, "Impor Config JSON")
-        popup.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                1 -> openProfileEditor(null)
-                2 -> openV2RayEditor(null)
-                3 -> {
-                    val jsonStr = getProfilesArray().toString(2)
-                    val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
-                    Toast.makeText(this, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
+        val opts = arrayOf(
+            "+ Profil SSH Baru",
+            "+ Profil V2Ray Baru",
+            "Salin Backup JSON",
+            "Impor Config JSON"
+        )
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Menu Profil")
+            .setItems(opts) { _, which ->
+                when (which) {
+                    0 -> openProfileEditor(null)
+                    1 -> openV2RayEditor(null)
+                    2 -> {
+                        val jsonStr = getProfilesArray().toString(2)
+                        val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
+                        Toast.makeText(this, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
+                    }
+                    3 -> showImportJsonDialog()
                 }
-                4 -> showImportJsonDialog()
             }
-            true
-        }
-        popup.show()
+            .setNegativeButton("Batal", null)
+            .showStyled()
     }
 
     private fun showImportJsonDialog() {
@@ -1583,7 +1609,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun getGoogleSansTypeface(): Typeface? {
         return cachedGoogleSans ?: runCatching {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_regular)
         }.getOrNull()?.also { cachedGoogleSans = it }
     }
 
@@ -1842,9 +1868,10 @@ class MainActivity : AppCompatActivity() {
                     text = app.name
                     setTextColor(Color.WHITE)
                     textSize = 14f
-                    setTypeface(gsTypeface, Typeface.BOLD)
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_semibold)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular)
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
