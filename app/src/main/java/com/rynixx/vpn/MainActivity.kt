@@ -368,27 +368,15 @@ class MainActivity : AppCompatActivity() {
         val interLight = try {
             androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_light)
         } catch (_: Exception) { interFont }
-        val jbMono = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.jetbrains_mono)
-        } catch (_: Exception) { interFont }
-
-        val monoOnlyIds = setOf(
-            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
-            R.id.tvReactorSpecs, R.id.tvHomeProfileName, R.id.tvHomeProfileSub,
-            R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvLivePing, R.id.tvPingStats,
-            R.id.tvSessionBytes, R.id.tvStatUp, R.id.tvStatUpPeak,
-            R.id.tvConsolePeek, R.id.tvConsoleLogsBadge, R.id.tvHomeLogs,
-            R.id.tvSpamSuppressed, R.id.tvLogContent, R.id.tvJsonLineNumbers, R.id.etV2RayJsonEditor
-        )
 
         fun walk(v: View?) {
             v ?: return
             if (v is TextView) {
                 val style = v.typeface?.style ?: Typeface.NORMAL
-                when {
-                    v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
-                    v.id in monoOnlyIds -> v.setTypeface(jbMono, style)
-                    else -> v.setTypeface(interFont, style)
+                if (v.id == R.id.tvSessionTimer) {
+                    v.setTypeface(interLight, Typeface.NORMAL)
+                } else {
+                    v.setTypeface(interFont, style)
                 }
             }
             if (v is android.view.ViewGroup) {
@@ -1125,7 +1113,7 @@ class MainActivity : AppCompatActivity() {
             textSize = 12f
             minLines = 4
             maxLines = 8
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono)
+            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter)
             setPadding(36, 28, 36, 28)
         }
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
@@ -1608,7 +1596,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderProfilesList() {
         val interSemi = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_semibold)
         val interReg = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_regular)
-        val jbMono = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.jetbrains_mono)
+        val jbMono = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
         profilesContainer.removeAllViews()
         val arr = getProfilesArray()
         val activeId = getActiveProfile()?.optString("id") ?: ""
@@ -1863,7 +1851,7 @@ class MainActivity : AppCompatActivity() {
                     typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium)
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
-                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular)
+                    typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_regular)
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
                     textSize = 11f
