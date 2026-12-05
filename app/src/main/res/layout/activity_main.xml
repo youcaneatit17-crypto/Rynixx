@@ -81,7 +81,7 @@
             android:id="@+id/tvHeaderStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="gone" />
+            android:visibility="gone"  android:fontFamily="@font/inter" />
 
         <TextView
             android:id="@+id/btnAddProfileMenu"
@@ -340,20 +340,20 @@
                             android:paddingEnd="4dp"
                             android:text="›"
                             android:textColor="#71717A"
-                            android:textSize="16sp" />
+                            android:textSize="16sp"  android:fontFamily="@font/inter" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvReactorEngine"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:visibility="gone" />
+                        android:visibility="gone"  android:fontFamily="@font/jetbrains_mono" />
 
                     <TextView
                         android:id="@+id/tvHomeProfileSub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:visibility="gone" />
+                        android:visibility="gone"  android:fontFamily="@font/jetbrains_mono" />
                 </LinearLayout>
 
                 <!-- Borderless Sparkline directly on Canvas -->
@@ -454,7 +454,7 @@
                                 android:layout_marginStart="4dp"
                                 android:text="●"
                                 android:textColor="#52525B"
-                                android:textSize="8sp" />
+                                android:textSize="8sp"  android:fontFamily="@font/inter" />
                         </LinearLayout>
 
                         <TextView
@@ -526,7 +526,7 @@
                             android:id="@+id/tvStatUpPeak"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:visibility="gone" />
+                            android:visibility="gone"  android:fontFamily="@font/jetbrains_mono" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -1397,7 +1397,7 @@
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
 <Button android:id="@+id/btnV2RaySlowDnsToggle" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="#18181B" android:text="Metode SlowDNS: Nonaktif (Ketuk untuk Aktifkan)" android:textAllCaps="false" android:textColor="#A1A1AA" android:textSize="12sp"  android:fontFamily="@font/inter" />
 <LinearLayout android:id="@+id/layoutV2RaySlowDnsOpts" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" android:visibility="gone">
-<TextView android:id="@+id/tvV2RaySdSessionInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Sesi aktif: 1 sesi (mengikuti Pengaturan -> SlowDNS)" android:textColor="#A1A1AA" android:textSize="11.5sp"  android:fontFamily="@font/inter" />
+<TextView android:id="@+id/tvV2RaySdSessionInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Sesi aktif: 1 sesi (mengikuti Pengaturan - android:fontFamily="@font/inter" > SlowDNS)" android:textColor="#A1A1AA" android:textSize="11.5sp"  android:fontFamily="@font/inter" />
 <Button android:id="@+id/btnOpenSlowDnsFromV2" android:layout_width="match_parent" android:layout_height="38dp" android:backgroundTint="#27272A" android:text="Atur Session, KCP Window &amp; Kalibrasi ›" android:textAllCaps="false" android:textColor="#34D399" android:textSize="12sp"  android:fontFamily="@font/inter" />
 </LinearLayout></LinearLayout>
 
