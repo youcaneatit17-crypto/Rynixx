@@ -2222,651 +2222,970 @@
 
                 </LinearLayout>
             </ScrollView>
-            <ScrollView android:id="@+id/layoutSettingsGuide" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp" android:visibility="gone">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="48dp">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1. Mode SSH (Direct / Payload / TLS / SlowDNS)" android:textColor="#34D399" android:textSize="14.5sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Direct: Koneksi langsung ke Host:Port SSH.
-• Payload + Proxy: Suntik HTTP header kustom lewat Remote Proxy.
-• TLS / SNI: Bungkus SSH dengan SSL/TLS memakai SNI.
-• SlowDNS: Bungkus trafik SSH ke query DNS saat port TCP diblokir.
-• BadVPN UDPGW (7300): Teruskan trafik UDP (game/call) via SSH." android:textColor="#D1D5DB" android:textSize="11.5sp" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2. V2Ray (VMess / VLESS / Trojan / SS) + SlowDNS" android:textColor="#34D399" android:textSize="14.5sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Ketuk Tempel di kanan atas editor V2Ray untuk impor link vmess://, vless://, trojan://, atau ss://.
-• Aktifkan 'Metode SlowDNS' di bagian atas form, lalu isi DNS Resolver, NS, dan Kunci Publik.
-• Transport didukung: WS, TCP, HTTPUpgrade, XHTTP, dan gRPC (samakan dengan inbound server).
-• Bug / CDN Address: Opsional untuk menimpa IP/domain tujuan tanpa mengubah SNI/Host." android:textColor="#D1D5DB" android:textSize="11.5sp" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3. Optimasi SlowDNS (Record, Session &amp; Kalibrasi)" android:textColor="#FBBF24" android:textSize="14.5sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• DNS Type: NULL &amp; HTTPS (Type 65) paling cepat; pakai AUTO jika operator memfilter record tertentu.
-• Session (1 - 16): Membuka terowongan paralel round-robin agar kecepatan lebih tinggi.
-• KCP Window (64 - 1024): Ukuran buffer paket; 512–1024 cocok untuk download.
-• Kalibrasi Otomatis: Menguji batas QNAME (hingga 255 B) &amp; EDNS0 (hingga 4096 B) sebelum terhubung." android:textColor="#D1D5DB" android:textSize="11.5sp" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_input" android:orientation="vertical" android:padding="14dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4. Auto Ping &amp; Split Tunneling" android:textColor="#A78BFA" android:textSize="14.5sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="• Keep Alive: Jaga sesi tetap aktif agar tidak diputus operator saat idle.
-• Reset &amp; Agresif: Segarkan sesi otomatis jika ping gagal melewati ambang batas.
-• Metode Ping: STUN (RFC 5389), DNS query, TCP handshake, dan HTTP 204.
-• VPN per Aplikasi: Pilih 'Kecualikan' agar aplikasi perbankan/ojol memakai jaringan asli." android:textColor="#D1D5DB" android:textSize="11.5sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </ScrollView>
-
-            <!-- 5B. PENGATURAN -> AUTO PING (PERSIS REFERENSI) -->
             <ScrollView
-                android:id="@+id/layoutSettingsAutoPing"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="16dp"
-                android:visibility="gone">
+        android:id="@+id/layoutSettingsGuide"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingBottom="40dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
 
-                    <!-- 4 TOMBOL CHIP MODE -->
-                    <HorizontalScrollView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:scrollbars="none">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <Button
-                                android:id="@+id/btnPingModeOff"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:layout_marginEnd="8dp"
-                                android:backgroundTint="#1A10B981"
-                                android:text="Nonaktif"
-                                android:textAllCaps="false"
-                                android:textColor="#E5E7EB"
-                                android:textSize="11.5sp" />
-
-                            <Button
-                                android:id="@+id/btnPingModeKeepAlive"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:layout_marginEnd="8dp"
-                                android:backgroundTint="#18181B"
-                                android:text="Keep-alive"
-                                android:textAllCaps="false"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-
-                            <Button
-                                android:id="@+id/btnPingModeReset"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:layout_marginEnd="8dp"
-                                android:backgroundTint="#18181B"
-                                android:text="Reset"
-                                android:textAllCaps="false"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-
-                            <Button
-                                android:id="@+id/btnPingModeAgresif"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:backgroundTint="#18181B"
-                                android:text="Agresif"
-                                android:textAllCaps="false"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                    </HorizontalScrollView>
-
-                    <!-- KARTU RINGKASAN PERILAKU MODE -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:background="@drawable/bg_input"
-                        android:padding="14dp">
-
-                        <TextView
-                            android:id="@+id/tvPingModeBanner"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Auto Ping nonaktif. Reconnect tetap dipantau otomatis lewat SSH Keepalive &amp; status jaringan."
-                            android:textColor="#D1D5DB"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-
-                    <!-- HEADER LANJUTAN -->
-                    <LinearLayout
-                        android:id="@+id/hdrPingAdvanced"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingVertical="8dp">
-
-                        <TextView
-                            android:id="@+id/arrowPingAdvanced"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="10dp"
-                            android:text="⌃"
-                            android:textColor="#A1A1AA"
-                            android:textSize="14.5sp" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Lanjutan"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="4 setelan"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-
-                    <!-- ISI SETELAN LANJUTAN AUTO PING -->
-                    <LinearLayout
-                        android:id="@+id/bodyPingAdvanced"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <LinearLayout android:id="@+id/itemPingMethod" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Metode ping" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/valPingMethod" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="STUN" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-<LinearLayout
-                            android:id="@+id/itemPingTarget"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:orientation="vertical"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/lblPingTarget" android:text="Target STUN"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/valPingTarget"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="1.1.1.1:80"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                        <LinearLayout
-                            android:id="@+id/itemPingInterval"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:orientation="vertical"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Interval ping (detik)"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/valPingInterval"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="5 detik"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                        <LinearLayout
-                            android:id="@+id/itemPingTimeout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:orientation="vertical"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Batas waktu ping (detik)"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/valPingTimeout"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="5 detik"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                        <LinearLayout
-                            android:id="@+id/itemPingThreshold"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:orientation="vertical"
-                            android:paddingVertical="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Ambang kegagalan"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/valPingThreshold"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="2 kegagalan"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-            </ScrollView>
-
-            <!-- 5C. PENGATURAN -> PERILAKU VPN -->
-            <ScrollView
-                android:id="@+id/layoutSettingsVpnBehavior"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="16dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingBottom="40dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingVertical="12dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:paddingEnd="12dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sambung ulang otomatis"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Mulai ulang sesi bersih secara otomatis saat SSH terputus atau jaringan berganti."
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-
-                        <Switch
-                            android:id="@+id/swAutoReconnect"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="true" />
-                    </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                    <LinearLayout
-                        android:id="@+id/itemVpnDns"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:orientation="vertical"
-                        android:paddingVertical="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="DNS VPN (Utama &amp; Cadangan)"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/valVpnDns"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="8.8.8.8, 1.1.1.1"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                    <LinearLayout
-                        android:id="@+id/itemVpnMtu"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:orientation="vertical"
-                        android:paddingVertical="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="MTU antarmuka TUN"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/valVpnMtu"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="1400"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                    <LinearLayout
-                        android:id="@+id/itemVpnToSplitApps"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingVertical="14dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="VPN per aplikasi"
-                                android:textColor="#F4F4F5"
-                                android:textSize="14.5sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/valVpnSplitSub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Semua aplikasi"
-                                android:textColor="#A1A1AA"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="›"
-                            android:textColor="#A1A1AA"
-                            android:textSize="22sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </ScrollView>
-
-            <ScrollView android:id="@+id/layoutSettingsSlowDns" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16dp" android:visibility="gone"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="40dp"><LinearLayout android:id="@+id/sdRowMultiLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Multi login" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Gunakan login terpisah per sesi pada tunnel yang mendukungnya. Saat nonaktif, sesi berbagi satu login." android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout><Switch android:id="@+id/swSdMultiLogin" android:layout_width="wrap_content" android:layout_height="wrap_content" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowSession" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Session" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdSessionVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="1" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowKcpWindow" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KCP Window" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdKcpWindowVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="512" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowPollLimit" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Poll Limit" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdPollLimitVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="128" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowAutoCal" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="12dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kalibrasi otomatis" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Uji batas QNAME dan EDNS0 sebelum terhubung. Menambah trafik dan waktu awal; nilai manual tetap tersimpan." android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout><Switch android:id="@+id/swSdAutoCal" android:layout_width="wrap_content" android:layout_height="wrap_content" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowQname" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas QNAME" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdQnameVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /><LinearLayout android:id="@+id/sdRowEdns0" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:orientation="vertical" android:paddingVertical="12dp"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batas EDNS0" android:textColor="#F4F4F5" android:textSize="14.5sp" android:textStyle="bold" /><TextView android:id="@+id/tvSdEdns0Val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Bawaan" android:textColor="#A1A1AA" android:textSize="11.5sp" /></LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" /></LinearLayout></ScrollView>
-<!-- 5D. PENGATURAN -> SSH & SLOWDNS -->
-            <ScrollView
-                android:id="@+id/layoutSettingsTunnelCore"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="16dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingBottom="40dp">
-
-                    <LinearLayout
-                        android:id="@+id/itemSshKeepalive"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:orientation="vertical"
-                        android:paddingVertical="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Interval SSH Keep-alive (detik)"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/valSshKeepalive"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="3 detik"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                    <LinearLayout
-                        android:id="@+id/itemConnectTimeout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:orientation="vertical"
-                        android:paddingVertical="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Batas waktu koneksi (detik)"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/valConnectTimeout"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="30 detik"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
-                    <LinearLayout
-                        android:id="@+id/itemDefaultUdpgw"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:orientation="vertical"
-                        android:paddingVertical="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Port default BadVPN UDPGW"
-                            android:textColor="#F4F4F5"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/valDefaultUdpgw"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="7300"
-                            android:textColor="#A1A1AA"
-                            android:textSize="11.5sp" />
-                    </LinearLayout>
-                </LinearLayout>
-            </ScrollView>
-
-            <!-- 5E. PENGATURAN -> VPN PER APLIKASI -->
             <LinearLayout
-                android:id="@+id/layoutPengaturan"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingHorizontal="14dp"
-                android:paddingTop="10dp"
-                android:visibility="gone">
-
+                android:paddingVertical="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="01 · SSH TUNNELING"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:textColor="#10B981" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="ⓘ Menampilkan aplikasi terpasang untuk memilih mana yang lewat VPN. Daftarnya tetap di perangkat ini."
-                    android:textColor="#A1A1AA"
-                    android:textSize="11.5sp" />
-
-                <LinearLayout
-                    android:id="@+id/btnSelectSplitMode"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:orientation="vertical"
-                    android:paddingVertical="6dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Mode"
-                        android:textColor="#F4F4F5"
-                        android:textSize="14.5sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSplitModeDesc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Semua aplikasi"
-                        android:textColor="#A1A1AA"
-                        android:textSize="11.5sp" />
-                </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
-
+                    android:layout_marginTop="4dp"
+                    android:text="Direct, Payload, TLS/SNI &amp; BadVPN UDPGW"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="ⓘ Sambungkan ulang agar berlaku."
-                    android:textColor="#A1A1AA"
-                    android:textSize="11.5sp" />
+                    android:lineSpacingExtra="3dp"
+                    android:text="• Direct: Connect straight to SSH Host:Port.&#10;• Payload + Proxy: Inject custom HTTP headers via Remote Proxy.&#10;• TLS / SNI: Wrap SSH inside SSL/TLS using a custom SNI host.&#10;• SlowDNS: Encapsulate SSH traffic inside DNS queries when TCP ports are blocked.&#10;• BadVPN UDPGW (7300): Forward UDP traffic (gaming &amp; voice calls) over SSH."
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp">
                 <TextView
-                    android:id="@+id/tvSelectedAppsCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="0 dipilih"
-                    android:textColor="#E5E7EB"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
+                    android:text="02 · V2RAY &amp; SLOWDNS"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:textColor="#10B981" />
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnFilterUserApps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginEnd="8dp"
-                        android:backgroundTint="#27272A"
-                        android:text="Aplikasi pengguna"
-                        android:textAllCaps="false"
-                        android:textColor="#E4E4E7"
-                        android:textSize="11.5sp" />
-
-                    <Button
-                        android:id="@+id/btnFilterAllApps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:backgroundTint="#18181B"
-                        android:text="Semua aplikasi"
-                        android:textAllCaps="false"
-                        android:textColor="#A1A1AA"
-                        android:textSize="11.5sp" />
-                </LinearLayout>
-
-                <EditText
-                    android:id="@+id/etSearchApps"
+                    android:layout_marginTop="4dp"
+                    android:text="VMess, VLESS, Trojan &amp; Shadowsocks"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/bg_input"
-                    android:drawableStart="@android:drawable/ic_menu_search"
-                    android:drawablePadding="8dp"
-                    android:hint="Cari aplikasi..."
-                    android:paddingHorizontal="12dp"
-                    android:singleLine="true"
-                    android:textColor="#F4F4F5"
-                    android:textColorHint="#71717A"
-                    android:textSize="11.5sp" />
-
-                <ListView
-                    android:id="@+id/lvInstalledApps"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:divider="#27272A"
-                    android:dividerHeight="1dp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="• Tap Paste in the top-right corner of the V2Ray editor to import vmess://, vless://, trojan://, or ss:// links.&#10;• Enable SlowDNS transport at the top of the form, then configure DNS Resolver, Nameserver (NS), and Public Key.&#10;• Supported transports: WS, TCP, HTTPUpgrade, XHTTP, and gRPC (match your server inbound).&#10;• CDN / Bug Address: Optional target IP/domain override without altering SNI or Host headers."
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
             </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="03 · SLOWDNS TUNING"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:textColor="#10B981" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="DNS Record Types, Sessions &amp; Calibration"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="• DNS Type: NULL and HTTPS (Type 65) yield peak throughput; use AUTO if carriers filter specific records.&#10;• Concurrent Sessions (1–16): Opens parallel round-robin tunnels for higher aggregate speed.&#10;• KCP Window (64–1024): Packet buffer size; 512–1024 is optimal for sustained downloads.&#10;• Auto Calibration: Probes max QNAME (up to 255 B) and EDNS0 payload (up to 4096 B) prior to handshake."
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="04 · AUTO PING &amp; SPLIT TUNNELING"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:textColor="#10B981" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Keep-Alive Watchdog &amp; Per-App Routing"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="• Keep-Alive: Prevents carrier NAT timeouts during idle periods.&#10;• Reset &amp; Aggressive: Automatically rebuilds the tunnel if probe failures exceed your threshold.&#10;• Probe Methods: STUN (RFC 5389), DNS query, TCP handshake, and HTTP 204.&#10;• Split Tunneling: Select 'Bypass selected apps' to route banking or local apps outside the VPN."
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+            <!-- 5B. PENGATURAN -> AUTO PING (PERSIS REFERENSI) -->
+            <ScrollView
+        android:id="@+id/layoutSettingsAutoPing"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="8dp"
+                android:paddingBottom="10dp"
+                android:text="WATCHDOG MODE"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:textColor="#10B981" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_obsidian_field"
+                android:padding="3dp">
+                <Button
+                    android:id="@+id/btnPingModeOff"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Off"
+                    android:textAllCaps="false"
+                    android:textSize="11.5sp"
+                    android:textColor="#F4F4F5"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+                <Button
+                    android:id="@+id/btnPingModeKeepAlive"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Keep-Alive"
+                    android:textAllCaps="false"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+                <Button
+                    android:id="@+id/btnPingModeReset"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Reset"
+                    android:textAllCaps="false"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+                <Button
+                    android:id="@+id/btnPingModeAgresif"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Aggressive"
+                    android:textAllCaps="false"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvPingModeBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp"
+                android:lineSpacingExtra="2dp"
+                android:text="Auto Ping is disabled. Reconnect remains monitored via SSH Keep-Alive and network state."
+                android:textSize="11.5sp"
+                android:textColor="#71717A" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/hdrPingAdvanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="PROBE PARAMETERS"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:textColor="#10B981" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="5 options"
+                    android:textSize="11sp"
+                    android:textColor="#71717A" />
+                <TextView
+                    android:id="@+id/arrowPingAdvanced"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⌃"
+                    android:textSize="14sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bodyPingAdvanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/itemPingMethod"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="14dp"
+                    android:background="?android:attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ping Method"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valPingMethod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="STUN"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+                <LinearLayout
+                    android:id="@+id/itemPingTarget"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="14dp"
+                    android:background="?android:attr/selectableItemBackground">
+                    <TextView
+                        android:id="@+id/lblPingTarget"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STUN Target"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valPingTarget"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="1.1.1.1:80"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+                <LinearLayout
+                    android:id="@+id/itemPingInterval"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="14dp"
+                    android:background="?android:attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ping Interval"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valPingInterval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="5s"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+                <LinearLayout
+                    android:id="@+id/itemPingTimeout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="14dp"
+                    android:background="?android:attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ping Timeout"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valPingTimeout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="5s"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+                <LinearLayout
+                    android:id="@+id/itemPingThreshold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="14dp"
+                    android:background="?android:attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Failure Threshold"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valPingThreshold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="2 failures"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+            <!-- 5C. PENGATURAN -> PERILAKU VPN -->
+            <ScrollView
+        android:id="@+id/layoutSettingsVpnBehavior"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="14dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto Reconnect"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Automatically restart a clean session on disconnect or network change"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <Switch
+                    android:id="@+id/swAutoReconnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/itemVpnDns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VPN DNS Servers"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/valVpnDns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="8.8.8.8, 1.1.1.1"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/itemVpnMtu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TUN Interface MTU"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/valVpnMtu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="1400"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/itemVpnToSplitApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Split Tunneling"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:id="@+id/valVpnSplitSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="All apps routed"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textSize="20sp"
+                    android:textColor="#52525B" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+            <ScrollView
+        android:id="@+id/layoutSettingsSlowDns"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+
+            <LinearLayout
+                android:id="@+id/sdRowMultiLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Multi-Session Login"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Use separate credentials per session when supported; shares one login when off"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <Switch
+                    android:id="@+id/swSdMultiLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowSession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Concurrent Sessions"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSdSessionVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="1"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowKcpWindow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="KCP Window Size"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSdKcpWindowVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="512"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowPollLimit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DNS Poll Limit"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSdPollLimitVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="128"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowAutoCal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto Calibration"
+                        android:textSize="14.5sp"
+                        android:textColor="#F4F4F5" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Probe QNAME and EDNS0 limits before connecting; increases initial handshake time"
+                        android:textSize="11.5sp"
+                        android:textColor="#71717A" />
+                </LinearLayout>
+                <Switch
+                    android:id="@+id/swSdAutoCal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowQname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Max QNAME Length"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSdQnameVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Default"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/sdRowEdns0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Max EDNS0 Payload"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSdEdns0Val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Default"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+<!-- 5D. PENGATURAN -> SSH & SLOWDNS -->
+            <ScrollView
+        android:id="@+id/layoutSettingsTunnelCore"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+
+            <LinearLayout
+                android:id="@+id/itemSshKeepalive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SSH Keep-Alive Interval"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/valSshKeepalive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="3s"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/itemConnectTimeout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Connection Timeout"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/valConnectTimeout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="30s"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+            <LinearLayout
+                android:id="@+id/itemDefaultUdpgw"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="14dp"
+                android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Default BadVPN UDPGW Port"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/valDefaultUdpgw"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="7300"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+            <!-- 5E. PENGATURAN -> VPN PER APLIKASI -->
+            <LinearLayout
+        android:id="@+id/layoutPengaturan"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:paddingHorizontal="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:paddingBottom="10dp"
+            android:text="Select installed applications to include or bypass VPN routing. Rules are stored locally on this device."
+            android:textSize="11.5sp"
+            android:textColor="#71717A" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+        <LinearLayout
+            android:id="@+id/btnSelectSplitMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="14dp"
+            android:background="?android:attr/selectableItemBackground">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Routing Mode"
+                    android:textSize="14.5sp"
+                    android:textColor="#F4F4F5" />
+                <TextView
+                    android:id="@+id/tvSplitModeDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="All apps routed"
+                    android:textSize="11.5sp"
+                    android:textColor="#71717A" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textSize="20sp"
+                android:textColor="#52525B" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#18181B" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Reconnect VPN to apply changes"
+                android:textSize="11.5sp"
+                android:textColor="#71717A" />
+            <TextView
+                android:id="@+id/tvSelectedAppsCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 selected"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:textColor="#10B981" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_obsidian_field"
+            android:padding="3dp"
+            android:layout_marginBottom="10dp">
+            <Button
+                android:id="@+id/btnFilterUserApps"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="User Apps"
+                android:textAllCaps="false"
+                android:textSize="11.5sp"
+                android:textColor="#F4F4F5"
+                android:padding="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp" />
+            <Button
+                android:id="@+id/btnFilterAllApps"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="All Apps"
+                android:textAllCaps="false"
+                android:textSize="11.5sp"
+                android:textColor="#71717A"
+                android:padding="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etSearchApps"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_obsidian_field"
+            android:hint="Search applications..."
+            android:textColorHint="#52525B"
+            android:textColor="#F4F4F5"
+            android:textSize="12sp"
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:layout_marginBottom="8dp" />
+
+        <ListView
+            android:id="@+id/lvInstalledApps"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="#18181B"
+            android:dividerHeight="1dp" />
+    </LinearLayout>
         
     </FrameLayout>
 

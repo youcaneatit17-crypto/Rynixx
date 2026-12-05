@@ -252,7 +252,7 @@ class MainActivity : AppCompatActivity() {
         TunnelLogger.onTelemetryUpdated = { uiHandler.post { updateTelemetryHud() } }
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
-        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 16)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).showStyled() };
+        findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Concurrent Sessions (1–16)").setView(inp).setPositiveButton("Save") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Cancel", null).showStyled() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window Size (1–65535)").setView(inp).setPositiveButton("Save") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Cancel", null).showStyled() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("DNS Poll Limit (1–4096)").setView(inp).setPositiveButton("Save") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Cancel", null).showStyled() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Default (120–255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Max QNAME Length (0 = Default)").setView(inp).setPositiveButton("Save") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Default") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Cancel", null).showStyled() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Default (512–65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Max EDNS0 Payload (0 = Default)").setView(inp).setPositiveButton("Save") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Default") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Cancel", null).showStyled() };
         listOf(
             Triple(R.id.hdrCatTunnel, R.id.bodyCatTunnel, R.id.arrowCatTunnel),
             Triple(R.id.hdrCatNetwork, R.id.bodyCatNetwork, R.id.arrowCatNetwork),
@@ -610,12 +610,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.itemPingMethod).setOnClickListener {
             val m = arrayOf("STUN", "DNS", "TCP", "HTTP")
             val c = m.indexOf((prefs.getString("ping_method", "STUN") ?: "STUN").uppercase()).coerceAtLeast(0)
-            AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Metode ping").setSingleChoiceItems(m, c) { d, w ->
+            AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Ping Method").setSingleChoiceItems(m, c) { d, w ->
                 val ch = m[w]
                 val dt = when (ch) { "STUN" -> "turn.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
                 prefs.edit().putString("ping_method", ch).putString("ping_target", dt).apply()
                 refreshAllSettingsLabels(); d.dismiss()
-            }.setNegativeButton("Batal", null).showStyled()
+            }.setNegativeButton("Cancel", null).showStyled()
         }
         findViewById<LinearLayout>(R.id.itemPingTarget).setOnClickListener {
             showTextSettingDialog("Target ping (host:port atau URL)", prefs.getString("ping_target", "1.1.1.1:80") ?: "1.1.1.1:80", false) { v ->
@@ -710,17 +710,17 @@ class MainActivity : AppCompatActivity() {
         }
         btnFilterUserApps.setOnClickListener {
             showSystemApps = false
-            btnFilterUserApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2C3340"))
+            btnFilterUserApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E1E24"))
             btnFilterUserApps.setTextColor(Color.parseColor("#E2E8F0"))
-            btnFilterAllApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#15181E"))
+            btnFilterAllApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#121216"))
             btnFilterAllApps.setTextColor(Color.parseColor("#9CA3AF"))
             filterInstalledApps()
         }
         btnFilterAllApps.setOnClickListener {
             showSystemApps = true
-            btnFilterAllApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2C3340"))
+            btnFilterAllApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E1E24"))
             btnFilterAllApps.setTextColor(Color.parseColor("#E2E8F0"))
-            btnFilterUserApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#15181E"))
+            btnFilterUserApps.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#121216"))
             btnFilterUserApps.setTextColor(Color.parseColor("#9CA3AF"))
             filterInstalledApps()
         }
@@ -745,8 +745,8 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle(title)
             .setView(box)
-            .setPositiveButton("Simpan") { _, _ -> onSave(input.text.toString().trim()) }
-            .setNegativeButton("Batal", null).showStyled()
+            .setPositiveButton("Save") { _, _ -> onSave(input.text.toString().trim()) }
+            .setNegativeButton("Cancel", null).showStyled()
     }
 
     private fun refreshAllSettingsLabels() {
@@ -792,7 +792,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         val sdMulti = prefs.getBoolean("slowdns_multi_login", false); val sdSess = prefs.getInt("slowdns_sessions", 1).coerceIn(1, 16); val sdWin = prefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535); val sdPoll = prefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096); val sdAuto = prefs.getBoolean("slowdns_auto_calibrate", false); val sdQname = prefs.getInt("slowdns_qname_limit", 0); val sdEdns0 = prefs.getInt("slowdns_edns0_limit", 0); findViewById<Switch>(R.id.swSdMultiLogin)?.isChecked = sdMulti; findViewById<TextView>(R.id.tvSdSessionVal)?.text = sdSess.toString()
-        findViewById<TextView>(R.id.tvV2RaySdSessionInfo)?.text = "Sesi aktif: $sdSess sesi (mengikuti Pengaturan -> SlowDNS)"; findViewById<TextView>(R.id.tvSdKcpWindowVal)?.text = sdWin.toString(); findViewById<TextView>(R.id.tvSdPollLimitVal)?.text = sdPoll.toString(); findViewById<Switch>(R.id.swSdAutoCal)?.isChecked = sdAuto; findViewById<TextView>(R.id.tvSdQnameVal)?.text = if (sdQname > 0) "$sdQname B" else "Bawaan"; findViewById<TextView>(R.id.tvSdEdns0Val)?.text = if (sdEdns0 > 0) "$sdEdns0 B" else "Bawaan"; findViewById<TextView>(R.id.tvMenuSlowDnsDesc)?.text = "Sesi $sdSess • KCP $sdWin • Poll $sdPoll • QNAME ${if (sdQname > 0) "${sdQname}B" else "Bawaan"} • EDNS0 ${if (sdEdns0 > 0) "${sdEdns0}B" else "Bawaan"}"; tvPingModeBanner.text = when (pingMode) {
+        findViewById<TextView>(R.id.tvV2RaySdSessionInfo)?.text = "Sesi aktif: $sdSess sesi (mengikuti Pengaturan -> SlowDNS)"; findViewById<TextView>(R.id.tvSdKcpWindowVal)?.text = sdWin.toString(); findViewById<TextView>(R.id.tvSdPollLimitVal)?.text = sdPoll.toString(); findViewById<Switch>(R.id.swSdAutoCal)?.isChecked = sdAuto; findViewById<TextView>(R.id.tvSdQnameVal)?.text = if (sdQname > 0) "$sdQname B" else "Default"; findViewById<TextView>(R.id.tvSdEdns0Val)?.text = if (sdEdns0 > 0) "$sdEdns0 B" else "Default"; findViewById<TextView>(R.id.tvMenuSlowDnsDesc)?.text = "$sdSess ses · kcp $sdWin · poll $sdPoll • QNAME ${if (sdQname > 0) "${sdQname}B" else "Default"} • EDNS0 ${if (sdEdns0 > 0) "${sdEdns0}B" else "Default"}"; tvPingModeBanner.text = when (pingMode) {
             "keepalive" -> "Ping $target tiap $interval detik untuk menjaga jalur tetap hidup tanpa mereset koneksi."
             "reset" -> "Ping $target tiap $interval detik. Koneksi disambung ulang setelah $threshold kali gagal berturut-turut."
             "agresif" -> "Mode agresif: Ping $target tiap $interval detik, reset cepat setelah $threshold kali gagal."
@@ -802,9 +802,9 @@ class MainActivity : AppCompatActivity() {
         valPingMethod.text = pm
         lblPingTarget.text = "Target $pm"
         valPingTarget.text = target
-        valPingInterval.text = "$interval detik"
-        valPingTimeout.text = "$timeout detik"
-        valPingThreshold.text = "$threshold kegagalan"
+        valPingInterval.text = "${interval}s"
+        valPingTimeout.text = "${timeout}s"
+        valPingThreshold.text = if (threshold == 1) "1 failure" else "$threshold failures"
 
         tvMenuAutoPingDesc.text = if (pingMode == "off") {
             "Nonaktif • Hanya pantau SSH Keep-alive & jaringan."
@@ -821,8 +821,8 @@ class MainActivity : AppCompatActivity() {
 
         valVpnDns.text = "$dns1, $dns2"
         valVpnMtu.text = mtu.toString()
-        valSshKeepalive.text = "$keepalive detik"
-        valConnectTimeout.text = "$connTimeout detik"
+        valSshKeepalive.text = "${keepalive}s"
+        valConnectTimeout.text = "${connTimeout}s"
         valDefaultUdpgw.text = defUdpgw
 
         updateSplitTunnelLabels()
@@ -998,7 +998,7 @@ class MainActivity : AppCompatActivity() {
             "settings_vpn" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
-                tvSettingsSubTitle.text = "Perilaku VPN"
+                tvSettingsSubTitle.text = "VPN Behavior"
                 
                 
                 layoutSettingsVpnBehavior.visibility = View.VISIBLE
@@ -1009,7 +1009,7 @@ class MainActivity : AppCompatActivity() {
             "settings_tunnel" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
-                tvSettingsSubTitle.text = "SSH & SlowDNS"
+                tvSettingsSubTitle.text = "SSH & UDPGW"
                 
                 
                 layoutSettingsTunnelCore.visibility = View.VISIBLE
@@ -1020,7 +1020,7 @@ class MainActivity : AppCompatActivity() {
             "settings_slowdns" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
-                tvSettingsSubTitle.text = "SlowDNS"
+                tvSettingsSubTitle.text = "SlowDNS Engine"
                 
                 
                 layoutSettingsSlowDns.visibility = View.VISIBLE
@@ -1031,7 +1031,7 @@ class MainActivity : AppCompatActivity() {
             "settings_guide" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
-                tvSettingsSubTitle.text = "Panduan & Cara Pakai"
+                tvSettingsSubTitle.text = "User Guide"
                 
                 
                 findViewById<View>(R.id.layoutSettingsGuide).visibility = View.VISIBLE
@@ -1041,7 +1041,7 @@ class MainActivity : AppCompatActivity() {
             "settings_apps" -> {
                 topBarMain.visibility = View.GONE
                 topBarSettings.visibility = View.VISIBLE
-                tvSettingsSubTitle.text = "VPN per aplikasi"
+                tvSettingsSubTitle.text = "Split Tunneling"
                 btnClearSelectedApps.visibility = View.VISIBLE
                 
                 
@@ -1202,7 +1202,7 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, "Format JSON tidak valid: ${it.message}", Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Batal", null).showStyled()
+            .setNegativeButton("Cancel", null).showStyled()
     }
 
     private fun updateV2RaySlowDnsUi() {
@@ -1778,15 +1778,15 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("split_tunnel", MODE_PRIVATE)
         val currentMode = prefs.getString("mode", "all") ?: "all"
         val labels = arrayOf(
-            "Semua aplikasi",
-            "Kecualikan aplikasi terpilih",
-            "Hanya aplikasi terpilih"
+            "All apps routed",
+            "Bypass selected apps",
+            "Route only selected apps"
         )
         val keys = arrayOf("all", "exclude", "include")
         val checkedIdx = keys.indexOf(currentMode).coerceAtLeast(0)
 
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Mode")
+            .setTitle("Routing Mode")
             .setSingleChoiceItems(labels, checkedIdx) { dialog, which ->
                 prefs.edit().putString("mode", keys[which]).commit()
                 updateSplitTunnelLabels()
@@ -1794,7 +1794,7 @@ class MainActivity : AppCompatActivity() {
                 notifySplitTunnelChanged()
                 dialog.dismiss()
             }
-            .setNegativeButton("Batal", null).showStyled()
+            .setNegativeButton("Cancel", null).showStyled()
     }
 
     private fun notifySplitTunnelChanged() {
@@ -1811,13 +1811,13 @@ class MainActivity : AppCompatActivity() {
         val mode = prefs.getString("mode", "all") ?: "all"
         val selected = prefs.getStringSet("packages", emptySet()) ?: emptySet()
         val modeTitle = when (mode) {
-            "exclude" -> "Kecualikan aplikasi terpilih"
-            "include" -> "Hanya aplikasi terpilih"
-            else -> "Semua aplikasi"
+            "exclude" -> "Bypass selected apps"
+            "include" -> "Route only selected apps"
+            else -> "All apps routed"
         }
-        val summary = if (mode == "all") "Semua aplikasi" else "$modeTitle (${selected.size})"
+        val summary = if (mode == "all") "All apps routed" else "$modeTitle (${selected.size})"
         tvSplitModeDesc.text = modeTitle
-        tvSelectedAppsCount.text = "${selected.size} dipilih"
+        tvSelectedAppsCount.text = "${selected.size} selected"
         tvMenuSplitDesc.text = summary
         valVpnSplitSub.text = summary
     }
