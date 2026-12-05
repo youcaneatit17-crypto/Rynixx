@@ -1555,10 +1555,9 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun getGoogleSansTypeface(): Typeface? {
-        return cachedGoogleSans ?: runCatching {
-        }.getOrNull()?.also { cachedGoogleSans = it }
-    }
+
+    private fun getGoogleSansTypeface(): Typeface? = null
+
 
     private fun renderProfilesList() {
         profilesContainer.removeAllViews()
