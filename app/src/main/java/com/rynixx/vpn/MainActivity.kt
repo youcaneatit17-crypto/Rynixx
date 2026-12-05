@@ -371,7 +371,7 @@ class MainActivity : AppCompatActivity() {
 
         val monoIds = setOf(
             R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
-            R.id.tvHomeProfileSub, R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak,
+            R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak,
             R.id.tvLogContent, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc,
             R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc,
             R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold,
@@ -379,28 +379,32 @@ class MainActivity : AppCompatActivity() {
             R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
         )
 
+        val semiBoldIds = setOf(
+            R.id.tvTopTitle, R.id.tvSettingsSubTitle
+        )
+
+        val mediumIds = setOf(
+            R.id.tvStatusText, R.id.tvHomeProfileName,
+            R.id.navHome, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+        )
+
         fun walk(v: View?) {
             v ?: return
             if (v is TextView) {
-                val curTf = v.typeface
-                if (curTf === jbMono || curTf === jbMonoMed || curTf === interSemi || curTf === interLight) {
-                    return
-                }
                 val txt = v.text?.toString()?.trim() ?: ""
                 val isSectionHeader = txt in setOf("SESSION & TUNNEL", "NETWORK & SYSTEM", "HELP", "SMART TERMINAL")
                 val isMonoValue = v.id in monoIds ||
-                    curTf === Typeface.MONOSPACE ||
-                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑") ||
-                    txt.startsWith("[") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
-                    txt.contains(" · ") || txt.matches(Regex("^[0-9.:/]+(\\s*(ms|bps|KB|MB|GB|s|B))?$"))
+                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DISCONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑", "SSH", "V2RAY", "SLOWDNS") ||
+                    txt.startsWith("[") || txt.startsWith("> [") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
+                    txt.matches(Regex("^[0-9.:/]+(\\s*(ms|bps|KB|MB|GB|s|B))?$"))
 
                 when {
                     v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
                     isSectionHeader -> v.setTypeface(jbMonoMed, Typeface.NORMAL)
                     isMonoValue -> v.setTypeface(jbMono, Typeface.NORMAL)
                     v is EditText -> v.setTypeface(interReg, Typeface.NORMAL)
-                    v.id == R.id.tvTopTitle || v.id == R.id.tvSettingsSubTitle -> v.setTypeface(interSemi, Typeface.NORMAL)
-                    (curTf?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.2f ->
+                    v.id in semiBoldIds -> v.setTypeface(interSemi, Typeface.NORMAL)
+                    v.id in mediumIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.5f ->
                         v.setTypeface(interMed, Typeface.NORMAL)
                     else -> v.setTypeface(interReg, Typeface.NORMAL)
                 }
