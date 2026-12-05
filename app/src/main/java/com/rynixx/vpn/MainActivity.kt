@@ -364,28 +364,24 @@ class MainActivity : AppCompatActivity() {
         view ?: return
         val interReg = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_regular) } catch (_: Exception) { null } ?: return
         val interMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_medium) } catch (_: Exception) { interReg }
-        val interSemi = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_semibold) } catch (_: Exception) { interMed }
         val interLight = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_light) } catch (_: Exception) { interReg }
         val jbMono = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_regular) } catch (_: Exception) { interReg }
         val jbMonoMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_medium) } catch (_: Exception) { jbMono }
 
         val monoIds = setOf(
-            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine,
-            R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak,
-            R.id.tvLogContent, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc,
-            R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc,
-            R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold,
-            R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw,
-            R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
+            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine, R.id.tvHomeProfileSub, R.id.tvStatDownPeak, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvConsolePeek, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc, R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold, R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw, R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
         )
 
-        val semiBoldIds = setOf(
-            R.id.tvTopTitle, R.id.tvSettingsSubTitle
+        val monoMedIds = setOf(
+            R.id.tvHomeProfileName
         )
 
-        val mediumIds = setOf(
-            R.id.tvHeaderStatus, R.id.tvHomeProfileName,
-            R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+        val interMedIds = setOf(
+            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvHeaderStatus, R.id.tvStatDown, R.id.tvStatUp, R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+        )
+
+        val interEditIds = setOf(
+            
         )
 
         fun walk(v: View?) {
@@ -393,18 +389,21 @@ class MainActivity : AppCompatActivity() {
             if (v is TextView) {
                 val txt = v.text?.toString()?.trim() ?: ""
                 val isSectionHeader = txt in setOf("SESSION & TUNNEL", "NETWORK & SYSTEM", "HELP", "SMART TERMINAL")
-                val isMonoValue = v.id in monoIds ||
-                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DISCONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑", "SSH", "V2RAY", "SLOWDNS") ||
+                val isPackageName = txt.count { it == '.' } >= 2 && !txt.contains(" ") && txt.firstOrNull()?.isLowerCase() == true
+                val isMonoValue = v.id in monoIds || isPackageName ||
+                    txt in setOf("STANDBY", "CONNECTED", "CONNECTING", "DISCONNECTING", "DOWN", "LATENCY", "DATA", "LOGS ↑", "SSH", "V2RAY", "SLOWDNS", "compacted") ||
                     txt.startsWith("[") || txt.startsWith("> [") || txt.startsWith("peak ") || txt.startsWith("jit ") ||
-                    txt.matches(Regex("^[0-9.:/]+(\\s*(ms|bps|KB|MB|GB|s|B))?$"))
+                    txt.contains(" · ") || txt.contains(" / ")
 
                 when {
                     v.id == R.id.tvSessionTimer -> v.setTypeface(interLight, Typeface.NORMAL)
-                    isSectionHeader -> v.setTypeface(jbMonoMed, Typeface.NORMAL)
+                    isSectionHeader || v.id in monoMedIds -> v.setTypeface(jbMonoMed, Typeface.NORMAL)
                     isMonoValue -> v.setTypeface(jbMono, Typeface.NORMAL)
-                    v is EditText -> v.setTypeface(interReg, Typeface.NORMAL)
-                    v.id in semiBoldIds -> v.setTypeface(interSemi, Typeface.NORMAL)
-                    v.id in mediumIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.5f ->
+                    v is EditText -> {
+                        if (v.id in interEditIds) v.setTypeface(interReg, Typeface.NORMAL)
+                        else v.setTypeface(jbMono, Typeface.NORMAL)
+                    }
+                    v.id in interMedIds || (v.typeface?.style ?: Typeface.NORMAL) == Typeface.BOLD || v.textSize >= resources.displayMetrics.scaledDensity * 14.5f ->
                         v.setTypeface(interMed, Typeface.NORMAL)
                     else -> v.setTypeface(interReg, Typeface.NORMAL)
                 }
