@@ -135,12 +135,12 @@ object TunnelLogger {
             low.contains("auto ping") || low.contains("ping") -> Pair("PING", "#FBBF24")
             low.contains("jaringan") || low.contains("network") || low.contains("menyambung") -> Pair("NET", "#60A5FA")
             colorHex.equals("#4ADE80", true) || low.contains("terhubung") || low.contains("tersambung") || low.contains("aktif") -> Pair("OK", "#10B981")
-            else -> Pair("SYS", "#94A3B8")
+            else -> Pair("SYS", "#71717A")
         }
     }
 
     @Synchronized
-    fun log(message: String, colorHex: String = "#E2E8F0") {
+    fun log(message: String, colorHex: String = "#D4D4D8") {
         val stripped = message.trim().replace(leadingGoTsRegex, "").trim()
         if (stripped.isEmpty()) return
 
@@ -155,7 +155,7 @@ object TunnelLogger {
         val (displayMsg, compactKey) = normalizeEvent(stripped)
         val msgColor = when {
             compactKey.startsWith("net_unreachable") || compactKey == "net_disconnected" -> "#FBBF24"
-            colorHex.equals("#E0E0E0", true) -> "#E2E8F0"
+            colorHex.equals("#E0E0E0", true) -> "#D4D4D8"
             else -> colorHex
         }
 
@@ -176,7 +176,7 @@ object TunnelLogger {
     @Synchronized
     fun rawHtml(html: String) {
         val plain = html.replace(Regex("<[^>]*>"), "").trim()
-        log(plain, "#E2E8F0")
+        log(plain, "#D4D4D8")
     }
 
     @Synchronized
@@ -191,8 +191,8 @@ object TunnelLogger {
         val slice = if (entries.size > tailCount) entries.takeLast(tailCount) else entries
         return slice.joinToString("<br/>") { e ->
             val esc = e.text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-            val badge = if (e.count > 1) " <b><font color='#22D3EE'>(x${e.count})</font></b>" else ""
-            "<font color='#64748B'>${e.time}</font> <b><font color='${e.tagColor}'>[${e.tag}]</font></b> <font color='${e.msgColor}'>$esc</font>$badge"
+            val badge = if (e.count > 1) " <b><font color='#10B981'>(x${e.count})</font></b>" else ""
+            "<font color='#52525B'>${e.time}</font> <b><font color='${e.tagColor}'>[${e.tag}]</font></b> <font color='${e.msgColor}'>$esc</font>$badge"
         }
     }
 

@@ -256,6 +256,19 @@ class MainActivity : AppCompatActivity() {
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
         findViewById<View>(R.id.menuItemSlowDns)?.setOnClickListener { switchNav("settings_slowdns") }; findViewById<Switch>(R.id.swSdMultiLogin)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_multi_login", b).apply(); refreshAllSettingsLabels() }; findViewById<Switch>(R.id.swSdAutoCal)?.setOnCheckedChangeListener { _, b -> getSharedPreferences("app_settings", MODE_PRIVATE).edit().putBoolean("slowdns_auto_calibrate", b).apply(); refreshAllSettingsLabels() }; findViewById<View>(R.id.sdRowSession)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_sessions", 1).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Session (1 - 16)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_sessions", (inp.text.toString().toIntOrNull() ?: 1).coerceIn(1, 16)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowKcpWindow)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_kcp_window", 512).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("KCP Window (1 - 65535)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_kcp_window", (inp.text.toString().toIntOrNull() ?: 512).coerceIn(1, 65535)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowPollLimit)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(p.getInt("slowdns_poll_limit", 128).toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Poll Limit (1 - 4096)").setView(inp).setPositiveButton("Simpan") { _, _ -> p.edit().putInt("slowdns_poll_limit", (inp.text.toString().toIntOrNull() ?: 128).coerceIn(1, 4096)).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowQname)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_qname_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (120 - 255)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas QNAME (0 = Bawaan, 120 - 255)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_qname_limit", if (r <= 0) 0 else r.coerceIn(120, 255)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_qname_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() }; findViewById<View>(R.id.sdRowEdns0)?.setOnClickListener { val p = getSharedPreferences("app_settings", MODE_PRIVATE); val cur = p.getInt("slowdns_edns0_limit", 0); val inp = EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; hint = "0 = Bawaan (512 - 65507)"; if (cur > 0) setText(cur.toString()) }; AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Batas EDNS0 (0 = Bawaan, 512 - 65507)").setView(inp).setPositiveButton("Simpan") { _, _ -> val r = inp.text.toString().trim().toIntOrNull() ?: 0; p.edit().putInt("slowdns_edns0_limit", if (r <= 0) 0 else r.coerceIn(512, 65507)).apply(); refreshAllSettingsLabels() }.setNeutralButton("Bawaan") { _, _ -> p.edit().putInt("slowdns_edns0_limit", 0).apply(); refreshAllSettingsLabels() }.setNegativeButton("Batal", null).show() };
+        listOf(
+            Triple(R.id.hdrCatTunnel, R.id.bodyCatTunnel, R.id.arrowCatTunnel),
+            Triple(R.id.hdrCatNetwork, R.id.bodyCatNetwork, R.id.arrowCatNetwork),
+            Triple(R.id.hdrCatHelp, R.id.bodyCatHelp, R.id.arrowCatHelp)
+        ).forEach { (hdrId, bodyId, arrowId) ->
+            findViewById<View>(hdrId)?.setOnClickListener {
+                val body = findViewById<View>(bodyId) ?: return@setOnClickListener
+                val arrow = findViewById<TextView>(arrowId)
+                val show = body.visibility != View.VISIBLE
+                body.visibility = if (show) View.VISIBLE else View.GONE
+                arrow?.text = if (show) "⌃" else "⌄"
+            }
+        }
         btnBackFromSettings.setOnClickListener {
             when (currentNav) {
                 "settings_autoping", "settings_vpn", "settings_tunnel", "settings_slowdns", "settings_apps", "settings_guide" -> switchNav("pengaturan")
@@ -355,7 +368,7 @@ class MainActivity : AppCompatActivity() {
     private fun applyGoogleSansToTree(view: View?) {
         view ?: return
         val gsFont = try {
-            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.google_sans)
+            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter)
         } catch (_: Exception) { null } ?: return
         if (view is TextView) {
             val style = view.typeface?.style ?: Typeface.NORMAL
@@ -925,7 +938,7 @@ class MainActivity : AppCompatActivity() {
                 topBarMain.visibility = View.VISIBLE
                 topBarSettings.visibility = View.GONE
                 ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
-                tvTopTitle.text = "Profil"
+                tvTopTitle.text = "Profiles"
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
                 btnAddProfileMenu.visibility = View.VISIBLE
@@ -959,7 +972,7 @@ class MainActivity : AppCompatActivity() {
                 topBarMain.visibility = View.VISIBLE
                 topBarSettings.visibility = View.GONE
                 ivBrandLogo.visibility = View.GONE; findViewById<View>(R.id.tvVersionBadge)?.visibility = View.GONE
-                tvTopTitle.text = "Pengaturan"
+                tvTopTitle.text = "Settings"
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
                 
@@ -1048,19 +1061,73 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAddProtocolPopup(anchor: View) {
-        val popup = PopupMenu(this, anchor)
-        popup.menu.add(0, 1, 0, "S   SSH")
-        popup.menu.add(0, 2, 1, "V   V2Ray")
-        popup.menu.add(0, 3, 2, "U   UDP Custom (Segera)")
+        val popup = android.widget.PopupMenu(this, anchor)
+        popup.menu.add(0, 1, 0, "+ Profil SSH Baru")
+        popup.menu.add(0, 2, 1, "+ Profil V2Ray Baru")
+        popup.menu.add(0, 3, 2, "Salin Backup JSON")
+        popup.menu.add(0, 4, 3, "Impor Config JSON")
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> openProfileEditor(null)
                 2 -> openV2RayEditor(null)
-                else -> Toast.makeText(this, "Protokol ${item.title.toString().trim()} siap ditambahkan berikutnya", Toast.LENGTH_SHORT).show()
+                3 -> {
+                    val jsonStr = getProfilesArray().toString(2)
+                    val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
+                    Toast.makeText(this, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
+                }
+                4 -> showImportJsonDialog()
             }
             true
         }
         popup.show()
+    }
+
+    private fun showImportJsonDialog() {
+        val inp = EditText(this).apply {
+            hint = "Tempel JSON profil di sini..."
+            setTextColor(Color.parseColor("#F4F4F5"))
+            setHintTextColor(Color.parseColor("#71717A"))
+            textSize = 12f
+            minLines = 4
+            maxLines = 8
+            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono)
+            setPadding(36, 28, 36, 28)
+        }
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Impor Config JSON")
+            .setView(inp)
+            .setPositiveButton("Impor") { _, _ ->
+                val raw = inp.text.toString().trim()
+                if (raw.isEmpty()) return@setPositiveButton
+                runCatching {
+                    val prefs = getSharedPreferences("tunnel_profiles", MODE_PRIVATE)
+                    val curArr = getProfilesArray()
+                    var added = 0
+                    if (raw.startsWith("[")) {
+                        val incoming = JSONArray(raw)
+                        for (i in 0 until incoming.length()) {
+                            val obj = incoming.getJSONObject(i)
+                            obj.put("id", (System.currentTimeMillis() + i).toString())
+                            curArr.put(obj)
+                            added++
+                        }
+                    } else {
+                        val obj = JSONObject(raw)
+                        obj.put("id", System.currentTimeMillis().toString())
+                        curArr.put(obj)
+                        added = 1
+                    }
+                    prefs.edit().putString("list", curArr.toString()).apply()
+                    refreshActiveProfileHomeCard()
+                    renderProfilesList()
+                    Toast.makeText(this, "$added profil berhasil diimpor", Toast.LENGTH_SHORT).show()
+                }.onFailure {
+                    Toast.makeText(this, "Format JSON tidak valid: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
     private fun updateV2RaySlowDnsUi() {
@@ -1498,23 +1565,26 @@ class MainActivity : AppCompatActivity() {
 
     private fun getGoogleSansTypeface(): Typeface? {
         return cachedGoogleSans ?: runCatching {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter)
         }.getOrNull()?.also { cachedGoogleSans = it }
     }
 
     private fun renderProfilesList() {
-        val gsTypeface = getGoogleSansTypeface()
+        val interSemi = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_semibold)
+        val interReg = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_regular)
+        val jbMono = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.jetbrains_mono)
         profilesContainer.removeAllViews()
         val arr = getProfilesArray()
         val activeId = getActiveProfile()?.optString("id") ?: ""
 
         if (arr.length() == 0) {
             val emptyTv = TextView(this).apply {
-                text = "Belum ada profil.\nKetuk tombol + di pojok kanan atas untuk menambah profil SSH."
-                setTextColor(Color.parseColor("#9CA3AF"))
+                text = "Belum ada profil.\nKetuk tombol + di pojok kanan atas untuk membuat atau mengimpor profil."
+                setTextColor(Color.parseColor("#71717A"))
                 textSize = 13f
+                typeface = interReg
                 gravity = Gravity.CENTER
-                setPadding(24, 64, 24, 64)
+                setPadding(24, 72, 24, 72)
             }
             profilesContainer.addView(emptyTv)
             return
@@ -1528,29 +1598,29 @@ class MainActivity : AppCompatActivity() {
             val method = item.optString("method", "SlowDNS")
             val isSelected = id == activeId
 
-            val card = LinearLayout(this).apply {
+            val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setBackgroundResource(R.drawable.bg_card)
-                setPadding(28, 26, 20, 26)
+                setPadding(4, 34, 4, 34)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = 22 }
+                )
                 setOnClickListener {
                     setActiveProfileId(id)
-                    Toast.makeText(this@MainActivity, "Profil '$name' dipilih", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "Profil '$name' aktif", Toast.LENGTH_SHORT).show()
                 }
             }
 
-            val badge = TextView(this).apply {
-                text = proto.take(1).uppercase()
-                setTextColor(if (isSelected) Color.parseColor("#38BDF8") else Color.parseColor("#E5E7EB"))
-                textSize = 13f
-                setTypeface(gsTypeface, Typeface.BOLD)
-                gravity = Gravity.CENTER
-                setBackgroundResource(R.drawable.bg_input)
-                layoutParams = LinearLayout.LayoutParams(78, 78).apply { rightMargin = 26 }
+            val dot = View(this).apply {
+                val sz = (resources.displayMetrics.density * 7).toInt()
+                layoutParams = LinearLayout.LayoutParams(sz, sz).apply {
+                    rightMargin = (resources.displayMetrics.density * 14).toInt()
+                }
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#27272A"))
+                }
             }
 
             val infoCol = LinearLayout(this).apply {
@@ -1558,23 +1628,26 @@ class MainActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val tvName = TextView(this).apply {
-                text = if (isSelected) "$name  ✓" else name
-                setTextColor(Color.WHITE)
+                text = name
+                setTextColor(if (isSelected) Color.parseColor("#F4F4F5") else Color.parseColor("#D4D4D8"))
                 textSize = 15f
-                setTypeface(gsTypeface, Typeface.BOLD)
+                typeface = if (isSelected) interSemi else interReg
             }
             val tvSub = TextView(this).apply {
-                text = "$proto • $method"
-                setTextColor(Color.parseColor("#38BDF8"))
-                textSize = 11.5f
+                text = "${proto.uppercase()} · ${method.uppercase()}"
+                setTextColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#71717A"))
+                textSize = 11f
+                typeface = jbMono
+                setPadding(0, 4, 0, 0)
             }
             infoCol.addView(tvName)
             infoCol.addView(tvSub)
 
             val btnDup = ImageButton(this).apply {
                 setImageResource(R.drawable.ic_action_copy)
+                setColorFilter(Color.parseColor("#71717A"))
                 setBackgroundColor(Color.TRANSPARENT)
-                setPadding(18, 18, 18, 18)
+                setPadding(16, 16, 16, 16)
                 setOnClickListener {
                     val prefs = getSharedPreferences("tunnel_profiles", MODE_PRIVATE)
                     val curArr = getProfilesArray()
@@ -1590,15 +1663,17 @@ class MainActivity : AppCompatActivity() {
 
             val btnEdit = ImageButton(this).apply {
                 setImageResource(R.drawable.ic_action_edit)
+                setColorFilter(Color.parseColor("#A1A1AA"))
                 setBackgroundColor(Color.TRANSPARENT)
-                setPadding(18, 18, 18, 18)
+                setPadding(16, 16, 16, 16)
                 setOnClickListener { if (proto.equals("V2Ray", true)) openV2RayEditor(item) else openProfileEditor(item) }
             }
 
             val btnDel = ImageButton(this).apply {
                 setImageResource(R.drawable.ic_action_delete)
+                setColorFilter(Color.parseColor("#71717A"))
                 setBackgroundColor(Color.TRANSPARENT)
-                setPadding(18, 18, 18, 18)
+                setPadding(16, 16, 8, 16)
                 setOnClickListener {
                     val prefs = getSharedPreferences("tunnel_profiles", MODE_PRIVATE)
                     val curArr = getProfilesArray()
@@ -1614,12 +1689,18 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            card.addView(badge)
-            card.addView(infoCol)
-            card.addView(btnDup)
-            card.addView(btnEdit)
-            card.addView(btnDel)
-            profilesContainer.addView(card)
+            row.addView(dot)
+            row.addView(infoCol)
+            row.addView(btnDup)
+            row.addView(btnEdit)
+            row.addView(btnDel)
+            profilesContainer.addView(row)
+
+            val divider = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1)
+                setBackgroundColor(Color.parseColor("#18181B"))
+            }
+            profilesContainer.addView(divider)
         }
     }
 
