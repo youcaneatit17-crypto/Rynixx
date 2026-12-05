@@ -230,7 +230,6 @@
                         android:fontFamily="@font/inter_light"
                         android:letterSpacing="-0.04"
                         android:fontFeatureSettings="tnum"
-                        android:letterSpacing="-0.02"
                         android:text="00:00:00"
                         android:textColor="#FAFAFA"
                         android:textSize="54sp" />
