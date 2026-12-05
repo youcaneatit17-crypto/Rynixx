@@ -1477,7 +1477,14 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun getGoogleSansTypeface(): Typeface? {
+        return cachedGoogleSans ?: runCatching {
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
+        }.getOrNull()?.also { cachedGoogleSans = it }
+    }
+
     private fun renderProfilesList() {
+        val gsTypeface = getGoogleSansTypeface()
         profilesContainer.removeAllViews()
         val arr = getProfilesArray()
         val activeId = getActiveProfile()?.optString("id") ?: ""
@@ -1723,9 +1730,7 @@ class MainActivity : AppCompatActivity() {
     private var cachedGoogleSans: Typeface? = null
 
     private fun filterInstalledApps() {
-        val gsTypeface = cachedGoogleSans ?: runCatching {
-            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.google_sans)
-        }.getOrNull()?.also { cachedGoogleSans = it }
+        val gsTypeface = getGoogleSansTypeface()
         val q = etSearchApps.text.toString().trim().lowercase()
         val prefs = getSharedPreferences("split_tunnel", MODE_PRIVATE)
         val selected = (prefs.getStringSet("packages", emptySet()) ?: emptySet()).toMutableSet()

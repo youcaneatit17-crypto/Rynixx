@@ -746,10 +746,12 @@ class TunnelVpnService : VpnService() {
         if (proc != null) {
             try {
                 val parentPid = runCatching {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                         proc.pid().toInt()
                     } else {
-                        Regex("""pid=(\d+)""").find(proc.toString())?.groupValues?.getOrNull(1)?.toIntOrNull() ?: -1
+                        Regex("""pid=(\d+)""").find(proc.toString())?.groupValues?.getOrNull(1)?.toIntOrNull()
+                            ?: (proc.javaClass.getMethod("pid").invoke(proc) as? Long)?.toInt()
+                            ?: -1
                     }
                 }.getOrDefault(-1)
                 if (parentPid > 0) {
