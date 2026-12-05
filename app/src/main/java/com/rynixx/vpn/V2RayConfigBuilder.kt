@@ -79,6 +79,7 @@ object V2RayConfigBuilder {
             require(u.host.isNotEmpty() && u.userInfo.isNotEmpty()) { "Link VLESS tidak valid" }
 
             val net = u.params["type"] ?: u.params["net"] ?: "tcp"
+            val xhttpMode = u.params["mode"] ?: ""
             val security = u.params["security"] ?: "none"
             val headerType = u.params["headerType"] ?: "none"
             val host = u.params["host"] ?: ""
@@ -100,7 +101,7 @@ object V2RayConfigBuilder {
                 put("tag", "proxy")
                 put("protocol", "vless")
                 put("settings", JSONObject().put("vnext", JSONArray().put(vnextObj)))
-                put("streamSettings", buildStreamSettings(net, headerType, host, path, security, sni, alpn, fp, pbk, sid))
+                put("streamSettings", buildStreamSettings(net, headerType, host, path, security, sni, alpn, fp, pbk, sid, xhttpMode))
             }
             summary = buildSummary("VLESS", net, security)
             fullConfig = wrapOutboundInFullConfig(outbound)
@@ -162,7 +163,12 @@ object V2RayConfigBuilder {
         }
 
         if (!fullConfig.has("dns")) {
-            fullConfig.put("dns", JSONObject().put("servers", JSONArray().put("1.1.1.1").put("8.8.8.8")))
+            fullConfig.put(
+                "dns",
+                JSONObject()
+                    .put("servers", JSONArray().put("1.1.1.1").put("8.8.8.8"))
+                    .put("queryStrategy", "UseIPv4")
+            )
         }
 
         if (!fullConfig.has("routing")) {
@@ -441,7 +447,8 @@ object V2RayConfigBuilder {
 
     private fun buildStreamSettings(
         net: String, headerType: String, host: String, path: String,
-        security: String, sni: String, alpn: String, fp: String, pbk: String, sid: String
+        security: String, sni: String, alpn: String, fp: String, pbk: String, sid: String,
+        xhttpMode: String = ""
     ): JSONObject {
         val normNet = net.lowercase()
         val stream = JSONObject().put("network", normNet)
@@ -459,6 +466,7 @@ object V2RayConfigBuilder {
             "xhttp" -> {
                 val xh = JSONObject().put("path", path.ifEmpty { "/" })
                 if (host.isNotEmpty()) xh.put("host", host)
+                if (xhttpMode.isNotEmpty()) xh.put("mode", xhttpMode)
                 stream.put("xhttpSettings", xh)
             }
             "grpc" -> stream.put("grpcSettings", JSONObject().put("serviceName", path.removePrefix("/")))
@@ -536,6 +544,7 @@ object V2RayConfigBuilder {
         val creds = decodedFull.substring(0, at)
         val hostPort = decodedFull.substring(at + 1)
         val colon = creds.indexOf(':')
+        require(colon > 0) { "Kredensial ss:// tidak valid (harus method:password)" }
         val u = URI("http://$hostPort")
         val server = JSONObject().put("address", (u.host ?: hostPort.substringBefore(':')).trim('[', ']')).put("port", if (u.port > 0) u.port else 8388).put("method", creds.substring(0, colon)).put("password", creds.substring(colon + 1))
         return Pair(name, JSONObject().put("tag", "proxy").put("protocol", "shadowsocks").put("settings", JSONObject().put("servers", JSONArray().put(server))))
