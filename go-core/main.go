@@ -95,7 +95,7 @@ func (m *tunnelManager) getClient() *ssh.Client {
 }
 
 var (
-	udpgwTarget    = udpgwTarget
+	udpgwTarget    = "127.0.0.1:7300"
 	bootstrapDnsIP atomic.Value
 )
 
@@ -804,7 +804,6 @@ func handleSocksConn(clientConn net.Conn, mgr *tunnelManager, cache *dnsCache, d
 			var gwConn net.Conn
 			var clientUDPAddr *net.UDPAddr
 			var connsMu sync.RWMutex
-			conns := make(map[uint16]string)
 			connIDs := make(map[string]uint16)
 			var nextID uint16 = 1
 
