@@ -15,6 +15,7 @@ import android.graphics.drawable.Drawable
 import android.net.TrafficStats
 import android.net.VpnService
 import android.os.Build
+import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.os.PowerManager
 import android.net.Uri
