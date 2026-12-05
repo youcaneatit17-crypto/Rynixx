@@ -119,9 +119,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var txtNavPengaturan: TextView
 
     private lateinit var profilesContainer: LinearLayout
-    private lateinit var etConfigJson: EditText
-    private lateinit var btnExportJson: Button
-    private lateinit var btnImportJson: Button
 
     // Auto Ping Settings Views
     private lateinit var btnPingModeOff: Button
@@ -357,8 +354,6 @@ class MainActivity : AppCompatActivity() {
             tvLogs.text = ""
         }
 
-        btnExportJson.setOnClickListener { exportActiveProfileToJson() }
-        btnImportJson.setOnClickListener { importProfileFromJson() }
     }
 
 
@@ -464,8 +459,8 @@ class MainActivity : AppCompatActivity() {
 
         btnConnect = findViewById(R.id.btnConnect)
         btnSaveEditorFab = findViewById(R.id.btnSaveEditorFab)
-        btnCleanLog = findViewById(R.id.btnCleanLog)
-        tvLogs = findViewById(R.id.tvLogs)
+        btnCleanLog = findViewById(R.id.btnClearLog)
+        tvLogs = findViewById(R.id.tvLogContent)
         tvHeaderStatus = findViewById(R.id.tvHeaderStatus)
         tvActiveProtocolBadge = findViewById(R.id.tvActiveProtocolBadge)
         tvStatDown = findViewById(R.id.tvStatDown)
@@ -511,9 +506,6 @@ class MainActivity : AppCompatActivity() {
         txtNavPengaturan = findViewById(R.id.txtNavPengaturan)
 
         profilesContainer = findViewById(R.id.profilesContainer)
-        etConfigJson = findViewById(R.id.etConfigJson)
-        btnExportJson = findViewById(R.id.btnExportJson)
-        btnImportJson = findViewById(R.id.btnImportJson)
 
         btnPingModeOff = findViewById(R.id.btnPingModeOff)
         btnPingModeKeepAlive = findViewById(R.id.btnPingModeKeepAlive)
@@ -1704,49 +1696,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun exportActiveProfileToJson() {
-        val active = getActiveProfile()
-        if (active == null) {
-            Toast.makeText(this, "Belum ada profil untuk disalin", Toast.LENGTH_SHORT).show()
-            return
-        }
-        val jsonStr = active.toString(2)
-        etConfigJson.setText(jsonStr)
-        val cb = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cb.setPrimaryClip(ClipData.newPlainText("CustomTunnelProfile", jsonStr))
-        Toast.makeText(this, "JSON profil '${active.optString("name")}' disalin!", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun importProfileFromJson() {
-        val raw = etConfigJson.text.toString().trim()
-        if (raw.isEmpty()) {
-            Toast.makeText(this, "Tempel JSON profil dulu", Toast.LENGTH_SHORT).show()
-            return
-        }
-        try {
-            val obj = JSONObject(raw)
-            val newId = System.currentTimeMillis().toString()
-            obj.put("id", newId)
-            if (!obj.has("name")) obj.put("name", "Imported")
-            if (!obj.has("protocol")) obj.put("protocol", "SSH")
-            if (!obj.has("method")) obj.put("method", "SlowDNS")
-
-            val prefs = getSharedPreferences("tunnel_profiles", MODE_PRIVATE)
-            val arr = getProfilesArray()
-            val newArr = JSONArray().apply {
-                put(obj)
-                for (i in 0 until arr.length()) put(arr.getJSONObject(i))
-            }
-            prefs.edit().putString("list", newArr.toString()).putString("active_id", newId).apply()
-            etConfigJson.setText("")
-            refreshActiveProfileHomeCard()
-            renderProfilesList()
-            Toast.makeText(this, "Profil '${obj.optString("name")}' diimpor!", Toast.LENGTH_SHORT).show()
-        } catch (_: Exception) {
-            Toast.makeText(this, "Format JSON tidak valid!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun showSplitModeDialog() {
         val prefs = getSharedPreferences("split_tunnel", MODE_PRIVATE)
         val currentMode = prefs.getString("mode", "all") ?: "all"
@@ -1913,7 +1862,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvConsolePeek)?.text = lastLine
         val sup = TunnelLogger.suppressedCount
         findViewById<TextView>(R.id.tvSpamSuppressed)?.text = "$sup spam lines suppressed by Smart Log Compactor"
-        findViewById<TextView>(R.id.tvFullLogSuppressed)?.text = "SMART TERMINAL • $sup SPAM SUPPRESSED"
+        findViewById<TextView>(R.id.tvSpamSuppressed)?.text = "SMART TERMINAL • $sup SPAM SUPPRESSED"
         scrollLog.post { scrollLog.fullScroll(View.FOCUS_DOWN) }
     }
 
