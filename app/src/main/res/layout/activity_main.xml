@@ -72,7 +72,7 @@
             android:id="@+id/tvLocalIp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
+            android:fontFamily="@font/jetbrains_mono"
             android:text="127.0.0.1"
             android:textColor="#71717A"
             android:textSize="11sp" />
@@ -753,32 +753,32 @@
                     android:textColor="#71717A"
                     android:textSize="11sp" />
 
-                <Button
+                <TextView
                     android:id="@+id/btnCopyLog"
                     android:layout_width="wrap_content"
-                    android:layout_height="30dp"
-                    android:layout_marginEnd="6dp"
-                    android:background="@android:color/transparent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="14dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:fontFamily="@font/inter_medium"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
                     android:text="Copy"
-                    android:textAllCaps="false"
                     android:textColor="#10B981"
-                    android:textSize="12sp" />
+                    android:textSize="12.5sp" />
 
-                <Button
+                <TextView
                     android:id="@+id/btnClearLog"
                     android:layout_width="wrap_content"
-                    android:layout_height="30dp"
-                    android:background="@android:color/transparent"
+                    android:layout_height="wrap_content"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:fontFamily="@font/inter_medium"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
                     android:text="Clear"
-                    android:textAllCaps="false"
                     android:textColor="#71717A"
-                    android:textSize="12sp" />
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <View

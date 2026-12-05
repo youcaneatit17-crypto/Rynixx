@@ -72,7 +72,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var btnConnect: View
     private lateinit var btnSaveEditorFab: View
-    private lateinit var btnCleanLog: Button
+    private lateinit var btnCleanLog: View
     private lateinit var tvLogs: TextView
     private lateinit var tvHeaderStatus: TextView
     private lateinit var tvActiveProtocolBadge: TextView
@@ -348,7 +348,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<Button>(R.id.btnCopyLog)?.setOnClickListener { val cb = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager; cb.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Log", TunnelLogger.getPlainLogs())); Toast.makeText(this, "Log disalin", Toast.LENGTH_SHORT).show() }
+        findViewById<View>(R.id.btnCopyLog)?.setOnClickListener { val cb = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager; cb.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Log", TunnelLogger.getPlainLogs())); Toast.makeText(this, "Log disalin", Toast.LENGTH_SHORT).show() }
         btnCleanLog.setOnClickListener {
             TunnelLogger.clear()
             tvLogs.text = ""
@@ -910,6 +910,8 @@ class MainActivity : AppCompatActivity() {
                 
                 btnConnect.visibility = View.VISIBLE
                 layoutUtama.visibility = View.VISIBLE
+                findViewById<View>(R.id.headerStatusDot)?.visibility = View.VISIBLE
+                tvLocalIp.visibility = View.VISIBLE
                 pillBeranda.setBackgroundResource(R.drawable.bg_nav_pill)
                 txtNavBeranda.setTextColor(Color.parseColor("#E5E7EB"))
                 refreshActiveProfileHomeCard()
@@ -923,6 +925,8 @@ class MainActivity : AppCompatActivity() {
                 tvTopTitle.setTextColor(Color.WHITE)
                 tvHeaderStatus.visibility = View.GONE
                 layoutLog.visibility = View.VISIBLE
+                findViewById<View>(R.id.headerStatusDot)?.visibility = View.VISIBLE
+                tvLocalIp.visibility = View.VISIBLE
                 findViewById<View>(R.id.pillLog)?.setBackgroundResource(R.drawable.bg_nav_pill)
                 findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#10B981"))
             }
@@ -937,6 +941,8 @@ class MainActivity : AppCompatActivity() {
                 
                 
                 layoutProfil.visibility = View.VISIBLE
+                findViewById<View>(R.id.headerStatusDot)?.visibility = View.GONE
+                tvLocalIp.visibility = View.GONE
                 renderProfilesList()
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
                 txtNavProfil.setTextColor(Color.parseColor("#10B981"))
@@ -957,6 +963,8 @@ class MainActivity : AppCompatActivity() {
                 
                 btnSaveEditorFab.visibility = View.VISIBLE
                 layoutProfileEditor.visibility = View.VISIBLE
+                findViewById<View>(R.id.headerStatusDot)?.visibility = View.GONE
+                tvLocalIp.visibility = View.GONE
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
                 txtNavProfil.setTextColor(Color.parseColor("#10B981"))
             }
