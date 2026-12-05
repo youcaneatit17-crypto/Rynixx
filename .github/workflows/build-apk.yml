@@ -46,7 +46,7 @@ jobs:
           chmod +x $GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/libxray.so
 
           # 4. Build patched dnstt-client (NULL, TXT, SVCB, HTTPS, DNSKEY, AUTO)
-          git clone --depth 1 https://www.bamsoftware.com/git/dnstt.git /tmp/dnstt
+          git clone https://www.bamsoftware.com/git/dnstt.git /tmp/dnstt
           python3 $GITHUB_WORKSPACE/patch_dnstt.py /tmp/dnstt
           cd /tmp/dnstt/dnstt-client
           GOOS=android GOARCH=arm64 CGO_ENABLED=0 go build -ldflags="-s -w" -o $GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/libdnstt.so
