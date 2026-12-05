@@ -362,18 +362,36 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyGoogleSansToTree(view: View?) {
         view ?: return
-        val gsFont = try {
+        val interFont = try {
             androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter)
         } catch (_: Exception) { null } ?: return
-        if (view is TextView) {
-            val style = view.typeface?.style ?: Typeface.NORMAL
-            view.setTypeface(gsFont, style)
-        }
-        if (view is android.view.ViewGroup) {
-            for (i in 0 until view.childCount) {
-                applyGoogleSansToTree(view.getChildAt(i))
+        val interLightFont = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.inter_light)
+        } catch (_: Exception) { interFont }
+        val jbMonoFont = try {
+            androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono)
+        } catch (_: Exception) { interFont }
+        val monoIds = setOf(
+            R.id.tvLocalIp, R.id.tvActiveProtocolBadge, R.id.tvStatDown, R.id.tvStatDownPeak,
+            R.id.tvStatUp, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvMenuSlowDnsDesc,
+            R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc
+        )
+        fun walk(v: View?) {
+            v ?: return
+            if (v is TextView) {
+                when {
+                    v.id == R.id.tvSessionTimer -> v.typeface = interLightFont
+                    v.id in monoIds || v.typeface === Typeface.MONOSPACE -> v.typeface = jbMonoFont
+                    else -> {
+                        val style = v.typeface?.style ?: Typeface.NORMAL
+                        v.setTypeface(interFont, style)
+                    }
+                }
+            } else if (v is android.view.ViewGroup) {
+                for (i in 0 until v.childCount) walk(v.getChildAt(i))
             }
         }
+        walk(view)
     }
 
     private fun setupSmoothMotion() {
