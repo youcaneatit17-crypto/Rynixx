@@ -618,7 +618,7 @@ class MainActivity : AppCompatActivity() {
             }.setNegativeButton("Cancel", null).showStyled()
         }
         findViewById<LinearLayout>(R.id.itemPingTarget).setOnClickListener {
-            showTextSettingDialog("Target ping (host:port atau URL)", prefs.getString("ping_target", "1.1.1.1:80") ?: "1.1.1.1:80", false) { v ->
+            showTextSettingDialog("Probe Target (host:port or URL)", prefs.getString("ping_target", "1.1.1.1:80") ?: "1.1.1.1:80", false) { v ->
                 if (v.isNotEmpty()) {
                     prefs.edit().putString("ping_target", v).apply()
                     refreshAllSettingsLabels()
@@ -626,21 +626,21 @@ class MainActivity : AppCompatActivity() {
             }
         }
         findViewById<LinearLayout>(R.id.itemPingInterval).setOnClickListener {
-            showTextSettingDialog("Interval ping (detik)", prefs.getInt("ping_interval", 5).toString(), true) { v ->
+            showTextSettingDialog("Ping Interval (seconds)", prefs.getInt("ping_interval", 5).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(1, 60) ?: return@showTextSettingDialog
                 prefs.edit().putInt("ping_interval", num).apply()
                 refreshAllSettingsLabels()
             }
         }
         findViewById<LinearLayout>(R.id.itemPingTimeout).setOnClickListener {
-            showTextSettingDialog("Batas waktu ping (detik)", prefs.getInt("ping_timeout", 5).toString(), true) { v ->
+            showTextSettingDialog("Ping Timeout (seconds)", prefs.getInt("ping_timeout", 5).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(2, 30) ?: return@showTextSettingDialog
                 prefs.edit().putInt("ping_timeout", num).apply()
                 refreshAllSettingsLabels()
             }
         }
         findViewById<LinearLayout>(R.id.itemPingThreshold).setOnClickListener {
-            showTextSettingDialog("Ambang kegagalan sebelum reset", prefs.getInt("ping_threshold", 2).toString(), true) { v ->
+            showTextSettingDialog("Failure Threshold", prefs.getInt("ping_threshold", 2).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(1, 10) ?: return@showTextSettingDialog
                 prefs.edit().putInt("ping_threshold", num).apply()
                 refreshAllSettingsLabels()
@@ -667,7 +667,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         findViewById<LinearLayout>(R.id.itemVpnMtu).setOnClickListener {
-            showTextSettingDialog("MTU antarmuka TUN (1200-1500)", prefs.getInt("vpn_mtu", 1400).toString(), true) { v ->
+            showTextSettingDialog("TUN Interface MTU (1200–1500)", prefs.getInt("vpn_mtu", 1400).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(1200, 1500) ?: return@showTextSettingDialog
                 prefs.edit().putInt("vpn_mtu", num).apply()
                 refreshAllSettingsLabels()
@@ -677,21 +677,21 @@ class MainActivity : AppCompatActivity() {
 
         // Sub-halaman SSH & SlowDNS
         findViewById<LinearLayout>(R.id.itemSshKeepalive).setOnClickListener {
-            showTextSettingDialog("Interval SSH Keep-alive (detik)", prefs.getInt("ssh_keepalive", 15).toString(), true) { v ->
+            showTextSettingDialog("SSH Keep-Alive Interval (seconds)", prefs.getInt("ssh_keepalive", 15).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(2, 30) ?: return@showTextSettingDialog
                 prefs.edit().putInt("ssh_keepalive", num).apply()
                 refreshAllSettingsLabels()
             }
         }
         findViewById<LinearLayout>(R.id.itemConnectTimeout).setOnClickListener {
-            showTextSettingDialog("Batas waktu koneksi (detik)", prefs.getInt("connect_timeout", 30).toString(), true) { v ->
+            showTextSettingDialog("Connection Timeout (seconds)", prefs.getInt("connect_timeout", 30).toString(), true) { v ->
                 val num = v.toIntOrNull()?.coerceIn(10, 90) ?: return@showTextSettingDialog
                 prefs.edit().putInt("connect_timeout", num).apply()
                 refreshAllSettingsLabels()
             }
         }
         findViewById<LinearLayout>(R.id.itemDefaultUdpgw).setOnClickListener {
-            showTextSettingDialog("Port default BadVPN UDPGW", prefs.getString("default_udpgw", "7300") ?: "7300", true) { v ->
+            showTextSettingDialog("Default BadVPN UDPGW Port", prefs.getString("default_udpgw", "7300") ?: "7300", true) { v ->
                 val port = v.toIntOrNull()?.coerceIn(1, 65535) ?: return@showTextSettingDialog
                 prefs.edit().putString("default_udpgw", port.toString()).apply()
                 refreshAllSettingsLabels()
@@ -778,8 +778,8 @@ class MainActivity : AppCompatActivity() {
         val modeTitle = when (pingMode) {
             "keepalive" -> "Keep-alive"
             "reset" -> "Reset"
-            "agresif" -> "Agresif"
-            else -> "Nonaktif"
+            "agresif" -> "Aggressive"
+            else -> "Off"
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -793,23 +793,23 @@ class MainActivity : AppCompatActivity() {
         }
         val sdMulti = prefs.getBoolean("slowdns_multi_login", false); val sdSess = prefs.getInt("slowdns_sessions", 1).coerceIn(1, 16); val sdWin = prefs.getInt("slowdns_kcp_window", 512).coerceIn(1, 65535); val sdPoll = prefs.getInt("slowdns_poll_limit", 128).coerceIn(1, 4096); val sdAuto = prefs.getBoolean("slowdns_auto_calibrate", false); val sdQname = prefs.getInt("slowdns_qname_limit", 0); val sdEdns0 = prefs.getInt("slowdns_edns0_limit", 0); findViewById<Switch>(R.id.swSdMultiLogin)?.isChecked = sdMulti; findViewById<TextView>(R.id.tvSdSessionVal)?.text = sdSess.toString()
         findViewById<TextView>(R.id.tvV2RaySdSessionInfo)?.text = "Sesi aktif: $sdSess sesi (mengikuti Pengaturan -> SlowDNS)"; findViewById<TextView>(R.id.tvSdKcpWindowVal)?.text = sdWin.toString(); findViewById<TextView>(R.id.tvSdPollLimitVal)?.text = sdPoll.toString(); findViewById<Switch>(R.id.swSdAutoCal)?.isChecked = sdAuto; findViewById<TextView>(R.id.tvSdQnameVal)?.text = if (sdQname > 0) "$sdQname B" else "Default"; findViewById<TextView>(R.id.tvSdEdns0Val)?.text = if (sdEdns0 > 0) "$sdEdns0 B" else "Default"; findViewById<TextView>(R.id.tvMenuSlowDnsDesc)?.text = "$sdSess ses · kcp $sdWin · poll $sdPoll • QNAME ${if (sdQname > 0) "${sdQname}B" else "Default"} • EDNS0 ${if (sdEdns0 > 0) "${sdEdns0}B" else "Default"}"; tvPingModeBanner.text = when (pingMode) {
-            "keepalive" -> "Ping $target tiap $interval detik untuk menjaga jalur tetap hidup tanpa mereset koneksi."
-            "reset" -> "Ping $target tiap $interval detik. Koneksi disambung ulang setelah $threshold kali gagal berturut-turut."
-            "agresif" -> "Mode agresif: Ping $target tiap $interval detik, reset cepat setelah $threshold kali gagal."
-            else -> "Auto Ping nonaktif. Reconnect tetap dipantau otomatis lewat SSH Keep-alive & status jaringan."
+            "keepalive" -> "Probes $target every ${interval}s to keep the session alive without resetting the tunnel."
+            "reset" -> "Probes $target every ${interval}s. Reconnects automatically after $threshold consecutive failures."
+            "agresif" -> "Aggressive mode: probes $target every ${interval}s with rapid reconnect after $threshold failures."
+            else -> "Auto Ping is off. Connection health is monitored via SSH Keep-Alive and network state."
         }
 
         valPingMethod.text = pm
-        lblPingTarget.text = "Target $pm"
+        lblPingTarget.text = "$pm Target"
         valPingTarget.text = target
         valPingInterval.text = "${interval}s"
         valPingTimeout.text = "${timeout}s"
         valPingThreshold.text = if (threshold == 1) "1 failure" else "$threshold failures"
 
         tvMenuAutoPingDesc.text = if (pingMode == "off") {
-            "Nonaktif • Hanya pantau SSH Keep-alive & jaringan."
+            "Off · Monitored via SSH Keep-Alive & network state"
         } else {
-            "Mode $modeTitle • Ping $target tiap $interval detik."
+            "$modeTitle · Ping $target every ${interval}s"
         }
 
         val dns1 = prefs.getString("vpn_dns1", "8.8.8.8") ?: "8.8.8.8"
