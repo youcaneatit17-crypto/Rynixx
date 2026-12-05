@@ -1062,84 +1062,102 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAddProtocolPopup(anchor: View) {
-        val opts = arrayOf(
-            "+  Profil SSH Baru",
-            "+  Profil V2Ray Baru",
-            "⎘  Salin Backup JSON",
-            "⤵  Impor Config JSON"
+        val items = listOf(
+            Triple("S", "SSH", true),
+            Triple("V", "V2RAY", true),
+            Triple("I", "IMPORT", false),
+            Triple("E", "EXPORT", false)
         )
-        val dlg = android.app.Dialog(this)
-        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         val dp = resources.displayMetrics.density
-
-        val rootBox = LinearLayout(this).apply {
+        val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding((20 * dp).toInt(), (18 * dp).toInt(), (20 * dp).toInt(), (10 * dp).toInt())
+            setPadding((10 * dp).toInt(), (8 * dp).toInt(), (10 * dp).toInt(), (8 * dp).toInt())
             background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(Color.parseColor("#0D0D10"))
-                cornerRadius = 18 * dp
+                cornerRadius = 14 * dp
                 setStroke((1 * dp).toInt().coerceAtLeast(1), Color.parseColor("#27272A"))
             }
+            elevation = 12 * dp
         }
 
-        val headerRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 0, 0, (12 * dp).toInt())
+        val popup = android.widget.PopupWindow(
+            card,
+            (172 * dp).toInt(),
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+            true
+        ).apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            isOutsideTouchable = true
+            elevation = 12 * dp
         }
-        val titleTv = TextView(this).apply {
-            text = "MENU PROFIL"
-            textSize = 11f
-            typeface = Typeface.MONOSPACE
-            letterSpacing = 0.14f
-            setTextColor(Color.parseColor("#10B981"))
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        }
-        val closeTv = TextView(this).apply {
-            text = "✕"
-            textSize = 14f
-            setTextColor(Color.parseColor("#71717A"))
-            setPadding((10 * dp).toInt(), (2 * dp).toInt(), (2 * dp).toInt(), (2 * dp).toInt())
-            setOnClickListener { dlg.dismiss() }
-        }
-        headerRow.addView(titleTv)
-        headerRow.addView(closeTv)
-        rootBox.addView(headerRow)
 
-        opts.forEachIndexed { which, label ->
-            rootBox.addView(View(this).apply {
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (1 * dp).toInt().coerceAtLeast(1))
-                setBackgroundColor(Color.parseColor("#18181B"))
-            })
-            val rowTv = TextView(this).apply {
-                text = label
-                textSize = 14.5f
-                setTextColor(Color.parseColor("#F4F4F5"))
-                setPadding((2 * dp).toInt(), (14 * dp).toInt(), (2 * dp).toInt(), (14 * dp).toInt())
+        items.forEachIndexed { idx, (badgeTxt, labelTxt, isAccent) ->
+            if (idx == 2) {
+                card.addView(View(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        (1 * dp).toInt().coerceAtLeast(1)
+                    ).apply {
+                        topMargin = (4 * dp).toInt()
+                        bottomMargin = (4 * dp).toInt()
+                    }
+                    setBackgroundColor(Color.parseColor("#18181B"))
+                })
+            }
+
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding((8 * dp).toInt(), (9 * dp).toInt(), (10 * dp).toInt(), (9 * dp).toInt())
+                val outVal = android.util.TypedValue()
+                context.theme.resolveAttribute(android.R.attr.selectableItemBackground, outVal, true)
+                setBackgroundResource(outVal.resourceId)
                 setOnClickListener {
-                    dlg.dismiss()
-                    when (which) {
+                    popup.dismiss()
+                    when (idx) {
                         0 -> openProfileEditor(null)
                         1 -> openV2RayEditor(null)
-                        2 -> {
+                        2 -> showImportJsonDialog()
+                        3 -> {
                             val jsonStr = getProfilesArray().toString(2)
                             val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                             cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
                             Toast.makeText(this@MainActivity, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
                         }
-                        3 -> showImportJsonDialog()
                     }
                 }
             }
-            rootBox.addView(rowTv)
+
+            val badge = TextView(this).apply {
+                text = badgeTxt
+                textSize = 11f
+                typeface = Typeface.MONOSPACE
+                gravity = Gravity.CENTER
+                includeFontPadding = false
+                setTextColor(Color.parseColor(if (isAccent) "#10B981" else "#A1A1AA"))
+                layoutParams = LinearLayout.LayoutParams((26 * dp).toInt(), (26 * dp).toInt()).apply {
+                    rightMargin = (12 * dp).toInt()
+                }
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(Color.parseColor("#141418"))
+                    cornerRadius = 7 * dp
+                    setStroke((1 * dp).toInt().coerceAtLeast(1), Color.parseColor(if (isAccent) "#1F3A31" else "#27272A"))
+                }
+            }
+
+            val labelTv = TextView(this).apply {
+                text = labelTxt
+                textSize = 13.5f
+                letterSpacing = 0.04f
+                setTextColor(Color.parseColor("#F4F4F5"))
+            }
+
+            row.addView(badge)
+            row.addView(labelTv)
+            card.addView(row)
         }
 
-        dlg.setContentView(rootBox)
-        dlg.window?.apply {
-            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
-            setLayout((resources.displayMetrics.widthPixels * 0.86).toInt(), android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
-        }
-        dlg.show()
+        popup.showAsDropDown(anchor, (-132 * dp).toInt(), (8 * dp).toInt())
     }
 
     private fun showImportJsonDialog() {
