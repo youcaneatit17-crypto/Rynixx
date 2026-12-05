@@ -369,7 +369,7 @@ class MainActivity : AppCompatActivity() {
         val jbMonoMed = try { androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.jetbrains_mono_medium) } catch (_: Exception) { jbMono }
 
         val monoIds = setOf(
-            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine, R.id.tvHomeProfileSub, R.id.tvStatDownPeak, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvConsolePeek, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc, R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold, R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw, R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
+            R.id.tvLocalIp, R.id.tvStatusDotLabel, R.id.tvActiveProtocolBadge, R.id.tvReactorEngine, R.id.tvHomeProfileSub, R.id.tvStatDown, R.id.tvStatDownPeak, R.id.tvStatUp, R.id.tvStatUpPeak, R.id.tvLogContent, R.id.tvConsolePeek, R.id.tvMenuSlowDnsDesc, R.id.tvMenuAutoPingDesc, R.id.tvMenuSplitDesc, R.id.tvMenuBatteryDesc, R.id.valPingMethod, R.id.valPingTarget, R.id.valPingInterval, R.id.valPingTimeout, R.id.valPingThreshold, R.id.valVpnDns, R.id.valVpnMtu, R.id.valVpnSplitSub, R.id.valSshKeepalive, R.id.valConnectTimeout, R.id.valDefaultUdpgw, R.id.tvSdSessionVal, R.id.tvSdKcpWindowVal, R.id.tvSdPollLimitVal, R.id.tvSdQnameVal, R.id.tvSdEdns0Val
         )
 
         val monoMedIds = setOf(
@@ -377,12 +377,10 @@ class MainActivity : AppCompatActivity() {
         )
 
         val interMedIds = setOf(
-            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvHeaderStatus, R.id.tvStatDown, R.id.tvStatUp, R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
+            R.id.tvTopTitle, R.id.tvSettingsSubTitle, R.id.tvHeaderStatus, R.id.navBeranda, R.id.navProfil, R.id.navPengaturan, R.id.navLog
         )
 
-        val interEditIds = setOf(
-            
-        )
+        val interEditIds: Set<Int> = emptySet()
 
         fun walk(v: View?) {
             v ?: return
