@@ -235,6 +235,22 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Log ringkas disalin", Toast.LENGTH_SHORT).show()
         }
         findViewById<View>(R.id.btnHomeCleanLog)?.setOnClickListener { TunnelLogger.clear() }
+
+        val terminalDrawer = findViewById<LinearLayout>(R.id.terminalDrawer)
+        findViewById<View>(R.id.btnOpenTerminalDrawer)?.setOnClickListener {
+            terminalDrawer?.apply {
+                visibility = View.VISIBLE
+                translationY = 600f
+                animate().translationY(0f).setDuration(240L).start()
+            }
+        }
+        val hideDrawer = {
+            terminalDrawer?.animate()?.translationY(600f)?.setDuration(200L)?.withEndAction {
+                terminalDrawer.visibility = View.GONE
+            }?.start()
+        }
+        findViewById<View>(R.id.btnCloseTerminalDrawer)?.setOnClickListener { hideDrawer() }
+        findViewById<View>(R.id.btnDrawerDone)?.setOnClickListener { hideDrawer() }
         TunnelLogger.onTelemetryUpdated = { uiHandler.post { updateTelemetryHud() } }
 
         btnBackFromEditor.setOnClickListener { switchNav("profil") }
@@ -371,28 +387,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateReactorPulse(state: Int) {
-        try {
-            if (state == TunnelVpnService.STATE_CONNECTING || state == TunnelVpnService.STATE_CONNECTED) {
-                if (reactorPulseAnimator == null) {
-                    val pvhX = android.animation.PropertyValuesHolder.ofFloat(View.SCALE_X, 1.0f, 1.028f)
-                    val pvhY = android.animation.PropertyValuesHolder.ofFloat(View.SCALE_Y, 1.0f, 1.028f)
-                    reactorPulseAnimator = android.animation.ObjectAnimator.ofPropertyValuesHolder(btnConnect, pvhX, pvhY).apply {
-                        duration = if (state == TunnelVpnService.STATE_CONNECTING) 650L else 1400L
-                        repeatCount = android.animation.ValueAnimator.INFINITE
-                        repeatMode = android.animation.ValueAnimator.REVERSE
-                        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
-                        start()
-                    }
-                } else {
-                    reactorPulseAnimator?.duration = if (state == TunnelVpnService.STATE_CONNECTING) 650L else 1400L
-                    if (reactorPulseAnimator?.isStarted != true) reactorPulseAnimator?.start()
-                }
-            } else {
-                reactorPulseAnimator?.cancel()
-                reactorPulseAnimator = null
-                btnConnect.animate().scaleX(1.0f).scaleY(1.0f).setDuration(180L).start()
+        reactorPulseAnimator?.cancel()
+        reactorPulseAnimator = null
+        val headerDot = findViewById<View>(R.id.headerStatusDot)
+        val spark = findViewById<ImageView>(R.id.ivLiveSparkline)
+        headerDot?.alpha = 1f
+        if (state == TunnelVpnService.STATE_CONNECTED) {
+            spark?.alpha = 0.65f
+            reactorPulseAnimator = ObjectAnimator.ofFloat(headerDot, View.ALPHA, 1f, 0.30f).apply {
+                duration = 1300L
+                repeatMode = ObjectAnimator.REVERSE
+                repeatCount = ObjectAnimator.INFINITE
+                start()
             }
-        } catch (_: Exception) {}
+        } else if (state == TunnelVpnService.STATE_CONNECTING) {
+            spark?.alpha = 0.35f
+            reactorPulseAnimator = ObjectAnimator.ofFloat(headerDot, View.ALPHA, 1f, 0.25f).apply {
+                duration = 550L
+                repeatMode = ObjectAnimator.REVERSE
+                repeatCount = ObjectAnimator.INFINITE
+                start()
+            }
+        } else {
+            spark?.alpha = 0.18f
+        }
     }
 
     private fun animatePageEntrance(view: View?) {
@@ -851,10 +869,10 @@ class MainActivity : AppCompatActivity() {
         pillProfil.background = null
         pillPengaturan.background = null
         findViewById<View>(R.id.pillLog)?.background = null
-        txtNavBeranda.setTextColor(Color.parseColor("#94A3B8"))
-        txtNavProfil.setTextColor(Color.parseColor("#94A3B8"))
-        txtNavPengaturan.setTextColor(Color.parseColor("#94A3B8"))
-        findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#94A3B8"))
+        txtNavBeranda.setTextColor(Color.parseColor("#71717A"))
+        txtNavProfil.setTextColor(Color.parseColor("#71717A"))
+        txtNavPengaturan.setTextColor(Color.parseColor("#71717A"))
+        findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#71717A"))
 
         layoutUtama.visibility = View.GONE
         layoutLog.visibility = View.GONE
@@ -881,7 +899,7 @@ class MainActivity : AppCompatActivity() {
                 topBarSettings.visibility = View.GONE
                 ivBrandLogo.visibility = View.VISIBLE
                 tvTopTitle.text = "Rynixx"
-                tvTopTitle.setTextColor(Color.parseColor("#F8FAFC"))
+                tvTopTitle.setTextColor(Color.parseColor("#F4F4F5"))
                 tvHeaderStatus.visibility = View.GONE
                 
                 btnConnect.visibility = View.VISIBLE
@@ -900,7 +918,7 @@ class MainActivity : AppCompatActivity() {
                 tvHeaderStatus.visibility = View.GONE
                 layoutLog.visibility = View.VISIBLE
                 findViewById<View>(R.id.pillLog)?.setBackgroundResource(R.drawable.bg_nav_pill)
-                findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#22D3EE"))
+                findViewById<TextView>(R.id.txtNavLog)?.setTextColor(Color.parseColor("#10B981"))
             }
             "profil" -> {
                 topBarMain.visibility = View.VISIBLE
@@ -915,7 +933,7 @@ class MainActivity : AppCompatActivity() {
                 layoutProfil.visibility = View.VISIBLE
                 renderProfilesList()
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavProfil.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavProfil.setTextColor(Color.parseColor("#10B981"))
             }
             "editor" -> {
                 topBarMain.visibility = View.VISIBLE
@@ -934,7 +952,7 @@ class MainActivity : AppCompatActivity() {
                 btnSaveEditorFab.visibility = View.VISIBLE
                 layoutProfileEditor.visibility = View.VISIBLE
                 pillProfil.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavProfil.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavProfil.setTextColor(Color.parseColor("#10B981"))
             }
             "pengaturan" -> {
                 topBarMain.visibility = View.VISIBLE
@@ -947,7 +965,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutSettingsMenu.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 refreshAllSettingsLabels()
             }
             "settings_autoping" -> {
@@ -958,7 +976,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutSettingsAutoPing.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 refreshAllSettingsLabels()
             }
             "settings_vpn" -> {
@@ -969,7 +987,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutSettingsVpnBehavior.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 refreshAllSettingsLabels()
             }
             "settings_tunnel" -> {
@@ -980,7 +998,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutSettingsTunnelCore.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 refreshAllSettingsLabels()
             }
             "settings_slowdns" -> {
@@ -991,7 +1009,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutSettingsSlowDns.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 refreshAllSettingsLabels()
             }
             "settings_guide" -> {
@@ -1002,7 +1020,7 @@ class MainActivity : AppCompatActivity() {
                 
                 findViewById<View>(R.id.layoutSettingsGuide).visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
             }
             "settings_apps" -> {
                 topBarMain.visibility = View.GONE
@@ -1013,7 +1031,7 @@ class MainActivity : AppCompatActivity() {
                 
                 layoutPengaturan.visibility = View.VISIBLE
                 pillPengaturan.setBackgroundResource(R.drawable.bg_nav_pill)
-                txtNavPengaturan.setTextColor(Color.parseColor("#22D3EE"))
+                txtNavPengaturan.setTextColor(Color.parseColor("#10B981"))
                 updateSplitTunnelLabels()
                 loadInstalledAppsAsync()
             }
@@ -1809,6 +1827,8 @@ class MainActivity : AppCompatActivity() {
         tvLogs.text = fullHtml
         val compactHtml = Html.fromHtml(TunnelLogger.getHtmlLogs(8), Html.FROM_HTML_MODE_LEGACY)
         findViewById<TextView>(R.id.tvHomeLogs)?.text = compactHtml
+        val lastLine = findViewById<TextView>(R.id.tvHomeLogs)?.text?.toString()?.lineSequence()?.lastOrNull { it.isNotBlank() } ?: "[IDLE] Tunnel standby"
+        findViewById<TextView>(R.id.tvConsolePeek)?.text = lastLine
         val sup = TunnelLogger.suppressedCount
         findViewById<TextView>(R.id.tvSpamSuppressed)?.text = "$sup spam lines suppressed by Smart Log Compactor"
         findViewById<TextView>(R.id.tvFullLogSuppressed)?.text = "SMART TERMINAL • $sup SPAM SUPPRESSED"
@@ -1909,14 +1929,15 @@ class MainActivity : AppCompatActivity() {
     private fun updateTelemetryHud() {
         val pPrefs = getSharedPreferences("app_settings", MODE_PRIVATE)
         val sdSess = pPrefs.getInt("slowdns_sessions", 1)
-        val sdWin = pPrefs.getInt("slowdns_kcp_window", 512)
         val vpnMtu = pPrefs.getInt("vpn_mtu", 1400)
-        findViewById<TextView>(R.id.tvReactorSpecs)?.text = "$sdSess SESSION  •  KCP $sdWin  •  MTU $vpnMtu"
+        val isConn = TunnelVpnService.connectionState == TunnelVpnService.STATE_CONNECTED
+        val isLink = TunnelVpnService.connectionState == TunnelVpnService.STATE_CONNECTING
 
-        val active = getActiveProfile()
-        val proto = active?.optString("protocol", "SSH") ?: "SSH"
-        val meth = active?.optString("method", "SlowDNS") ?: "SlowDNS"
-        findViewById<TextView>(R.id.tvReactorEngine)?.text = "$proto • $meth".uppercase()
+        findViewById<TextView>(R.id.tvReactorSpecs)?.text = when {
+            isConn -> "$sdSess session · mtu $vpnMtu"
+            isLink -> "handshaking · mtu $vpnMtu"
+            else -> "tap switch to start"
+        }
 
         val lastP = TunnelLogger.lastPingMs
         val tvLivePing = findViewById<TextView>(R.id.tvLivePing)
@@ -1924,38 +1945,40 @@ class MainActivity : AppCompatActivity() {
         val tvPingDot = findViewById<TextView>(R.id.tvPingDot)
         if (lastP > 0L) {
             tvLivePing?.text = "$lastP ms"
-            val jStr = String.format("%.1f", TunnelLogger.jitterMs)
-            tvPingStats?.text = "Avg: ${TunnelLogger.avgPingMs} ms • Jitter: $jStr ms"
+            val jStr = String.format("%.0f", TunnelLogger.jitterMs)
+            tvPingStats?.text = "jit $jStr ms"
             val dotColor = when {
                 lastP < 250L -> "#10B981"
-                lastP < 550L -> "#FBBF24"
-                else -> "#F87171"
+                lastP < 550L -> "#F59E0B"
+                else -> "#EF4444"
             }
             tvPingDot?.setTextColor(Color.parseColor(dotColor))
-            if (TunnelVpnService.connectionState == TunnelVpnService.STATE_CONNECTED) {
-                tvHeaderStatus.text = "● CONNECTED • ${lastP}ms"
-            }
         } else {
             tvLivePing?.text = "-- ms"
-            tvPingStats?.text = "Avg: -- ms • Jitter: -- ms"
-            tvPingDot?.setTextColor(Color.parseColor("#64748B"))
+            tvPingStats?.text = "jit -- ms"
+            tvPingDot?.setTextColor(Color.parseColor("#52525B"))
         }
     }
 
     private fun updateButtonState() {
         val tvHint = findViewById<TextView>(R.id.tvReactorHint)
         val tvTimer = findViewById<TextView>(R.id.tvSessionTimer)
+        val ivKnob = findViewById<ImageView>(R.id.ivPillKnob)
+        val heroDot = findViewById<View>(R.id.heroStatusDot)
+        val headerDot = findViewById<View>(R.id.headerStatusDot)
+        val slidePx = 52f * resources.displayMetrics.density
+
         when (TunnelVpnService.connectionState) {
             TunnelVpnService.STATE_CONNECTED -> {
-                btnConnect.setBackgroundResource(R.drawable.bg_reactor_connected)
+                btnConnect.setBackgroundResource(R.drawable.bg_pill_switch_on)
+                ivKnob?.setBackgroundResource(R.drawable.bg_pill_knob_on)
+                ivKnob?.animate()?.translationX(slidePx)?.setDuration(220L)?.start()
+                heroDot?.setBackgroundResource(R.drawable.bg_dot_emerald)
+                headerDot?.setBackgroundResource(R.drawable.bg_dot_emerald)
                 tvStatusDotLabel.text = "CONNECTED"
-                tvStatusDotLabel.setTextColor(Color.parseColor("#F8FAFC"))
-                tvHint?.text = "TAP TO DISCONNECT"
-                tvHint?.setTextColor(Color.parseColor("#34D399"))
-                val pTxt = if (TunnelLogger.lastPingMs > 0L) " • ${TunnelLogger.lastPingMs}ms" else ""
-                tvHeaderStatus.text = "● CONNECTED$pTxt"
-                tvHeaderStatus.setTextColor(Color.parseColor("#10B981"))
-                tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_online)
+                tvStatusDotLabel.setTextColor(Color.parseColor("#34D399"))
+                tvHint?.text = "Tunnel Active"
+                tvHint?.setTextColor(Color.parseColor("#F4F4F5"))
 
                 if (connectedStartTimeMs == 0L) connectedStartTimeMs = System.currentTimeMillis()
                 if (!isTrafficMonitorActive) {
@@ -1964,25 +1987,27 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             TunnelVpnService.STATE_CONNECTING -> {
-                btnConnect.setBackgroundResource(R.drawable.bg_reactor_connecting)
-                tvStatusDotLabel.text = "LINKING..."
+                btnConnect.setBackgroundResource(R.drawable.bg_pill_switch_linking)
+                ivKnob?.setBackgroundResource(R.drawable.bg_pill_knob_linking)
+                ivKnob?.animate()?.translationX(slidePx * 0.5f)?.setDuration(220L)?.start()
+                heroDot?.setBackgroundResource(R.drawable.bg_pill_knob_linking)
+                headerDot?.setBackgroundResource(R.drawable.bg_pill_knob_linking)
+                tvStatusDotLabel.text = "LINKING"
                 tvStatusDotLabel.setTextColor(Color.parseColor("#FBBF24"))
-                tvHint?.text = "TAP TO CANCEL"
+                tvHint?.text = "Establishing Tunnel..."
                 tvHint?.setTextColor(Color.parseColor("#FBBF24"))
-                tvHeaderStatus.text = "● CONNECTING"
-                tvHeaderStatus.setTextColor(Color.parseColor("#FBBF24"))
-                tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_offline)
                 isTrafficMonitorActive = false
             }
             else -> {
-                btnConnect.setBackgroundResource(R.drawable.bg_reactor_offline)
-                tvStatusDotLabel.text = "CONNECT"
-                tvStatusDotLabel.setTextColor(Color.parseColor("#F8FAFC"))
-                tvHint?.text = "TAP TO CONNECT"
-                tvHint?.setTextColor(Color.parseColor("#94A3B8"))
-                tvHeaderStatus.text = "● OFFLINE"
-                tvHeaderStatus.setTextColor(Color.parseColor("#94A3B8"))
-                tvHeaderStatus.setBackgroundResource(R.drawable.bg_pill_offline)
+                btnConnect.setBackgroundResource(R.drawable.bg_pill_switch_off)
+                ivKnob?.setBackgroundResource(R.drawable.bg_pill_knob_off)
+                ivKnob?.animate()?.translationX(0f)?.setDuration(220L)?.start()
+                heroDot?.setBackgroundResource(R.drawable.bg_dot_zinc)
+                headerDot?.setBackgroundResource(R.drawable.bg_dot_zinc)
+                tvStatusDotLabel.text = "STANDBY"
+                tvStatusDotLabel.setTextColor(Color.parseColor("#71717A"))
+                tvHint?.text = "Disconnected"
+                tvHint?.setTextColor(Color.parseColor("#E4E4E7"))
 
                 isTrafficMonitorActive = false
                 connectedStartTimeMs = 0L
@@ -1990,9 +2015,9 @@ class MainActivity : AppCompatActivity() {
                 sessionTxBytes = 0L
                 tvTimer?.text = "00:00:00"
                 tvStatDown.text = "0 bps"
-                tvStatUp.text = "↑ 0 bps"
-                tvStatDownPeak.text = "Peak: 0 bps"
-                findViewById<TextView>(R.id.tvSessionBytes)?.text = "0.0 MB ↓  0.0 MB ↑"
+                tvStatUp.text = "0.0 MB ↑"
+                tvStatDownPeak.text = "peak 0 bps"
+                findViewById<TextView>(R.id.tvSessionBytes)?.text = "0.0 MB ↓"
                 maxDownPeakBps = 0L
                 maxUpPeakBps = 0L
             }
@@ -2043,10 +2068,10 @@ class MainActivity : AppCompatActivity() {
                 if (upBps > maxUpPeakBps) maxUpPeakBps = upBps
 
                 tvStatDown.text = formatBps(downBps)
-                tvStatUp.text = "↑ ${formatBps(upBps)}"
-                tvStatDownPeak.text = "Peak: ${formatBps(maxDownPeakBps)}"
+                tvStatUp.text = "${formatBytesShort(sessionTxBytes)} ↑"
+                tvStatDownPeak.text = "peak ${formatBps(maxDownPeakBps)}"
                 updateTelemetryHud()
-                findViewById<TextView>(R.id.tvSessionBytes)?.text = "${formatBytesShort(sessionRxBytes)} ↓  ${formatBytesShort(sessionTxBytes)} ↑"
+                findViewById<TextView>(R.id.tvSessionBytes)?.text = "${formatBytesShort(sessionRxBytes)} ↓"
 
                 if (connectedStartTimeMs > 0L) {
                     val sec = ((now - connectedStartTimeMs) / 1000L).coerceAtLeast(0L)
