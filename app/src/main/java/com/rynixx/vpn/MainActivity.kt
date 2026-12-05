@@ -363,7 +363,17 @@ class MainActivity : AppCompatActivity() {
 
 
     private fun AlertDialog.Builder.showStyled(): AlertDialog {
-        val dlg = this.show()
+        val dlg = this.create()
+        dlg.show()
+        val dp = resources.displayMetrics.density
+        dlg.window?.setBackgroundDrawable(android.graphics.drawable.GradientDrawable().apply {
+            setColor(Color.parseColor("#0D0D10"))
+            cornerRadius = 18 * dp
+            setStroke((1 * dp).toInt().coerceAtLeast(1), Color.parseColor("#27272A"))
+        })
+        dlg.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.parseColor("#10B981"))
+        dlg.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(Color.parseColor("#71717A"))
+        dlg.getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(Color.parseColor("#A1A1AA"))
         return dlg
     }
 
@@ -526,6 +536,8 @@ class MainActivity : AppCompatActivity() {
         btnFilterAllApps = findViewById(R.id.btnFilterAllApps)
         etSearchApps = findViewById(R.id.etSearchApps)
         lvInstalledApps = findViewById(R.id.lvInstalledApps)
+        lvInstalledApps.divider = android.graphics.drawable.ColorDrawable(Color.parseColor("#18181B"))
+        lvInstalledApps.dividerHeight = (resources.displayMetrics.density * 1).toInt().coerceAtLeast(1)
     }
 
     private fun setupSettingsInteractions() {
@@ -603,7 +615,7 @@ class MainActivity : AppCompatActivity() {
                 val dt = when (ch) { "STUN" -> "turn.cloudflare.com:3478"; "DNS" -> "1.1.1.1:53"; "TCP" -> "1.1.1.1:80"; else -> "http://connectivitycheck.gstatic.com/generate_204" }
                 prefs.edit().putString("ping_method", ch).putString("ping_target", dt).apply()
                 refreshAllSettingsLabels(); d.dismiss()
-            }.setNegativeButton("Batal", null).show()
+            }.setNegativeButton("Batal", null).showStyled()
         }
         findViewById<LinearLayout>(R.id.itemPingTarget).setOnClickListener {
             showTextSettingDialog("Target ping (host:port atau URL)", prefs.getString("ping_target", "1.1.1.1:80") ?: "1.1.1.1:80", false) { v ->
@@ -734,8 +746,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(title)
             .setView(box)
             .setPositiveButton("Simpan") { _, _ -> onSave(input.text.toString().trim()) }
-            .setNegativeButton("Batal", null)
-            .show()
+            .setNegativeButton("Batal", null).showStyled()
     }
 
     private fun refreshAllSettingsLabels() {
@@ -1052,28 +1063,83 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAddProtocolPopup(anchor: View) {
         val opts = arrayOf(
-            "+ Profil SSH Baru",
-            "+ Profil V2Ray Baru",
-            "Salin Backup JSON",
-            "Impor Config JSON"
+            "+  Profil SSH Baru",
+            "+  Profil V2Ray Baru",
+            "⎘  Salin Backup JSON",
+            "⤵  Impor Config JSON"
         )
-        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Menu Profil")
-            .setItems(opts) { _, which ->
-                when (which) {
-                    0 -> openProfileEditor(null)
-                    1 -> openV2RayEditor(null)
-                    2 -> {
-                        val jsonStr = getProfilesArray().toString(2)
-                        val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                        cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
-                        Toast.makeText(this, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
+        val dlg = android.app.Dialog(this)
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        val dp = resources.displayMetrics.density
+
+        val rootBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding((20 * dp).toInt(), (18 * dp).toInt(), (20 * dp).toInt(), (10 * dp).toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.parseColor("#0D0D10"))
+                cornerRadius = 18 * dp
+                setStroke((1 * dp).toInt().coerceAtLeast(1), Color.parseColor("#27272A"))
+            }
+        }
+
+        val headerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, (12 * dp).toInt())
+        }
+        val titleTv = TextView(this).apply {
+            text = "MENU PROFIL"
+            textSize = 11f
+            typeface = Typeface.MONOSPACE
+            letterSpacing = 0.14f
+            setTextColor(Color.parseColor("#10B981"))
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val closeTv = TextView(this).apply {
+            text = "✕"
+            textSize = 14f
+            setTextColor(Color.parseColor("#71717A"))
+            setPadding((10 * dp).toInt(), (2 * dp).toInt(), (2 * dp).toInt(), (2 * dp).toInt())
+            setOnClickListener { dlg.dismiss() }
+        }
+        headerRow.addView(titleTv)
+        headerRow.addView(closeTv)
+        rootBox.addView(headerRow)
+
+        opts.forEachIndexed { which, label ->
+            rootBox.addView(View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (1 * dp).toInt().coerceAtLeast(1))
+                setBackgroundColor(Color.parseColor("#18181B"))
+            })
+            val rowTv = TextView(this).apply {
+                text = label
+                textSize = 14.5f
+                setTextColor(Color.parseColor("#F4F4F5"))
+                setPadding((2 * dp).toInt(), (14 * dp).toInt(), (2 * dp).toInt(), (14 * dp).toInt())
+                setOnClickListener {
+                    dlg.dismiss()
+                    when (which) {
+                        0 -> openProfileEditor(null)
+                        1 -> openV2RayEditor(null)
+                        2 -> {
+                            val jsonStr = getProfilesArray().toString(2)
+                            val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("Rynixx Profiles", jsonStr))
+                            Toast.makeText(this@MainActivity, "JSON profil disalin ke clipboard", Toast.LENGTH_SHORT).show()
+                        }
+                        3 -> showImportJsonDialog()
                     }
-                    3 -> showImportJsonDialog()
                 }
             }
-            .setNegativeButton("Batal", null)
-            .showStyled()
+            rootBox.addView(rowTv)
+        }
+
+        dlg.setContentView(rootBox)
+        dlg.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            setLayout((resources.displayMetrics.widthPixels * 0.86).toInt(), android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+        dlg.show()
     }
 
     private fun showImportJsonDialog() {
@@ -1118,8 +1184,7 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, "Format JSON tidak valid: ${it.message}", Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Batal", null)
-            .show()
+            .setNegativeButton("Batal", null).showStyled()
     }
 
     private fun updateV2RaySlowDnsUi() {
@@ -1606,7 +1671,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 background = android.graphics.drawable.GradientDrawable().apply {
                     shape = android.graphics.drawable.GradientDrawable.OVAL
-                    setColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#27272A"))
+                    setColor(if (isSelected) Color.parseColor("#71717A") else Color.parseColor("#27272A"))
                 }
             }
 
@@ -1621,10 +1686,10 @@ class MainActivity : AppCompatActivity() {
                 typeface = if (isSelected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
             }
             val tvSub = TextView(this).apply {
-                text = "${proto.uppercase()} · ${method.uppercase()}"
+                text = "${proto} · ${method}"
                 setTextColor(if (isSelected) Color.parseColor("#10B981") else Color.parseColor("#71717A"))
                 textSize = 11f
-                typeface = Typeface.MONOSPACE
+                typeface = Typeface.DEFAULT
                 setPadding(0, 4, 0, 0)
             }
             infoCol.addView(tvName)
@@ -1711,8 +1776,7 @@ class MainActivity : AppCompatActivity() {
                 notifySplitTunnelChanged()
                 dialog.dismiss()
             }
-            .setNegativeButton("Batal", null)
-            .show()
+            .setNegativeButton("Batal", null).showStyled()
     }
 
     private fun notifySplitTunnelChanged() {
@@ -1810,12 +1874,12 @@ class MainActivity : AppCompatActivity() {
                 val tvName = TextView(this@MainActivity).apply {
                     text = app.name
                     setTextColor(Color.WHITE)
-                    textSize = 14f
+                    textSize = 14.5f
                 }
                 val tvPkg = TextView(this@MainActivity).apply {
                     text = app.pkg
                     setTextColor(Color.parseColor("#9CA3AF"))
-                    textSize = 11f
+                    textSize = 11.5f
                     typeface = gsTypeface
                 }
                 textCol.addView(tvName)
